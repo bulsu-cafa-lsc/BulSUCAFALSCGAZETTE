@@ -1,0 +1,3214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BulSU CAFA LSC | Official Website</title>
+        <title>BulSU CAFA LSC | Official Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. STICKY NAVBAR -->
+    <header class="navbar">
+        <a href="#home" class="nav-brand">
+            <img src="CAFA_LSC.png" alt="BulSU CAFA LSC Logo">
+            <div class="brand-text">
+                <span class="brand-title"></span>
+                <span class="brand-sub"></span>
+            </div>
+        </a>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#governance" class="nav-link">Governance</a>
+            <a href="#officers" class="nav-link">Officers</a>
+            <a href="#committees" class="nav-link">Committees</a>
+            <a href="#organizations" class="nav-link">Organizations</a>
+            <a href="#events" class="nav-link">Events</a>
+            <a href="#resources" class="nav-link">Resources</a>
+            <a href="#lost-and-found" class="nav-link">Lost & Found</a>
+            <!-- Expanding Navbar Search -->
+            <div class="nav-search" id="navSearch">
+                <input
+                    type="text"
+                    id="navSearchInput"
+                    class="nav-search-input"
+                    placeholder="Search sections..."
+                    aria-label="Search website"
+                    autocomplete="off"
+                >
+                <button
+                    type="button"
+                    id="navSearchBtn"
+                    class="nav-search-btn"
+                    aria-label="Toggle search"
+                >
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                    </svg>
+                </button>
+                <div id="navSearchResults" class="nav-search-results" aria-hidden="true"></div>
+            </div>
+            <a href="https://alabsms.bulsu.edu.ph/home" target="_blank" rel="noopener noreferrer" class="btn-outline nav-cta">Student Portal</a>
+        </nav>
+
+        <div class="mobile-nav-actions">
+            <button type="button" class="mobile-search-toggle" id="mobileSearchToggle" aria-label="Search">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+
+            <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Standalone Mobile & Tablet Search Bar -->
+    <div id="mobileFloatingSearch" class="mobile-floating-search" aria-hidden="true">
+        <div class="mfs-inner">
+            <input type="text" id="mfsInput" placeholder="Search sections, memos, events..." autocomplete="off">
+            <button type="button" id="mfsClose" aria-label="Close search">✕</button>
+        </div>
+        <div id="mfsResults" class="mfs-results"></div>
+    </div>
+
+    <main>
+        <!-- 2. HERO + ABOUT SECTION -->
+        <section id="home" class="hero">
+            <div class="hero-blueprint" aria-hidden="true"></div>
+
+            <div class="hero-container">
+                <div class="hero-content">
+                    <span class="eyebrow">Bulacan State University Student Government</span>
+                    <h1>YOUR VOICE,<br>OUR COMMUNITY,<br>OUR STORY</h1>
+                    <p class="hero-sub">
+                        College of Architecture and Fine Arts – Local Student Council.
+                        Empowering future architects and artists through progressive leadership,
+                        creativity, and student-centered service.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#events" class="btn-primary">Explore Events</a>
+                        <a href="#resources" class="btn-outline">Submit a Concern</a>
+                    </div>
+                </div>
+
+                <div class="hero-logo-card">
+                    <img src="CAFA_LSC.png" alt="BulSU CAFA LSC Crest">
+                    <div class="logo-meta">
+                        <span class="tag gold">Official Council</span>
+                        <p>Integrity • Inclusivity • Service</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home-about">
+                <div class="section-header">
+                    <span class="tag">Who We Are</span>
+                    <h2 class="section-title">About the Council</h2>
+                    <p class="section-desc">
+                        The CAFA Local Student Council serves as the highest student-governing body
+                        in the College of Architecture and Fine Arts, championing academic excellence,
+                        creative freedom, and student welfare.
+                    </p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="glass-card">
+                        <span class="tag gold">01 / Direction</span>
+                        <h3>Our Mission</h3>
+                        <p>
+                            To deliver responsive governance, protect student rights, and foster
+                            an inclusive, empowering environment where every Architecture and Fine Arts
+                            student can thrive academically and creatively.
+                        </p>
+                    </div>
+
+                    <div class="glass-card">
+                        <span class="tag gold">02 / Aspiration</span>
+                        <h3>Our Vision</h3>
+                        <p>
+                            A united, progressive, and socially responsible college community led by
+                            principled student leaders who shape the future of Philippine design,
+                            architecture, and fine arts.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GOVERNANCE DOCUMENTS, IGPs & LSC CODE -->
+        <section id="governance" class="section">
+            <div class="docs-section">
+                <div class="section-header">
+                    <span class="tag gold">Transparency & Governance</span>
+                    <h2 class="section-title">Official Documents & Projects</h2>
+                    <p class="section-desc">
+                        Access council memorandums, legislative issuances, and student-centered income-generating projects.
+                    </p>
+                </div>
+
+                <div class="grid-2 docs-grid" style="margin-bottom: 5rem;">
+                    <div class="glass-card doc-card">
+                        <span class="tag">Issuances</span>
+                        <h3>Memorandums</h3>
+                        <p>Official memos, announcements, and directives released by the CAFA Local Student Council.</p>
+                        <div class="doc-actions">
+                            <a href="#governance-repository" class="btn-outline">View Folder</a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card doc-card">
+                        <span class="tag">Legislative</span>
+                        <h3>Resolutions</h3>
+                        <p>Formal council resolutions passed by the legislative body addressing student affairs and initiatives.</p>
+                        <div class="doc-actions">
+                            <a href="#governance-repository" class="btn-outline">View Folder</a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card doc-card">
+                        <span class="tag">Policy</span>
+                        <h3>Ordinances</h3>
+                        <p>Enacted college-wide guidelines, policies, and regulatory frameworks governing student activities.</p>
+                        <div class="doc-actions">
+                            <a href="#governance-repository" class="btn-outline">View Folder</a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card doc-card">
+                        <span class="tag gold">Fundraising</span>
+                        <h3>Income-Generating Projects</h3>
+                        <p>Official council merchandise, art kits, and fundraising initiatives supporting CAFA student programs.</p>
+                        <div class="doc-actions">
+                            <a href="#governance-repository" class="btn-primary">View Projects</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 2rem;">
+                <span class="tag">Core Principles</span>
+                <h2 class="section-title">The LSC Code</h2>
+                <p class="section-desc">
+                    The guiding standards of conduct, service, and accountability upheld by every
+                    member of the BulSU CAFA Local Student Council.
+                </p>
+                <div style="margin-top: 1.5rem;">
+                    <a href="https://docs.google.com/document/d/1WJh1vIRxyvreRmhyYfu-KvO9YANyskvoELoF7gKDjIE/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-primary">Read Full LSC Code</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- GOVERNANCE REPOSITORY SECTION (IN-PAGE VIEWER) -->
+        <section id="governance-repository" class="section">
+            <div class="section-header">
+                <span class="tag-pill">TRANSPARENCY HUB</span>
+                <h2>Governance &amp; Documents Repository</h2>
+                <p>Browse official CAFA LSC issuances, legislative records, policies, and fundraising projects directly within the portal.</p>
+            </div>
+
+            <!-- Category Tabs + Search -->
+            <div class="repo-controls">
+                <div class="repo-tabs">
+                    <button type="button" class="repo-tab active" data-repo-cat="memorandums">Memorandums</button>
+                    <button type="button" class="repo-tab" data-repo-cat="resolutions">Resolutions</button>
+                    <button type="button" class="repo-tab" data-repo-cat="ordinances">Ordinances</button>
+                    <button type="button" class="repo-tab" data-repo-cat="igp">Income-Generating Projects</button>
+                </div>
+                <input type="text" id="repoSearch" class="found-search" placeholder="Search document title, code, or keyword...">
+            </div>
+
+            <!-- Dynamic Grid of Documents / Projects -->
+            <div id="repoGrid" class="repo-container">
+
+                <!-- MEMORANDUMS: SPLIT INTO EXECUTIVE & LEGISLATIVE -->
+                <div class="repo-group" data-group="memorandums">
+                    <!-- Executive Memorandums -->
+                    <div class="repo-subgroup">
+                        <div class="repo-subgroup-header">
+                            <span class="subgroup-pill exec">EXECUTIVE BRANCH</span>
+                            <h3>Executive Memorandums</h3>
+                            <p>Directives, operational guidelines, and official issuances from the Office of the Governor.</p>
+                        </div>
+
+                        <div class="folder-grid">
+                            <article class="glass-folder folder-exec repo-card" data-cat="memorandums">
+                                <div class="folder-back">
+                                    <span class="folder-tab">EXEC • 2026</span>
+                                </div>
+                                <div class="folder-paper">
+                                    <span class="paper-line short"></span>
+                                    <span class="paper-line"></span>
+                                    <span class="paper-line"></span>
+                                </div>
+                                <div class="folder-front">
+                                    <span class="repo-badge issuance">MEMO NO. 2026-001</span>
+                                    <h4>Guidelines for Student Organization Activities</h4>
+                                    <p class="repo-meta">Aug 18, 2026 • Office of the Governor</p>
+                                    <p class="repo-desc">Event clearances, room reservations, and publicity protocols for AY 2026–2027.</p>
+                                    <div class="repo-actions">
+                                        <button type="button" class="btn-repo-view"
+                                            data-title="Memo No. 2026-001: Guidelines for Student Organization Activities"
+                                            data-url="https://docs.google.com/document/d/REPLACE_WITH_DOC_ID/preview">
+                                            Read Here
+                                        </button>
+                                        <a href="https://docs.google.com/document/d/REPLACE_WITH_DOC_ID/view" target="_blank" class="btn-outline">Open File</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Legislative Memorandums -->
+                    <div class="repo-subgroup">
+                        <div class="repo-subgroup-header">
+                            <span class="subgroup-pill leg">LEGISLATIVE BOARD</span>
+                            <h3>Legislative Memorandums</h3>
+                            <p>Council notices, session memos, and committee directives issued by the Legislative Body.</p>
+                        </div>
+
+                        <div class="folder-grid">
+                            <article class="glass-folder folder-leg repo-card" data-cat="memorandums">
+                                <div class="folder-back">
+                                    <span class="folder-tab">LEG • 2026</span>
+                                </div>
+                                <div class="folder-paper">
+                                    <span class="paper-line short"></span>
+                                    <span class="paper-line"></span>
+                                    <span class="paper-line"></span>
+                                </div>
+                                <div class="folder-front">
+                                    <span class="repo-badge legislative">LEG. MEMO NO. 2026-001</span>
+                                    <h4>Call for Committee Progress Reports</h4>
+                                    <p class="repo-meta">Sep 12, 2026 • Legislative Board</p>
+                                    <p class="repo-desc">Submission schedule and standardized format for standing committee accomplishment reports.</p>
+                                    <div class="repo-actions">
+                                        <button type="button" class="btn-repo-view"
+                                            data-title="Leg. Memo No. 2026-001: Call for Committee Progress Reports"
+                                            data-url="https://docs.google.com/document/d/REPLACE_WITH_DOC_ID/preview">
+                                            Read Here
+                                        </button>
+                                        <a href="https://docs.google.com/document/d/REPLACE_WITH_DOC_ID/view" target="_blank" class="btn-outline">Open File</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OTHER TABS (RESOLUTIONS, ORDINANCES, IGP) -->
+                <div class="folder-grid" data-group="others">
+                    <!-- RESOLUTIONS -->
+                    <article class="glass-folder folder-leg repo-card" data-cat="resolutions">
+                        <div class="folder-back">
+                            <span class="folder-tab">RES • 2026</span>
+                        </div>
+                        <div class="folder-paper">
+                            <span class="paper-line short"></span>
+                            <span class="paper-line"></span>
+                        </div>
+                        <div class="folder-front">
+                            <span class="repo-badge legislative">RES. NO. 2026-014</span>
+                            <h4>Adoption of the CAFA LSC Committee Structure</h4>
+                            <p class="repo-meta">Sep 2, 2026 • Legislative Board</p>
+                            <p class="repo-desc">Formal resolution approving the standing committees, mandates, and operational workflows.</p>
+                            <div class="repo-actions">
+                                <button type="button" class="btn-repo-view"
+                                    data-title="Res. No. 2026-014: Adoption of the CAFA LSC Committee Structure"
+                                    data-url="https://docs.google.com/document/d/REPLACE_WITH_DOC_ID/preview">
+                                    Read Here
+                                </button>
+                                <a href="https://docs.google.com/document/d/REPLACE_WITH_DOC_ID/view" target="_blank" class="btn-outline">Open File</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ORDINANCES -->
+                    <article class="glass-folder folder-policy repo-card" data-cat="ordinances">
+                        <div class="folder-back">
+                            <span class="folder-tab">ORD • 2026</span>
+                        </div>
+                        <div class="folder-paper">
+                            <span class="paper-line short"></span>
+                            <span class="paper-line"></span>
+                        </div>
+                        <div class="folder-front">
+                            <span class="repo-badge policy">ORD. NO. 2026-003</span>
+                            <h4>CAFA Studio &amp; Facility Utilization Policy</h4>
+                            <p class="repo-meta">Oct 5, 2026 • College-Wide Policy</p>
+                            <p class="repo-desc">Enacted guidelines governing shared drafting studios, painting labs, and equipment.</p>
+                            <div class="repo-actions">
+                                <button type="button" class="btn-repo-view"
+                                    data-title="Ord. No. 2026-003: CAFA Studio & Facility Utilization Policy"
+                                    data-url="https://docs.google.com/document/d/REPLACE_WITH_DOC_ID/preview">
+                                    Read Here
+                                </button>
+                                <a href="https://docs.google.com/document/d/REPLACE_WITH_DOC_ID/view" target="_blank" class="btn-outline">Open File</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- IGP -->
+                    <article class="glass-folder folder-igp repo-card" data-cat="igp">
+                        <div class="folder-back">
+                            <span class="folder-tab">IGP • 2026</span>
+                        </div>
+                        <div class="folder-paper">
+                            <span class="paper-line short"></span>
+                            <span class="paper-line"></span>
+                        </div>
+                        <div class="folder-front">
+                            <span class="repo-badge fundraising">AVAILABLE • MERCH</span>
+                            <h4>Official CAFA Lanyard &amp; Tote Bag Collection</h4>
+                            <p class="repo-meta">AY 2026–2027 • Proceeds fund student programs</p>
+                            <p class="repo-desc">Durable woven lanyards and heavyweight canvas tote bags for Architecture and Fine Arts students.</p>
+                            <div class="repo-actions">
+                                <button type="button" class="btn-repo-view"
+                                    data-title="Official CAFA Lanyard & Tote Bag Collection"
+                                    data-url="https://docs.google.com/document/d/REPLACE_WITH_DOC_ID/preview">
+                                    View Details
+                                </button>
+                                <a href="#student-concern-form" class="btn-outline">Inquire</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+
+            <p id="repoEmpty" class="found-empty" style="display: none;">No documents matched your search.</p>
+
+            <div class="repo-footer-action">
+                <a href="#governance" class="btn-outline">← Back to Governance</a>
+            </div>
+        </section>
+
+        <!-- IN-PAGE DOCUMENT VIEWER MODAL -->
+        <div id="docViewerModal" class="doc-modal" aria-hidden="true">
+            <div class="doc-modal-content">
+                <div class="doc-modal-header">
+                    <h4 id="docViewerTitle">Document Preview</h4>
+                    <button type="button" id="docViewerClose" class="doc-modal-close" aria-label="Close preview">&times;</button>
+                </div>
+                <div class="doc-modal-body">
+                    <iframe id="docViewerFrame" src="" title="Document Viewer" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. OFFICERS & LEGISLATIVE BOARD -->
+        <section id="officers" class="section">
+            <div class="section-header">
+                <span class="tag">Student Leaders</span>
+                <h2 class="section-title">CAFA Local Student Council</h2>
+                <p class="section-desc">
+                    Meet the elected student leaders representing the College of Architecture and Fine Arts
+                    for Academic Year 2026–2027.
+                </p>
+            </div>
+
+            <div class="grid-4">
+                <div class="officer-card">
+                    <div class="officer-avatar">
+                        <img src="5.png" alt="Ma Mickaela Coleen Z. Chua">
+                    </div>
+                    <h4>Ma Mickaela Coleen Z. Chua</h4>
+                    <span class="officer-role">Governor</span>
+                    <div class="officer-details">
+                        <span><strong>FB:</strong> Kiela Chua</span>
+                        <p><strong>Email:</strong> <a href="mailto:mickaelachua@gmail.com">Send Email</a></p>
+                        <span><strong>Contact:</strong> 0960 428 7580</span>
+                        <span><strong>Birthday:</strong> December 4, 2005</span>
+                    </div>
+                </div>
+
+                <div class="officer-card">
+                    <div class="officer-avatar">
+                        <img src="TRM02874.png" alt="Royce Eldrick A. Arceo">
+                    </div>
+                    <h4>Royce Eldrick A. Arceo</h4>
+                    <span class="officer-role">Vice Governor</span>
+                    <div class="officer-details">
+                        <span><strong>FB:</strong> Royce Eldrick Arceo</span>
+                        <p><strong>Email:</strong> <a href="mailto:arceoroyceeldrick@gmail.com">Send Email</a></p>
+                        <span><strong>Contact:</strong> 0923 875 3522</span>
+                        <span><strong>Birthday:</strong> April 1, 2005</span>
+                    </div>
+                </div>
+
+                <div class="officer-card">
+                    <div class="officer-avatar">
+                        <img src="12.png" alt="John Lee S. Aventijado">
+                    </div>
+                    <h4>John Lee S. Aventijado</h4>
+                    <span class="officer-role">Architecture Board Member</span>
+                    <div class="officer-details">
+                        <span><strong>FB:</strong> Jlee Aventijado</span>
+                        <p><strong>Email:</strong> <a href="mailto:johnleeaventijado@gmail.com">Send Email</a></p>
+                        <span><strong>Contact:</strong> 0945 423 2272</span>
+                        <span><strong>Birthday:</strong> June 15, 2005</span>
+                    </div>
+                </div>
+
+                <div class="officer-card">
+                    <div class="officer-avatar">
+                        <img src="6.png" alt="Alron Vhiel L. Dela Cruz">
+                    </div>
+                    <h4>Alron Vhiel L. Dela Cruz</h4>
+                    <span class="officer-role">Architecture Board Member</span>
+                    <div class="officer-details">
+                        <span><strong>FB:</strong> Alron Vhiel Dela Cruz</span>
+                        <p><strong>Email:</strong> <a href="mailto:alronvhiel@gmail.com">Send Email</a></p>
+                        <span><strong>Contact:</strong> 0960 332 9003</span>
+                        <span><strong>Birthday:</strong> November 03, 2006</span>
+                    </div>
+                </div>
+
+                <div class="officer-card">
+                    <div class="officer-avatar">
+                        <img src="TRM02900.JPG" alt="Carl Alfred B. Victolero">
+                    </div>
+                    <h4>Carl Alfred B. Victolero</h4>
+                    <span class="officer-role">Fine Arts Board Member</span>
+                    <div class="officer-details">
+                        <span><strong>FB:</strong> Carl Victolero</span>
+                        <p><strong>Email:</strong> <a href="mailto:carlalfred@gmail.com">Send Email</a></p>
+                        <span><strong>Contact:</strong> 0934 766 9088</span>
+                        <span><strong>Birthday:</strong> November 22, 2004</span>
+                    </div>
+                </div>
+
+                <div class="officer-card">
+                    <div class="officer-avatar">
+                        <img src="7.png" alt="Mark Roland C. Flores">
+                    </div>
+                    <h4>Mark Roland C. Flores</h4>
+                    <span class="officer-role">Fine Arts Board Member</span>
+                    <div class="officer-details">
+                        <span><strong>FB:</strong> Mark Roland Flores</span>
+                        <p><strong>Email:</strong> <a href="mailto:markroland@gmail.com">Send Email</a></p>
+                        <span><strong>Contact:</strong> 0976 279 8745</span>
+                        <span><strong>Birthday:</strong> November 5, 2004</span>
+                    </div>
+                </div>
+
+                <div class="officer-card">
+                    <div class="officer-avatar">
+                        <img src="11.png" alt="Bianca Kim C. Manuel">
+                    </div>
+                    <h4>Bianca Kim C. Manuel</h4>
+                    <span class="officer-role">Landscape Architecture Board Member</span>
+                    <div class="officer-details">
+                        <span><strong>FB:</strong> Bianca Manuel</span>
+                        <p><strong>Email:</strong> <a href="mailto:biancakim@gmail.com">Send Email</a></p>
+                        <span><strong>Contact:</strong> 0994 676 4093</span>
+                        <span><strong>Birthday:</strong> July 01, 2007</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evaluation Call-to-Action sa loob ng #officers -->
+            <div class="eval-cta-card">
+                <div>
+                    <span class="tag-pill">FEEDBACK &amp; ACCOUNTABILITY</span>
+                    <h3>Evaluate Your CAFA LSC Officers</h3>
+                    <p>Share constructive, confidential feedback to help the council improve student representation and services.</p>
+                </div>
+                <a href="#officer-evaluation" class="btn-submit-report">Evaluate Officers →</a>
+            </div>
+        </section>
+
+        <!-- CAFA LSC OFFICER EVALUATION SECTION -->
+        <section id="officer-evaluation" class="section">
+            <div class="section-header">
+                <span class="tag-pill">ACCOUNTABILITY</span>
+                <h2>CAFA LSC Officer Evaluation</h2>
+                <p>Rate your council officers fairly and confidentially. Your responses help strengthen transparency and leadership in CAFA.</p>
+            </div>
+
+            <div class="report-form-wrapper">
+                <form id="officerEvalForm" class="lost-form">
+                    <!-- Row 1: Officer Dropdown + Program -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="evalOfficer">Select Officer to Evaluate *</label>
+                            <div class="custom-select" id="officerCustomSelect">
+                                <button type="button" class="custom-select-trigger" id="officerSelectTrigger" aria-haspopup="listbox" aria-expanded="false">
+                                    <span class="custom-select-value placeholder">Choose an officer</span>
+                                    <svg class="custom-select-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </button>
+
+                                <ul class="custom-select-options" id="officerSelectOptions" role="listbox">
+                                    <li data-value="Governor" role="option">Governor</li>
+                                    <li data-value="Vice Governor" role="option">Vice Governor</li>
+                                    <li data-value="Board Member - Architecture" role="option">Board Member – Architecture</li>
+                                    <li data-value="Board Member - Fine Arts" role="option">Board Member – Fine Arts</li>
+                                    <li data-value="Board Member - Landscape Architecture" role="option">Board Member – Landscape Architecture</li>
+                                    <li data-value="Committee Chairperson" role="option">Committee Chairperson</li>
+                                    <li data-value="Whole Council" role="option">Overall CAFA LSC Performance</li>
+                                </ul>
+
+                                <select id="evalOfficer" required tabindex="-1" class="sr-only-select">
+                                    <option value="" disabled selected>Choose an officer</option>
+                                    <option value="Governor">Governor</option>
+                                    <option value="Vice Governor">Vice Governor</option>
+                                    <option value="Board Member - Architecture">Board Member – Architecture</option>
+                                    <option value="Board Member - Fine Arts">Board Member – Fine Arts</option>
+                                    <option value="Board Member - Landscape Architecture">Board Member – Landscape Architecture</option>
+                                    <option value="Committee Chairperson">Committee Chairperson</option>
+                                    <option value="Whole Council">Overall CAFA LSC Performance</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="evalProgram">Your Program &amp; Year (Optional)</label>
+                            <input type="text" id="evalProgram" placeholder="e.g., BFA 4A / BS Arch 2B">
+                        </div>
+                    </div>
+
+                    <!-- Row 2: 2x2 Star Rating Criteria Grid -->
+                    <div class="eval-criteria-grid">
+                        <div class="eval-criterion">
+                            <div class="eval-label-row">
+                                <span>Leadership &amp; Initiative</span>
+                                <span class="eval-score" id="scoreLeadership">4 / 5</span>
+                            </div>
+                            <input type="range" id="rateLeadership" min="1" max="5" value="4" class="eval-slider">
+                        </div>
+
+                        <div class="eval-criterion">
+                            <div class="eval-label-row">
+                                <span>Communication &amp; Responsiveness</span>
+                                <span class="eval-score" id="scoreComm">4 / 5</span>
+                            </div>
+                            <input type="range" id="rateComm" min="1" max="5" value="4" class="eval-slider">
+                        </div>
+
+                        <div class="eval-criterion">
+                            <div class="eval-label-row">
+                                <span>Transparency &amp; Accountability</span>
+                                <span class="eval-score" id="scoreTransparency">4 / 5</span>
+                            </div>
+                            <input type="range" id="rateTransparency" min="1" max="5" value="4" class="eval-slider">
+                        </div>
+
+                        <div class="eval-criterion">
+                            <div class="eval-label-row">
+                                <span>Student Representation &amp; Service</span>
+                                <span class="eval-score" id="scoreService">4 / 5</span>
+                            </div>
+                            <input type="range" id="rateService" min="1" max="5" value="4" class="eval-slider">
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Feedback Textarea -->
+                    <div class="form-group">
+                        <label for="evalFeedback">Strengths, Suggestions, or Comments *</label>
+                        <textarea id="evalFeedback" rows="4" placeholder="Share what this officer is doing well and areas where they can improve..." required></textarea>
+                    </div>
+
+                    <!-- Row 4: Anonymous Checkbox -->
+                    <label class="concern-checkbox">
+                        <input type="checkbox" id="evalAnon" checked>
+                        <span>Submit this evaluation anonymously.</span>
+                    </label>
+
+                    <!-- Row 5: Actions -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit-report">Submit Evaluation</button>
+                        <a href="#officers" class="btn-outline">← Back to Officers</a>
+                    </div>
+
+                    <div id="evalSuccess" class="report-success" style="display: none;">
+                        Thank you! Your evaluation has been recorded confidentially to help improve CAFA LSC leadership.
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 5. COMMITTEES -->
+        <section id="committees" class="section">
+            <div class="section-header">
+                <span class="tag">Get Involved</span>
+                <h2 class="section-title">Council Branches & Committees</h2>
+                <p class="section-desc">
+                    Explore the executive, legislative, and working committees of the BulSU CAFA LSC.
+                    Join a branch that matches your advocacy, skills, and passion for student service.
+                </p>
+            </div>
+
+            <!-- 1. COUNCIL BRANCHES -->
+            <div class="committee-category">
+                <h3 class="category-title">Council Branches</h3>
+                <div class="grid-3">
+                    <div class="glass-card committee-card">
+                        <span class="tag gold">Branch</span>
+                        <h3>Executive Branch</h3>
+                        <p>Leads the overall governance, implementation of council projects, and day-to-day operations of the LSC.</p>
+                        <a href="#join-executive" class="card-link">View Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag">Branch</span>
+                        <h3>Legislative Branch</h3>
+                        <p>Drafts, reviews, and enacts resolutions, policies, and ordinances that safeguard student interests.</p>
+                        <a href="#join-legislative" class="card-link">View Committee →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. STANDING COMMITTEES -->
+            <div class="committee-category">
+                <h3 class="category-title">Standing Committees</h3>
+                <div class="grid-3">
+                    <div class="glass-card committee-card">
+                        <span class="tag gold">Culture</span>
+                        <h3>Socio-Cultural Committee</h3>
+                        <p>Produces exhibits, creative showcases, and college-wide cultural and artistic celebrations.</p>
+                        <a href="#join-sociocultural" class="card-link">View Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag gold">Health</span>
+                        <h3>Mental Health Coalition Committee (MHC)</h3>
+                        <p>Raises mental health awareness and connects students with wellness initiatives and peer support.</p>
+                        <a href="#join-mhc" class="card-link">View Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag gold">Welfare</span>
+                        <h3>Students' Rights & Welfare (SRW)</h3>
+                        <p>Defends student rights, handles academic and facility grievances, and ensures fair treatment on campus.</p>
+                        <a href="#join-srw" class="card-link">View Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag">Governance</span>
+                        <h3>Ethics and Discipline Committee (EADC)</h3>
+                        <p>Upholds the LSC Code of Conduct, accountability, and fair resolution of internal concerns.</p>
+                        <a href="#join-eadc" class="card-link">View Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag">Athletics</span>
+                        <h3>Sports and Development Committee (SADC)</h3>
+                        <p>Organizes college sports leagues, intramurals participation, and athletic development programs.</p>
+                        <a href="#join-sadc" class="card-link">View Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card gedic-rainbow">
+                        <span class="tag rainbow-tag">Inclusion</span>
+                        <h3>Gender Equality, Diversity, and Inclusion Committee (GEDIC)</h3>
+                        <p>Promotes safe spaces, gender sensitivity, and equitable representation for every student in CAFA.</p>
+                        <a href="#join-gedic" class="card-link">View Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag">Media & Comms</span>
+                        <h3>Public Relations and Societal Affairs (PRSA)</h3>
+                        <p>Leads publicity materials, social media campaigns, media coverage, and community outreach.</p>
+                        <a href="#join-prsa" class="card-link">View Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag">Governance</span>
+                        <h3>Committee on Rules and Procedures</h3>
+                        <p>Oversees legislative rules, parliamentary procedures, and proper conduct during council sessions.</p>
+                        <a href="#join-rules" class="card-link">View Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag gold">Operations</span>
+                        <h3>Finance Committee</h3>
+                        <p>Manages council budgeting, auditing, sponsorships, and transparent financial reporting for all projects.</p>
+                        <a href="#join-finance" class="card-link">View Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag">Academics</span>
+                        <h3>Research and Development</h3>
+                        <p>Conducts surveys, data gathering, and strategic planning to improve student programs and initiatives.</p>
+                        <a href="#join-research" class="card-link">View Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag gold">Academics</span>
+                        <h3>Academic Affairs</h3>
+                        <p>Coordinates reviewers, academic consultations, and learning support programs across all year levels.</p>
+                        <a href="#join-academic" class="card-link">View Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag gold">Operations</span>
+                        <h3>Secretariat Committee</h3>
+                        <p>Handles official correspondence, meeting minutes, documentation, and internal records of the council.</p>
+                        <a href="#join-secretariat" class="card-link">View Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag gold">Organizations</span>
+                        <h3>Committee on Student Groups (CSG)</h3>
+                        <p>Coordinates accreditation, collaboration, and support for recognized CAFA student organizations.</p>
+                        <a href="#join-csg" class="card-link">View Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag">Advocacy</span>
+                        <h3>Environmental Committee</h3>
+                        <p>Champions sustainability, eco-friendly studio practices, and campus environmental campaigns.</p>
+                        <a href="#join-environmental" class="card-link">View Committee →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. SPECIAL COMMITTEES -->
+            <div class="committee-category">
+                <h3 class="category-title">Special Committees</h3>
+                <div class="grid-3">
+                    <div class="glass-card committee-card">
+                        <span class="tag gold">Advocacy</span>
+                        <h3>People's Struggles Committee</h3>
+                        <p>Stands in solidarity with broader sectoral issues, social justice campaigns, and community advocacies.</p>
+                        <a href="#join-peoples-struggles" class="card-link">Join Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag gold">Health</span>
+                        <h3>Student Health Affairs Committee (SHA)</h3>
+                        <p>Advocates for accessible health services, medical preparedness, and physical wellness on campus.</p>
+                        <a href="#join-sha" class="card-link">Join Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag">Academics</span>
+                        <h3>Admission and Enrollment</h3>
+                        <p>Assists incoming and continuing students with admission guidelines, enlistment, and enrollment concerns.</p>
+                        <a href="#join-admission" class="card-link">Join Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag">Outreach</span>
+                        <h3>Bayanihan Tayo Committee</h3>
+                        <p>Leads relief drives, donation campaigns, and volunteer mobilization for communities in need.</p>
+                        <a href="#join-bayanihan" class="card-link">Join Committee →</a>
+                    </div>
+
+                    <div class="glass-card committee-card">
+                        <span class="tag gold">Freshies</span>
+                        <h3>Freshie's Union Committee</h3>
+                        <p>Guides incoming first-year students through orientations, kamustahan sessions, and college transition.</p>
+                        <a href="#join-freshies" class="card-link">Join Committee →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMMITTEE JOIN SECTIONS -->
+        <section id="join-executive" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag gold">Branch</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Executive Branch</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Leads the overall governance, implementation of council projects, and day-to-day operations of the LSC.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <ul class="roles-list">
+                        <li>Executive Secretary</li>
+                        <li>Executive Assistant Secretary</li>
+                        <li>Executive Director for Creatives</li>
+                        <li>Executive Director for Logistics and Operations</li>
+                        <li>Executive Support Staff</li>
+                    </ul>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="join-legislative" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag">Branch</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Legislative Branch</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Drafts, reviews, and enacts resolutions, policies, and ordinances that safeguard student interests.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <ul class="roles-list">
+                        <li>Legislative Secretary</li>
+                        <li>Legislative Director for Creatives</li>
+                        <li>Legislative Deputy Director for Creatives</li>
+                        <li>Legislative Director for Technical</li>
+                    </ul>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="join-sociocultural" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag gold">Standing Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Socio-Cultural Committee</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Produces exhibits, creative showcases, and college-wide cultural and artistic celebrations.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <ul class="roles-list">
+                        <li>Vice Chairperson</li>
+                        <li>Secretary</li>
+                        <li>Director for Visual Communication & Creatives</li>
+                        <li>Director for Competitions & Events</li>
+                        <li>Committee Member</li>
+                    </ul>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="join-mhc" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag gold">Standing Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Mental Health Coalition Committee (MHC)</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Raises mental health awareness and connects students with wellness initiatives and peer support.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <ul class="roles-list">
+                        <li>Vice Chairperson</li>
+                        <li>Secretary</li>
+                        <li>Director for Peer Support & Counseling</li>
+                        <li>Director for Partnerships & Community Outreach</li>
+                        <li>Committee Member</li>
+                    </ul>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="join-srw" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag gold">Standing Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Students' Rights & Welfare (SRW)</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Defends student rights, handles academic and facility grievances, and ensures fair treatment on campus.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <ul class="roles-list">
+                        <li>Vice Chairperson</li>
+                        <li>Secretary</li>
+                        <li>Director for Student Advocacy & Engagement</li>
+                        <li>Creatives Head</li>
+                        <li>Committee Member</li>
+                    </ul>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="join-eadc" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag gold">Standing Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Ethics and Discipline Committee (EADC)</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Upholds the LSC Code of Conduct, accountability, and fair resolution of internal concerns.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <ul class="roles-list">
+                        <li>Vice Chairperson</li>
+                        <li>Director for Investigations & Compliance</li>
+                        <li>Committee Member</li>
+                    </ul>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="join-sadc" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag gold">Standing Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Sports and Development Committee (SADC)</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Organizes college sports leagues, intramurals participation, and athletic development programs.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <ul class="roles-list">
+                        <li>Vice Chairperson</li>
+                        <li>Secretary</li>
+                        <li>Director for Event Management & Logistics</li>
+                        <li>Director for Visual Communication & Creatives</li>
+                        <li>Committee Member</li>
+                    </ul>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- GENDER EQUALITY, DIVERSITY, AND INCLUSION COMMITTEE (GEDIC) -->
+        <section id="join-gedic" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag gold">Standing Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Gender Equality, Diversity, and Inclusion Committee (GEDIC)</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Promotes safe spaces, gender sensitivity, and equitable representation for every student in CAFA.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <ul class="roles-list">
+                        <li>Vice Chairperson</li>
+                        <li>Secretary</li>
+                        <li>Director for Student Advocacy & Engagement</li>
+                        <li>Director for Visual Communication & Creatives</li>
+                    </ul>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PUBLIC RELATIONS AND SOCIETAL AFFAIRS (PRSA) -->
+        <section id="join-prsa" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag gold">Standing Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Public Relations and Societal Affairs (PRSA)</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Leads publicity materials, social media campaigns, media coverage, and community outreach.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <ul class="roles-list">
+                        <li>Vice Chairperson</li>
+                        <li>Creatives Associate - Photographer</li>
+                        <li>Creatives Associate - Writer</li>
+                        <li>Creatives Associate - Layout Artist</li>
+                    </ul>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMMITTEE ON RULES AND PROCEDURES (CoMRaP) -->
+        <section id="join-rules" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag gold">Standing Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Committee on Rules and Procedures (CoMRaP)</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Oversees legislative rules, parliamentary procedures, and proper conduct during council sessions.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <ul class="roles-list">
+                        <li>Vice Chairperson</li>
+                        <li>Secretary</li>
+                    </ul>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINANCE COMMITTEE -->
+        <section id="join-finance" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag gold">Standing Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Finance Committee</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Manages council budgeting, auditing, sponsorships, and transparent financial reporting for all projects.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <ul class="roles-list">
+                        <li>Vice Chairperson</li>
+                        <li>Secretary</li>
+                        <li>Director for Accounting & Reporting</li>
+                        <li>Committee Member</li>
+                    </ul>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESEARCH AND DEVELOPMENT (ResDev) -->
+        <section id="join-research" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag gold">Standing Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Research and Development (ResDev)</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Conducts surveys, data gathering, and strategic planning to improve student programs and initiatives.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <ul class="roles-list">
+                        <li>Vice Chairperson</li>
+                        <li>Secretary</li>
+                        <li>Director for Research & Survey Coordination</li>
+                        <li>Committee Member</li>
+                    </ul>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACADEMIC AFFAIRS -->
+        <section id="join-academic" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag gold">Standing Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Academic Affairs</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Coordinates reviewers, academic consultations, and learning support programs across all year levels.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <ul class="roles-list">
+                        <li>Vice Chairperson</li>
+                        <li>Secretary</li>
+                        <li>Director for Logistics</li>
+                        <li>Director for Creatives</li>
+                        <li>Director for Volunteer Coordination</li>
+                        <li>Acadcom Year Level Representative</li>
+                    </ul>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECRETARIAT COMMITTEE -->
+        <section id="join-secretariat" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag gold">Standing Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Secretariat Committee</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Handles official correspondence, meeting minutes, documentation, and internal records of the council.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <ul class="roles-list">
+                        <li>Vice Chairperson</li>
+                        <li>Secretary</li>
+                        <li>Director for Communication & Coordination</li>
+                        <li>Committee Member</li>
+                    </ul>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMMITTEE ON STUDENT GROUPS (CSG) -->
+        <section id="join-csg" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag gold">Standing Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Committee on Student Groups (CSG)</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Coordinates accreditation, collaboration, and support for recognized CAFA student organizations.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <ul class="roles-list">
+                        <li>Vice Chairperson</li>
+                        <li>Secretary</li>
+                        <li>Associate</li>
+                        <li>Committee Member</li>
+                    </ul>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENVIRONMENTAL COMMITTEE (ENVI-COM) -->
+        <section id="join-environmental" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag gold">Standing Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Environmental Committee (Envi-Com)</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Champions sustainability, eco-friendly studio practices, and campus environmental campaigns.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <ul class="roles-list">
+                        <li>Vice Chairperson</li>
+                        <li>Secretary</li>
+                        <li>Director for Visual Communication & Creatives</li>
+                    </ul>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPECIAL COMMITTEES -->
+        <section id="join-peoples-struggles" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag">Special Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">People's Struggles Committee</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Stands in solidarity with broader sectoral issues, social justice campaigns, and community advocacies.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <p style="color: rgba(255,255,255,0.8); margin-bottom: 2rem;">Open to CAFA students passionate about advocacy, community engagement, and social justice initiatives.</p>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="join-sha" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag">Special Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Student Health Affairs Committee (SHA)</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Advocates for accessible health services, medical preparedness, and physical wellness on campus.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <p style="color: rgba(255,255,255,0.8); margin-bottom: 2rem;">Open to CAFA students interested in campus health programs, wellness drives, and emergency preparedness.</p>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="join-admission" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag">Special Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Admission and Enrollment</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Assists incoming and continuing students with admission guidelines, enlistment, and enrollment concerns.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <p style="color: rgba(255,255,255,0.8); margin-bottom: 2rem;">Open to student volunteers ready to guide peers through enrollment procedures and academic advisories.</p>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="join-bayanihan" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag">Special Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Bayanihan Tayo Committee</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Leads relief drives, donation campaigns, and volunteer mobilization for communities in need.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <p style="color: rgba(255,255,255,0.8); margin-bottom: 2rem;">Open to volunteers willing to support outreach logistics, donation sorting, and community relief operations.</p>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="join-freshies" class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
+                <div class="glass-card" style="padding: 2.5rem;">
+                    <span class="tag">Special Committee</span>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Freshie's Union Committee</h2>
+                    <p class="section-desc" style="margin-bottom: 1.5rem;">Guides incoming first-year students through orientations, kamustahan sessions, and college transition.</p>
+                    <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
+                    <p style="color: rgba(255,255,255,0.8); margin-bottom: 2rem;">Open to student mentors and incoming freshies interested in building a welcoming CAFA community.</p>
+                    <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ORGANIZATIONS -->
+        <section id="organizations" class="section">
+            <div class="section-header">
+                <span class="tag">Community</span>
+                <h2 class="section-title">CAFA ORGANIZATIONS</h2>
+                <p class="section-desc">
+                    Partner academic, creative, and youth organizations thriving within the
+                    College of Architecture and Fine Arts.
+                </p>
+            </div>
+
+            <div class="org-category">
+                <h3 class="org-category-title">Architecture Program Orgs</h3>
+                <div class="org-grid">
+                    <div class="org-card org-asaph">
+                        <img src="Architectural Students' Association of the Philippines - BULSU Chapter.png" alt="ASAPhil BulSU Logo" class="org-logo">
+                        <h4>Architectural Students' Association of the Philippines - BulSU Chapter</h4>
+                        <p>Advancing architectural literacy, drafting excellence, and community-driven design.</p>
+                        <div class="org-actions">
+                            <a href="https://www.facebook.com/asaphilbulsu" class="btn-outline" target="_blank" rel="noopener noreferrer">Facebook Page</a>
+                            <a href="mailto:asaphil.incbulsu@gmail.com" class="btn-outline org-email">Email</a>
+                        </div>
+                    </div>
+
+                    <div class="org-card org-jpia">
+                        <img src="Screenshot 2026-12-23 235243.png" alt="JRPIA BulSU Logo" class="org-logo">
+                        <h4>Junior Philippine Institute of Architects - BulSU Section</h4>
+                        <p>Advancing architectural literacy, drafting excellence, and community-driven design.</p>
+                        <div class="org-actions">
+                            <a href="https://www.facebook.com/jrpiabulsuofficial" class="btn-outline" target="_blank" rel="noopener noreferrer">Facebook Page</a>
+                            <a href="mailto:jrpia.bulsu@gmail.com" class="btn-outline org-email">Email</a>
+                        </div>
+                    </div>
+
+                    <div class="org-card org-uapsa">
+                        <img src="United Architects of the Philippines Student Auxiliary - BulSU Chapter.png" alt="UAPSA BulSU Logo" class="org-logo">
+                        <h4>United Architects of the Philippines Student Auxiliary - BulSU Chapter</h4>
+                        <p>Advancing architectural literacy, drafting excellence, and community-driven design.</p>
+                        <div class="org-actions">
+                            <a href="https://www.facebook.com/UAPSABulSUChapter" class="btn-outline" target="_blank" rel="noopener noreferrer">Facebook Page</a>
+                            <a href="mailto:uapsabulsuchapter@gmail.com" class="btn-outline org-email">Email</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="org-category">
+                <h3 class="org-category-title">Fine Arts Program Org</h3>
+                <div class="org-grid">
+                    <div class="org-card org-adcore">
+                        <img src="Bulsu Advertising Students Central Organization.png" alt="Adcore BSU Logo" class="org-logo">
+                        <h4>BulSU Advertising Students Central Organization</h4>
+                        <p>A creative hub for painting, visual communication, illustration, and art exhibitions.</p>
+                        <div class="org-actions">
+                            <a href="https://www.facebook.com/AdcoreBSU" class="btn-outline" target="_blank" rel="noopener noreferrer">Facebook Page</a>
+                            <a href="mailto:bulsu.adcore@gmail.com" class="btn-outline org-email">Email</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="org-category">
+                <h3 class="org-category-title">Landscape Architecture Org</h3>
+                <div class="org-grid">
+                    <div class="org-card org-clas">
+                        <img src="Circle of Landscape Architecture Students BSU.png" alt="CLAS BSU Logo" class="org-logo">
+                        <h4>Circle of Landscape Architecture Students BSU</h4>
+                        <p>Promoting sustainable landscape design, urban ecology, and environmental planning.</p>
+                        <div class="org-actions">
+                            <a href="https://www.facebook.com/clasbsu" class="btn-outline" target="_blank" rel="noopener noreferrer">Facebook Page</a>
+                            <a href="mailto:clas.bsu.official@gmail.com" class="btn-outline org-email">Email</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="org-category">
+                <h3 class="org-category-title">College-Wide Orgs</h3>
+                <div class="org-grid">
+                    <div class="org-card org-movers">
+                        <img src="CAFA Movers.png" alt="CAFA Movers Logo" class="org-logo">
+                        <h4>CAFA Movers</h4>
+                        <p>Promoting cultural preservation and heritage awareness among BulSU student artists.</p>
+                        <div class="org-actions">
+                            <a href="https://www.facebook.com/profile.php?id=61557636093597" class="btn-outline" target="_blank" rel="noopener noreferrer">Facebook Page</a>
+                            <a href="mailto:cafamovers@gmail.com" class="btn-outline org-email">Email</a>
+                        </div>
+                    </div>
+
+                    <div class="org-card org-prime">
+                        <img src="Prime League.jpg" alt="Prime League Logo" class="org-logo">
+                        <h4>Prime League</h4>
+                        <p>Promoting student camaraderie, leadership, and active community engagement in CAFA.</p>
+                        <div class="org-actions">
+                            <a href="https://www.facebook.com/PrimeLeague06" class="btn-outline" target="_blank" rel="noopener noreferrer">Facebook Page</a>
+                            <a href="mailto:primeleague06@gmail.com" class="btn-outline org-email">Email</a>
+                        </div>
+                    </div>
+
+                    <div class="org-card org-hcs">
+                        <img src="Heritage Conservation Society - Bulacan Youth Chapter.png" alt="Heritage Conservation Youth Logo" class="org-logo">
+                        <h4>Heritage Conservation Society - Bulacan Youth Chapter</h4>
+                        <p>Promoting cultural preservation and heritage awareness among BulSU student artists.</p>
+                        <div class="org-actions">
+                            <a href="https://www.facebook.com/hcs.bulsu" class="btn-outline" target="_blank" rel="noopener noreferrer">Facebook Page</a>
+                            <a href="mailto:hcs.bulsu@gmail.com" class="btn-outline org-email">Email</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="org-category">
+                <h3 class="org-category-title">College Publication</h3>
+                <div class="org-grid">
+                    <div class="org-card org-sketch">
+                        <img src="CAFA SKETCH.jpg" alt="CAFA Sketch Logo" class="org-logo">
+                        <h4>CAFA Sketch</h4>
+                        <p>The official student publication amplifying voices, stories, and visual journalism across CAFA.</p>
+                        <div class="org-actions">
+                            <a href="https://www.facebook.com/cafasketch" class="btn-outline" target="_blank" rel="noopener noreferrer">Facebook Page</a>
+                            <a href="mailto:cafasketch.official@gmail.com" class="btn-outline org-email">Email</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. ANNOUNCEMENTS, EVENTS & STUDENT ART GALLERY -->
+        <section id="events" class="section">
+            <div class="section-header-row">
+                <div>
+                    <span class="tag gold">Updates</span>
+                    <h2 class="section-title" style="margin-bottom: 0;">Latest Announcements & Events</h2>
+                </div>
+                <a href="#events-calendar" class="btn-outline">Show All →</a>
+            </div>
+
+            <div class="grid-3">
+                <article class="event-card">
+                    <div class="event-thumb">CAFA NIGHT</div>
+                    <div class="event-body">
+                        <div class="event-tags">
+                            <span class="tag">CAFA Night</span>
+                            <span class="tag gold">Featured</span>
+                        </div>
+                        <h3>CAFA Night 2027</h3>
+                        <p class="event-date">January 30, 2027</p>
+                        <p>Celebrate architecture and fine arts through exhibits, talks, live sketching, and college competitions.</p>
+                    </div>
+                </article>
+
+                <article class="event-card">
+                    <div class="event-thumb">WORKSHOP</div>
+                    <div class="event-body">
+                        <div class="event-tags">
+                            <span class="tag gold">Workshop</span>
+                        </div>
+                        <h3>Drafting & Design Workshop</h3>
+                        <p class="event-date">October 11, 2026</p>
+                        <p>Hands-on sessions covering layout composition, manual drafting, and digital portfolio building.</p>
+                    </div>
+                </article>
+
+                <article class="event-card">
+                    <div class="event-thumb">ASSEMBLY</div>
+                    <div class="event-body">
+                        <div class="event-tags">
+                            <span class="tag">Community</span>
+                        </div>
+                        <h3>LSC General Assembly</h3>
+                        <p class="event-date">November 20, 2026</p>
+                        <p>Open forum with the council to discuss upcoming projects, budget reports, and student concerns.</p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- FEATURED STUDENT ARTWORKS (COVERFLOW GALLERY) -->
+            <div class="cafa-gallery-showcase" style="margin-top: 4rem;">
+                <div class="gallery-showcase-header">
+                    <div>
+                        <span class="tag gold">Featured Creatives</span>
+                        <h3 class="gallery-subtitle">CAFA Student Art Gallery</h3>
+                        <p class="gallery-subdesc">Showcasing works from Architecture and Fine Arts students.</p>
+                    </div>
+                    <a href="#student-gallery-all" class="btn-outline">Show All Artworks →</a>
+                </div>
+
+                <div class="coverflow-wrapper">
+                    <button class="cf-nav cf-prev" id="cfPrev" aria-label="Previous artwork">←</button>
+
+                    <div class="coverflow-track" id="coverflowTrack">
+                        <article class="cf-card" data-index="0" data-title="Sa Isang Sulyap" data-artist="Juan Dela Cruz" data-program="BFA 4A" data-medium="Oil on Canvas" data-desc="A study on quiet reflection and golden-hour lighting.">
+                            <div class="cf-img-wrap">
+                                <img src="images/art-1.jpg" alt="Sa Isang Sulyap">
+                            </div>
+                            <div class="cf-info">
+                                <span class="tag">Painting</span>
+                                <h4>Sa Isang Sulyap</h4>
+                                <p class="cf-artist">Juan Dela Cruz • BFA 4A</p>
+                                <button class="cf-btn open-art-modal">View Artwork</button>
+                            </div>
+                        </article>
+
+                        <article class="cf-card active" data-index="1" data-title="Barong at Saya" data-artist="Maria Santos" data-program="BFA 4A" data-medium="Watercolor" data-desc="Celebrating the heritage and vibrant textiles of Pandi, Bulacan.">
+                            <div class="cf-img-wrap">
+                                <img src="images/art-2.jpg" alt="Barong at Saya">
+                            </div>
+                            <div class="cf-info">
+                                <span class="tag gold">Watercolor</span>
+                                <h4>Barong at Saya</h4>
+                                <p class="cf-artist">Maria Santos • BFA 4A</p>
+                                <button class="cf-btn open-art-modal">View Artwork</button>
+                            </div>
+                        </article>
+
+                        <article class="cf-card" data-index="2" data-title="Brutalist Courtyard" data-artist="Miguel Reyes" data-program="BS Arch 3B" data-medium="3D Render" data-desc="Reimagining tropical daylighting inside a minimalist campus pavilion.">
+                            <div class="cf-img-wrap">
+                                <img src="images/art-3.jpg" alt="Brutalist Courtyard">
+                            </div>
+                            <div class="cf-info">
+                                <span class="tag">Architecture</span>
+                                <h4>Brutalist Courtyard</h4>
+                                <p class="cf-artist">Miguel Reyes • BS Arch 3B</p>
+                                <button class="cf-btn open-art-modal">View Artwork</button>
+                            </div>
+                        </article>
+
+                        <article class="cf-card" data-index="3" data-title="Neon Solitude" data-artist="Ana Garcia" data-program="BFA 3A" data-medium="Digital Illustration" data-desc="Exploring urban isolation through bold chiaroscuro and rim light.">
+                            <div class="cf-img-wrap">
+                                <img src="images/art-4.jpg" alt="Neon Solitude">
+                            </div>
+                            <div class="cf-info">
+                                <span class="tag gold">Digital Art</span>
+                                <h4>Neon Solitude</h4>
+                                <p class="cf-artist">Ana Garcia • BFA 3A</p>
+                                <button class="cf-btn open-art-modal">View Artwork</button>
+                            </div>
+                        </article>
+
+                        <article class="cf-card" data-index="4" data-title="LIKHĀYA Concept" data-artist="Carlos Mendoza" data-program="BFA 4A" data-medium="Mixed Media" data-desc="Gender-neutral silhouettes inspired by traditional Filipiñana weave.">
+                            <div class="cf-img-wrap">
+                                <img src="images/art-5.jpg" alt="LIKHĀYA Concept">
+                            </div>
+                            <div class="cf-info">
+                                <span class="tag">Mixed Media</span>
+                                <h4>LIKHĀYA Concept</h4>
+                                <p class="cf-artist">Carlos Mendoza • BFA 4A</p>
+                                <button class="cf-btn open-art-modal">View Artwork</button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <button class="cf-nav cf-next" id="cfNext" aria-label="Next artwork">→</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. INTERACTIVE EVENTS CALENDAR (SHOW ALL) -->
+        <section id="events-calendar" class="section">
+            <div class="section-header">
+                <span class="tag gold">Academic Calendar</span>
+                <h2 class="section-title">CAFA Events & Announcements Calendar</h2>
+                <p class="section-desc">
+                    Click any highlighted date to view event details, schedules, and council announcements.
+                </p>
+                <div class="gallery-actions">
+                    <a href="#events" class="btn-outline">← Back to Highlights</a>
+                </div>
+            </div>
+
+            <div class="calendar-layout">
+                <div class="calendar-card glass-card">
+                    <div class="calendar-header">
+                        <button id="calPrevBtn" class="cal-nav-btn" aria-label="Previous Month">←</button>
+                        <h3 id="calMonthYear">January 2027</h3>
+                        <button id="calNextBtn" class="cal-nav-btn" aria-label="Next Month">→</button>
+                    </div>
+
+                    <div class="calendar-weekdays">
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                    </div>
+
+                    <div class="calendar-days" id="calendarDays"></div>
+
+                    <div class="calendar-legend">
+                        <span><i class="legend-dot featured"></i> Featured Event</span>
+                        <span><i class="legend-dot workshop"></i> Workshop</span>
+                        <span><i class="legend-dot community"></i> Assembly / Community</span>
+                    </div>
+                </div>
+
+                <aside class="calendar-details glass-card" id="calendarDetails">
+                    <span class="tag gold" id="calDetailBadge">Select a Date</span>
+                    <h3 id="calDetailTitle">CAFA Night 2027</h3>
+                    <p class="cal-detail-date" id="calDetailDate">January 30, 2027</p>
+                    <p class="cal-detail-meta" id="calDetailMeta">6:00 PM • BulSU Valencia Hall</p>
+                    <p class="cal-detail-desc" id="calDetailDesc">
+                        Celebrate architecture and fine arts with performances, awards, and exhibits. Click any highlighted date on the calendar to see other scheduled events.
+                    </p>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 9. FULL GALLERY SECTION (SHOW ALL) -->
+        <section id="student-gallery-all" class="section">
+            <div class="section-header">
+                <span class="tag gold">Full Exhibition</span>
+                <h2 class="section-title">All Featured Student Artworks</h2>
+                <p class="section-desc">
+                    Browse curated pieces across Fine Arts and Architecture. Tap any card to view full details.
+                </p>
+                <div class="gallery-actions">
+                    <a href="#submit-artwork" id="openArtworkModalBtn" class="btn-submit-report" style="text-decoration:none; display:inline-block;">Submit Your Artwork</a>
+                    <a href="#events" class="btn-outline">← Back to Gallery</a>
+                </div>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="gallery-filters" id="galleryFilters">
+                <button class="filter-pill active" data-filter="all">All Works</button>
+                <button class="filter-pill" data-filter="painting">Painting</button>
+                <button class="filter-pill" data-filter="digital">Digital Art</button>
+                <button class="filter-pill" data-filter="architecture">Architecture</button>
+                <button class="filter-pill" data-filter="mixed">Mixed Media</button>
+            </div>
+
+            <!-- 3-Column Interactive Grid -->
+            <div class="artwork-grid" id="artworkGrid">
+                <article class="art-grid-card" data-category="painting" data-title="Sa Isang Sulyap" data-artist="Juan Dela Cruz" data-program="BFA 4A" data-medium="Oil on Canvas" data-desc="A study on quiet reflection and golden-hour lighting.">
+                    <div class="art-grid-img">
+                        <img src="images/art-1.jpg" alt="Sa Isang Sulyap">
+                    </div>
+                    <div class="art-grid-body">
+                        <div class="art-meta-row">
+                            <div>
+                                <h4>Sa Isang Sulyap</h4>
+                                <p class="cf-artist">Juan Dela Cruz • BFA 4A</p>
+                            </div>
+                            <span class="tag">Painting</span>
+                        </div>
+                        <button class="cf-btn open-art-modal">View Artwork</button>
+                    </div>
+                </article>
+
+                <article class="art-grid-card" data-category="painting" data-title="Barong at Saya" data-artist="Maria Santos" data-program="BFA 4A" data-medium="Watercolor" data-desc="Celebrating the heritage and vibrant textiles of Pandi, Bulacan.">
+                    <div class="art-grid-img">
+                        <img src="images/art-2.jpg" alt="Barong at Saya">
+                    </div>
+                    <div class="art-grid-body">
+                        <div class="art-meta-row">
+                            <div>
+                                <h4>Barong at Saya</h4>
+                                <p class="cf-artist">Maria Santos • BFA 4A</p>
+                            </div>
+                            <span class="tag gold">Watercolor</span>
+                        </div>
+                        <button class="cf-btn open-art-modal">View Artwork</button>
+                    </div>
+                </article>
+
+                <article class="art-grid-card" data-category="architecture" data-title="Brutalist Courtyard" data-artist="Miguel Reyes" data-program="BS Arch 3B" data-medium="3D Render" data-desc="Reimagining tropical daylighting inside a minimalist campus pavilion.">
+                    <div class="art-grid-img">
+                        <img src="images/art-3.jpg" alt="Brutalist Courtyard">
+                    </div>
+                    <div class="art-grid-body">
+                        <div class="art-meta-row">
+                            <div>
+                                <h4>Brutalist Courtyard</h4>
+                                <p class="cf-artist">Miguel Reyes • BS Arch 3B</p>
+                            </div>
+                            <span class="tag">Architecture</span>
+                        </div>
+                        <button class="cf-btn open-art-modal">View Artwork</button>
+                    </div>
+                </article>
+
+                <article class="art-grid-card" data-category="digital" data-title="Neon Solitude" data-artist="Ana Garcia" data-program="BFA 3A" data-medium="Digital Illustration" data-desc="Exploring urban isolation through bold chiaroscuro and rim light.">
+                    <div class="art-grid-img">
+                        <img src="images/art-4.jpg" alt="Neon Solitude">
+                    </div>
+                    <div class="art-grid-body">
+                        <div class="art-meta-row">
+                            <div>
+                                <h4>Neon Solitude</h4>
+                                <p class="cf-artist">Ana Garcia • BFA 3A</p>
+                            </div>
+                            <span class="tag gold">Digital Art</span>
+                        </div>
+                        <button class="cf-btn open-art-modal">View Artwork</button>
+                    </div>
+                </article>
+
+                <article class="art-grid-card" data-category="mixed" data-title="LIKHĀYA Concept" data-artist="Carlos Mendoza" data-program="BFA 4A" data-medium="Mixed Media" data-desc="Gender-neutral silhouettes inspired by traditional Filipiñana weave.">
+                    <div class="art-grid-img">
+                        <img src="images/art-5.jpg" alt="LIKHĀYA Concept">
+                    </div>
+                    <div class="art-grid-body">
+                        <div class="art-meta-row">
+                            <div>
+                                <h4>LIKHĀYA Concept</h4>
+                                <p class="cf-artist">Carlos Mendoza • BFA 4A</p>
+                            </div>
+                            <span class="tag">Mixed Media</span>
+                        </div>
+                        <button class="cf-btn open-art-modal">View Artwork</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 10. SUBMIT YOUR ARTWORK SECTION (Renamed ID to avoid duplicate conflict with modal) -->
+        <section id="submit-artwork" class="section">
+            <div class="section-header">
+                <span class="tag gold">Open Call for Creatives</span>
+                <h2 class="section-title">Submit Your Artwork</h2>
+                <p class="section-desc">
+                    Want your work featured in the BulSU CAFA Student Art Gallery? Share your piece and artist statement below.
+                </p>
+            </div>
+
+            <div class="report-form-wrapper glass-card">
+                <form id="artworkSubmitForm" class="lost-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="artistName">Full Name / Artist Name *</label>
+                            <input type="text" id="artistName" name="artistName" placeholder="e.g. Juan Dela Cruz" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="artistProgram">Program & Year/Section *</label>
+                            <input type="text" id="artistProgram" name="artistProgram" placeholder="e.g. BFA 4A / BS Arch 3B" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="artworkTitle">Artwork Title *</label>
+                            <input type="text" id="artworkTitle" name="artworkTitle" placeholder="e.g. Sa Isang Sulyap" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="artworkCategory">Category / Medium *</label>
+                            <select id="artworkCategory" name="artworkCategory" required>
+                                <option value="" disabled selected>Select category</option>
+                                <option value="Painting">Painting (Watercolor / Acrylic / Oil)</option>
+                                <option value="Digital Art">Digital Art / Illustration</option>
+                                <option value="Architecture">Architecture / 3D Render / Plate</option>
+                                <option value="Mixed Media">Mixed Media / Sculpture / Fashion</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="artistContact">Facebook / Instagram / Email (for credit & updates) *</label>
+                        <input type="text" id="artistContact" name="artistContact" placeholder="e.g. fb.com/username or email@bulsu.edu.ph" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="artistStatement">Short Artist Statement / Concept *</label>
+                        <textarea id="artistStatement" name="artistStatement" rows="4" placeholder="Tell us about your inspiration, medium, and concept behind this piece..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="artworkFile">Upload High-Res Artwork (JPG / PNG) *</label>
+                        <input type="file" id="artworkFile" name="artworkFile" accept="image/*" required>
+                    </div>
+
+                    <div class="form-actions">
+                    <button type="submit" id="artSubmitBtn" class="btn-submit-report">Submit Artwork</button>
+                    <a href="#student-gallery-all" class="btn-outline">← Back to All Artworks</a>
+                </div>
+
+                <div id="artSubmitStatus" class="report-success" style="display: none;">
+                    ✓ Thank you for submitting! Your artwork will be reviewed by the BulSU CAFA LSC before being featured in the gallery.
+                </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE ARTWORK LIGHTBOX MODAL -->
+        <div class="art-modal" id="artModal" aria-hidden="true">
+            <div class="art-modal-backdrop" id="artModalBackdrop"></div>
+            <div class="art-modal-dialog">
+                <button class="art-modal-close" id="artModalClose" aria-label="Close modal">✕</button>
+                <div class="art-modal-img">
+                    <img id="modalImg" src="" alt="">
+                </div>
+                <div class="art-modal-content">
+                    <span class="tag gold" id="modalMedium"></span>
+                    <h3 id="modalTitle"></h3>
+                    <p class="modal-artist" id="modalArtist"></p>
+                    <p class="modal-desc" id="modalDesc"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12. STUDENT SERVICES & RESOURCES -->
+        <section id="resources" class="section">
+            <div class="section-header">
+                <span class="tag">Student Support</span>
+                <h2 class="section-title">Student Services & Resources</h2>
+                <p class="section-desc">
+                    Access essential forms, academic guides, and direct student support channels
+                    prepared by the CAFA Local Student Council.
+                </p>
+            </div>
+
+            <div class="grid-3">
+                <div class="glass-card">
+                    <span class="tag gold">Forms</span>
+                    <h3>Student Concern Form</h3>
+                    <p>Report academic, facility, or student welfare concerns confidentially so the council can assist you.</p>
+                    <a href="#student-concern-form" class="card-link">Submit a Concern →</a>
+                </div>
+                <div class="glass-card">
+                    <span class="tag">Academics</span>
+                    <h3>Enrollment & Curriculum Guides</h3>
+                    <p>Downloadable checklists, academic calendar dates, and shifting/adding-dropping procedures.</p>
+                    <a href="#" class="card-link">Download Guides →</a>
+                </div>
+                <div class="glass-card">
+                    <span class="tag gold">References</span>
+                    <h3>Thesis & Plate Resources</h3>
+                    <p>Formatting templates, printing guidelines, and curated references for Architecture and Fine Arts plates.</p>
+                    <a href="#" class="card-link">Browse Resources →</a>
+                </div>
+                <div class="glass-card">
+    <span class="tag gold">Donations</span>
+    <h3>Support &amp; Donations</h3>
+    <p>Help sustain student welfare drives, art supply banks, and council initiatives through GCash, Maya, or GoTyme Bank transfers.</p>
+    <a href="#donation-channels" class="card-link">View Donation Channels &rarr;</a>
+</div>
+        </section>
+
+        <!-- STUDENT CONCERN FORM SECTION -->
+        <section id="student-concern-form" class="section">
+            <div class="section-header">
+                <span class="tag-pill">FORMS</span>
+                <h2>Student Concern Form</h2>
+                <p>Report academic, facility, or student welfare concerns confidentially so the council can assist you.</p>
+            </div>
+
+            <div class="report-form-wrapper">
+                <form id="concernForm" class="lost-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="concernName">Full Name (Optional for anonymous)</label>
+                            <input type="text" id="concernName" placeholder="e.g., Juan Dela Cruz or leave blank">
+                        </div>
+                        <div class="form-group">
+                            <label for="concernProgram">Program, Year &amp; Section *</label>
+                            <input type="text" id="concernProgram" placeholder="e.g., BFA 4A / BS Arch 2B" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="concernEmail">BulSU Email / Contact *</label>
+                            <input type="text" id="concernEmail" placeholder="name@bulsu.edu.ph or FB link" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="concernCategory">Concern Category *</label>
+                            <select id="concernCategory" required>
+                                <option value="" disabled selected>Select category</option>
+                                <option value="Academic">Academic (Grades, Subjects, Faculty)</option>
+                                <option value="Facility">Facility &amp; Equipment (Rooms, Studios, CR)</option>
+                                <option value="Student Welfare">Student Welfare &amp; Mental Health</option>
+                                <option value="GEDIC / Harassment">Gender Equality, Diversity &amp; Inclusion (GEDIC)</option>
+                                <option value="Council / Org">Student Council &amp; Organization Matters</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="concernUrgency">Priority Level *</label>
+                            <select id="concernUrgency" required>
+                                <option value="Normal">Normal (Within 3–5 days)</option>
+                                <option value="High">High (Within 24–48 hours)</option>
+                                <option value="Urgent">Urgent (Immediate attention)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="concernLocation">Location / Subject (Optional)</label>
+                            <input type="text" id="concernLocation" placeholder="e.g., Rm 302, Studio B, or Course Code">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="concernDetails">Describe Your Concern *</label>
+                        <textarea id="concernDetails" rows="5" placeholder="Please share the details, dates, or specific support you need..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="concernFile">Supporting Attachment (Optional)</label>
+                        <input type="file" id="concernFile" accept="image/*,.pdf,.doc,.docx">
+                    </div>
+
+                    <label class="concern-checkbox">
+                        <input type="checkbox" id="concernConfidential" checked>
+                        <span>Keep my identity strictly confidential (accessible only to authorized CAFA LSC officers).</span>
+                    </label>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit-report">Submit Concern</button>
+                        <a href="#resources" class="btn-outline">Back to Resources</a>
+                    </div>
+
+                    <div id="concernSuccess" class="report-success" style="display: none;">
+                        Your concern has been recorded confidentially. The BulSU CAFA LSC will review it and reach out through your provided contact details if needed.
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 13. FAQ (FREQUENTLY ASKED QUESTIONS) -->
+        <section id="faq" class="section">
+            <div class="section-header">
+                <span class="tag">Help Desk</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-desc">
+                    Quick answers to common questions from freshies and continuing CAFA students.
+                </p>
+            </div>
+
+            <div class="faq-list" id="faqList">
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span>How can I join a CAFA LSC committee?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>
+                            Watch for our official committee recruitment posts at the start of each semester,
+                            or visit the Committees section above to see which branch matches your skills and interests.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span>Where can I submit a concern about a class or facility?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>
+                            You can send it through the Student Concern Form under Student Services &amp; Resources,
+                            message our official social media page, or approach your respective Board Member directly.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span>Are CAFA organizations open to incoming first-year students?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>
+                            Yes! Most recognized academic, arts, and interest-based organizations welcome freshies
+                            during their general membership drives and college orientations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ask a Question Card -->
+            <div class="report-form-wrapper" style="margin-top: 2.5rem; max-width: 760px; margin-left: auto; margin-right: auto;">
+                <div class="glass-card" style="padding: 2rem;">
+                    <span class="tag gold">Ask the Council</span>
+                    <h3 style="margin: 0.75rem 0 0.35rem; color: #fff;">Have a question not listed above?</h3>
+                    <p style="margin: 0 0 1.25rem; color: rgba(255,255,255,0.75); font-size: 0.95rem;">
+                        Submit your question below. Our team will answer it and may feature it in the FAQs for other CAFA students.
+                    </p>
+
+                    <form id="faqAskForm" class="lost-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="faqAskerName">Your Name (Optional)</label>
+                                <input type="text" id="faqAskerName" placeholder="e.g., Juan Dela Cruz or leave blank">
+                            </div>
+                            <div class="form-group">
+                                <label for="faqAskerEmail">BulSU Email / Contact (Optional)</label>
+                                <input type="text" id="faqAskerEmail" placeholder="For direct follow-up">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="faqQuestionInput">Your Question *</label>
+                            <textarea id="faqQuestionInput" rows="3" placeholder="Type your question here..." required></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="faqSubmitBtn" class="btn-submit-report">Submit Question</button>
+                        </div>
+
+                        <div id="faqSuccessMsg" class="report-success" style="display: none;">
+                            Salamat! Naipadala na ang iyong tanong sa CAFA LSC Help Desk. I-a-update namin ito sa FAQs kapag nasagot na.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. OWLWAYS FOUND: LOST AND FOUND SYSTEM -->
+        <section id="lost-and-found" class="section">
+            <div class="glass-card" style="text-align: center; padding: 3rem 2rem; border-color: rgba(224, 159, 62, 0.35);">
+                <span class="tag gold">Campus Service</span>
+                <h2 class="section-title" style="margin-top: 0.75rem;">OWLways Found: The Lost and Found System</h2>
+                <p class="section-desc" style="margin: 0 auto 2rem;">
+                    Misplaced a plate, toolkit, ID, or gadget inside the College of Architecture and Fine Arts?
+                    Use our official tracking system to report lost items or claim found belongings turned over to the council.
+                </p>
+                <div class="hero-actions" style="justify-content: center;">
+                    <a href="#report-lost-item" class="btn-primary">Report a Lost Item</a>
+                    <a href="#view-found-items" class="btn-outline">View Found Items</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPORT A LOST ITEM SECTION (OWLWAYS FOUND) -->
+        <section id="report-lost-item" class="section">
+            <div class="section-header">
+                <span class="tag gold">OWLways Found</span>
+                <h2 class="section-title">Report a Missing Object</h2>
+                <p class="section-desc">
+                    Fill out the details below so the BulSU CAFA LSC can help track and match your lost plate, toolkit, ID, or personal item.
+                </p>
+            </div>
+
+            <div class="report-form-wrapper glass-card">
+                <form id="lostItemForm" class="lost-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reporterName">Full Name *</label>
+                            <input type="text" id="reporterName" name="reporterName" placeholder="e.g. Juan Dela Cruz" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="programSection">Program & Year/Section *</label>
+                            <input type="text" id="programSection" name="programSection" placeholder="e.g. BFA 4A / BS Arch 3B" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactInfo">Contact Number or Facebook Link *</label>
+                            <input type="text" id="contactInfo" name="contactInfo" placeholder="09XX-XXX-XXXX or fb.com/..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="itemCategory">Item Category *</label>
+                            <select id="itemCategory" name="itemCategory" required>
+                                <option value="" disabled selected>Select a category</option>
+                                <option value="Plate / Artwork">Plate / Artwork</option>
+                                <option value="Toolkit / Drafting Materials">Toolkit / Drafting Materials</option>
+                                <option value="ID / Documents">ID / Documents</option>
+                                <option value="Gadget / Electronics">Gadget / Electronics</option>
+                                <option value="Tumbler / Personal Item">Tumbler / Personal Item</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemName">Item Name *</label>
+                            <input type="text" id="itemName" name="itemName" placeholder="e.g. Black T-square, 18x24 Watercolor Plate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastSeenLocation">Last Seen Location & Date *</label>
+                            <input type="text" id="lastSeenLocation" name="lastSeenLocation" placeholder="e.g. Room 302, Dec 24, around 2 PM" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemDescription">Item Description (Color, Brand, Distinct Marks) *</label>
+                        <textarea id="itemDescription" name="itemDescription" rows="4" placeholder="Describe any stickers, name tags, scratches, or identifying details..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemPhoto">Upload Photo (Optional)</label>
+                        <input type="file" id="itemPhoto" name="itemPhoto" accept="image/*">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit-report">Submit Lost Item Report</button>
+                        <a href="#lost-and-found" class="btn-outline">← Back to OWLways Found</a>
+                    </div>
+
+                    <div id="reportSuccessMsg" class="report-success" style="display: none;">
+                        ✓ Your lost item report has been submitted! Please check your contact details or visit the CAFA LSC Office for updates.
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- VIEW FOUND ITEMS SECTION (OWLWAYS FOUND) -->
+        <section id="view-found-items" class="section">
+            <div class="section-header">
+                <span class="tag gold">OWLways Found</span>
+                <h2 class="section-title">Found & Claimed Items Log</h2>
+                <p class="section-desc">
+                    Track belongings turned over to the BulSU CAFA LSC. Filter by status or search for your item below.
+                </p>
+                <div class="gallery-actions">
+                    <a href="#report-lost-item" class="btn-submit-report" style="text-decoration:none; display:inline-block;">Report a Missing Item</a>
+                    <a href="#lost-and-found" class="btn-outline">← Back to OWLways Found</a>
+                </div>
+            </div>
+
+            <div class="found-controls">
+                <input type="text" id="foundSearchInput" class="found-search" placeholder="Search item name, location, or category...">
+                <div class="found-filters" id="foundFilters">
+                    <button class="filter-pill active" data-status="all">All Items</button>
+                    <button class="filter-pill" data-status="unclaimed">Unclaimed</button>
+                    <button class="filter-pill" data-status="pending">Pending Verification</button>
+                    <button class="filter-pill" data-status="claimed">Claimed</button>
+                </div>
+            </div>
+
+            <div class="found-grid" id="foundGrid">
+                <article class="found-card glass-card" data-status="unclaimed" data-search="black t-square drafting room 302 toolkit">
+                    <div class="found-img-wrap">
+                        <img src="images/found-1.jpg" alt="Black T-Square">
+                        <span class="status-badge unclaimed">Unclaimed</span>
+                    </div>
+                    <div class="found-body">
+                        <span class="tag">Toolkit</span>
+                        <h4>Black Metal T-Square (24")</h4>
+                        <p class="found-meta"><strong>Found at:</strong> Room 302, CAFA Bldg.</p>
+                        <p class="found-meta"><strong>Date Found:</strong> Dec 22, 2026</p>
+                        <p class="found-desc">Has a small white sticker near the handle. Turned over to the LSC Office.</p>
+                        <a href="#report-lost-item" class="found-action-btn">Claim / Inquire →</a>
+                    </div>
+                </article>
+
+                <article class="found-card glass-card" data-status="claimed" data-search="student id juan dela cruz hallway">
+                    <div class="found-img-wrap">
+                        <img src="images/found-2.jpg" alt="Student ID">
+                        <span class="status-badge claimed">Claimed</span>
+                    </div>
+                    <div class="found-body">
+                        <span class="tag gold">ID / Documents</span>
+                        <h4>BulSU Student ID (BFA)</h4>
+                        <p class="found-meta"><strong>Found at:</strong> 2nd Floor Hallway</p>
+                        <p class="found-meta"><strong>Date Found:</strong> Dec 20, 2026</p>
+                        <p class="found-desc">Returned and verified with the owner on Dec 21, 2026.</p>
+                        <span class="found-claimed-note">✓ Already Returned</span>
+                    </div>
+                </article>
+
+                <article class="found-card glass-card" data-status="pending" data-search="aquaflask tumbler maroon studio">
+                    <div class="found-img-wrap">
+                        <img src="images/found-3.jpg" alt="Maroon Tumbler">
+                        <span class="status-badge pending">Pending</span>
+                    </div>
+                    <div class="found-body">
+                        <span class="tag">Personal Item</span>
+                        <h4>Maroon Insulated Tumbler (32oz)</h4>
+                        <p class="found-meta"><strong>Found at:</strong> Fine Arts Studio 1</p>
+                        <p class="found-meta"><strong>Date Found:</strong> Dec 23, 2026</p>
+                        <p class="found-desc">Awaiting owner verification at the CAFA LSC Office.</p>
+                        <a href="#report-lost-item" class="found-action-btn">Verify Ownership →</a>
+                    </div>
+                </article>
+
+                <article class="found-card glass-card" data-status="unclaimed" data-search="watercolor palette brush set lobby">
+                    <div class="found-img-wrap">
+                        <img src="images/found-4.jpg" alt="Watercolor Palette">
+                        <span class="status-badge unclaimed">Unclaimed</span>
+                    </div>
+                    <div class="found-body">
+                        <span class="tag gold">Plate / Art Materials</span>
+                        <h4>Metal Watercolor Palette & Brush Roll</h4>
+                        <p class="found-meta"><strong>Found at:</strong> CAFA Lobby Bench</p>
+                        <p class="found-meta"><strong>Date Found:</strong> Dec 24, 2026</p>
+                        <p class="found-desc">Wrapped in a canvas pouch with 5 round brushes inside.</p>
+                        <a href="#report-lost-item" class="found-action-btn">Claim / Inquire →</a>
+                    </div>
+                </article>
+            </div>
+
+            <p id="foundEmptyMsg" class="found-empty" style="display: none;">
+                No matching items found. Try another keyword or filter.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- 14. FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="CAFA_LSC.png" alt="BulSU CAFA LSC Logo">
+                <div>
+                    <h4>BULSU CAFA LOCAL STUDENT COUNCIL</h4>
+                    <p>
+                        Bulacan State University<br>
+                        College of Architecture and Fine Arts<br>
+                        Local Student Council
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h5>Quick Links</h5>
+                <a href="#home">Home</a>
+                <a href="#faq">FAQs</a>
+                <a href="#committees">Committees</a>
+                <a href="#organizations">Organizations</a>
+            </div>
+
+            <div class="footer-links">
+                <h5>Connect</h5>
+                <a href="#events">Events & Updates</a>
+                <a href="#resources">Student Portal</a>
+                <a href="mailto:bulsucafalsc@gmail.com">bulsucafalsc@gmail.com</a>
+
+                <div class="social-links" style="margin-top: 0.75rem;">
+                    <a href="https://www.facebook.com/BulSUCAFALSC" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="BulSU CAFA LSC Facebook Page">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                        </svg>
+                        <span>Facebook</span>
+                    </a>
+
+                    <a href="https://www.instagram.com/bulsusgcafa.lsc/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="BulSU CAFA LSC Instagram Page">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                            <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5zm8.75 2.25a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/>
+                        </svg>
+                        <span>Instagram</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 BulSU CAFA Local Student Council. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Animated CAFA Owl Flyby -->
+    <div id="cafaOwlFlyby" class="owl-flyby" aria-hidden="true">
+        <svg class="owl-svg" viewBox="0 0 160 120" width="130" height="100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="owl-wing wing-left" d="M62 58 C38 28, 12 34, 4 56 C22 52, 34 62, 56 72 Z" fill="url(#owlGold)" stroke="#A31621" stroke-width="2"/>
+            <path class="owl-wing wing-right" d="M98 58 C122 28, 148 34, 156 56 C138 52, 126 62, 104 72 Z" fill="url(#owlGold)" stroke="#A31621" stroke-width="2"/>
+            <ellipse cx="80" cy="64" rx="22" ry="28" fill="#1a1414" stroke="#E09F3E" stroke-width="2.5"/>
+            <circle cx="80" cy="40" r="17" fill="#1a1414" stroke="#E09F3E" stroke-width="2.5"/>
+            <path d="M66 28 L58 14 L73 24 Z" fill="#E09F3E"/>
+            <path d="M94 28 L102 14 L87 24 Z" fill="#E09F3E"/>
+            <circle cx="73" cy="39" r="5" fill="#E09F3E"/>
+            <circle cx="87" cy="39" r="5" fill="#E09F3E"/>
+            <circle cx="73" cy="39" r="2.2" fill="#0d0a0b"/>
+            <circle cx="87" cy="39" r="2.2" fill="#0d0a0b"/>
+            <path d="M77 44 L83 44 L80 51 Z" fill="#A31621"/>
+            <defs>
+                <linearGradient id="owlGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#E09F3E"/>
+                    <stop offset="100%" stop-color="#A31621"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+    (() => {
+        const toggleBtn = document.getElementById('mobileSearchToggle');
+        const bar = document.getElementById('mobileFloatingSearch');
+        const input = document.getElementById('mfsInput');
+        const closeBtn = document.getElementById('mfsClose');
+        const resultsBox = document.getElementById('mfsResults');
+
+        if (!toggleBtn || !bar || !input || !resultsBox) return;
+
+        const items = [
+            { label: 'Home', id: 'home' },
+            { label: 'Governance', id: 'governance' },
+            { label: 'Governance Repository (Memos & Resolutions)', id: 'governance-repository' },
+            { label: 'Officers', id: 'officers' },
+            { label: 'Officer Evaluation', id: 'officer-evaluation' },
+            { label: 'Committees (GEDIC / PRSA)', id: 'committees' },
+            { label: 'Organizations', id: 'organizations' },
+            { label: 'Events Calendar', id: 'events' },
+            { label: 'Resources', id: 'resources' },
+            { label: 'OWLways Found (Lost & Found)', id: 'lost-and-found' },
+            { label: 'Student Concern Form', id: 'student-concern-form' }
+        ];
+
+        function renderResults(query = '') {
+            const q = query.trim().toLowerCase();
+            const matches = q
+                ? items.filter((i) => i.label.toLowerCase().includes(q))
+                : items.slice(0, 6);
+
+            resultsBox.innerHTML = matches.length
+                ? matches
+                      .map(
+                          (m) =>
+                              `<a href="#${m.id}" class="mfs-result-item" data-jump="${m.id}">${m.label}</a>`
+                      )
+                      .join('')
+                : `<div class="mfs-result-item" style="opacity:0.6;">No matching section found.</div>`;
+        }
+
+        function openBar(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = bar.classList.toggle('open');
+            bar.setAttribute('aria-hidden', String(!isOpen));
+            if (isOpen) {
+                renderResults(input.value);
+                setTimeout(() => input.focus(), 80);
+            }
+        }
+
+        toggleBtn.addEventListener('click', openBar);
+        toggleBtn.addEventListener('touchend', openBar, { passive: false });
+
+        closeBtn?.addEventListener('click', () => {
+            bar.classList.remove('open');
+            bar.setAttribute('aria-hidden', 'true');
+        });
+
+        input.addEventListener('input', () => renderResults(input.value));
+
+        resultsBox.addEventListener('click', (e) => {
+            const link = e.target.closest('[data-jump]');
+            if (!link) return;
+            const target = document.getElementById(link.dataset.jump);
+            if (target) {
+                document.querySelectorAll('section[id]').forEach((s) => s.classList.remove('active-page'));
+                target.classList.add('active-page');
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            input.value = '';
+            bar.classList.remove('open');
+            bar.setAttribute('aria-hidden', 'true');
+        });
+    })();
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
+            authDomain: "cafaartworks-39562.firebaseapp.com",
+            projectId: "cafaartworks-39562",
+            storageBucket: "cafaartworks-39562.firebasestorage.app",
+            messagingSenderId: "211937538709",
+            appId: "1:211937538709:web:89475fe6775237b3a5e19c",
+            measurementId: "G-GSHCKE7RR3"
+        };
+
+        const CLOUD_NAME = "iniqxct3";
+        const UPLOAD_PRESET = "iniqxct3";
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let allApprovedArtworks = [];
+
+        // --- 1. MODAL TOGGLE ---
+        const modal = document.getElementById("artworkModal");
+        document.getElementById("openArtworkModalBtn")?.addEventListener("click", (e) => {
+            e.preventDefault();
+            if (modal) modal.style.display = "flex";
+        });
+        document.getElementById("closeArtworkModalBtn")?.addEventListener("click", () => {
+            if (modal) modal.style.display = "none";
+        });
+
+        // --- 2. CARD TEMPLATES ---
+        function createCoverflowCardHTML(art, index) {
+            return `
+                <article class="cf-card ${index === 0 ? "active" : ""}"
+                    data-index="${index}"
+                    data-title="${art.title}"
+                    data-artist="${art.artist}"
+                    data-program="${art.program}"
+                    data-medium="${art.category}">
+                    <div class="cf-img-wrap">
+                        <img src="${art.imageUrl}" alt="${art.title}">
+                    </div>
+                    <div class="cf-info">
+                        <span class="tag">${art.category}</span>
+                        <h4>${art.title}</h4>
+                        <p class="cf-artist">${art.artist} • ${art.program}</p>
+                        <a href="${art.imageUrl}" target="_blank" class="cf-btn open-art-modal" style="text-decoration:none; display:inline-block;">View Artwork</a>
+                    </div>
+                </article>
+            `;
+        }
+
+        function createGridCardHTML(art) {
+            return `
+                <div class="art-grid-card" data-category="${art.category.toLowerCase()}" style="background:rgba(18,16,16,0.92); border:1px solid rgba(224,159,62,0.28); border-radius:16px; overflow:hidden; color:#fff; display:flex; flex-direction:column;">
+                    <img src="${art.imageUrl}" alt="${art.title}" style="width:100%; height:220px; object-fit:cover; background:#111;">
+                    <div style="padding:16px; display:flex; flex-direction:column; gap:6px; text-align:center;">
+                        <span style="align-self:center; font-size:0.7rem; letter-spacing:0.5px; padding:4px 10px; border-radius:999px; background:rgba(163,22,33,0.35); color:#E09F3E; font-weight:600;">${art.category}</span>
+                        <h4 style="margin:4px 0 0; font-size:1.1rem;">${art.title}</h4>
+                        <p style="margin:0; font-size:0.85rem; color:#ccc;">${art.artist} • ${art.program}</p>
+                        <a href="${art.imageUrl}" target="_blank" style="margin-top:10px; display:block; padding:9px 12px; border-radius:8px; background:#A31621; color:#fff; text-decoration:none; font-size:0.85rem; font-weight:600;">View Artwork</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        let activeCarouselIndex = 0;
+
+        function getCarouselDisplayItems() {
+            const MIN_SLIDES = 4;
+            if (allApprovedArtworks.length === 0) return [];
+            if (allApprovedArtworks.length >= MIN_SLIDES) return allApprovedArtworks;
+
+            const clones = [];
+            for (let i = 0; i < MIN_SLIDES; i++) {
+                clones.push({
+                    ...allApprovedArtworks[i % allApprovedArtworks.length],
+                    _isClone: i >= allApprovedArtworks.length
+                });
+            }
+            return clones;
+        }
+
+        function updateCarouselClasses() {
+            const track = document.getElementById("coverflowTrack");
+            if (!track) return;
+            const cards = Array.from(track.querySelectorAll(".cf-card"));
+            const total = cards.length;
+            if (total === 0) return;
+
+            activeCarouselIndex = ((activeCarouselIndex % total) + total) % total;
+
+            cards.forEach((card, i) => {
+                card.classList.remove("active", "prev", "next", "far-prev", "far-next", "hidden-card");
+                const rawDiff = (i - activeCarouselIndex + total) % total;
+                const signedDiff = rawDiff > total / 2 ? rawDiff - total : rawDiff;
+
+                if (signedDiff === 0) card.classList.add("active");
+                else if (signedDiff === -1) card.classList.add("prev");
+                else if (signedDiff === 1) card.classList.add("next");
+                else if (signedDiff < -1) card.classList.add("far-prev");
+                else card.classList.add("far-next");
+
+                card.style.position = "absolute";
+                card.style.left = "50%";
+                card.style.transition = "transform 0.35s ease, opacity 0.35s ease";
+
+                if (signedDiff === 0) {
+                    card.style.transform = "translateX(-50%) scale(1)";
+                    card.style.opacity = "1";
+                    card.style.zIndex = "3";
+                    card.style.pointerEvents = "auto";
+                } else if (signedDiff === -1) {
+                    card.style.transform = "translateX(calc(-50% - 260px)) scale(0.84)";
+                    card.style.opacity = "0.72";
+                    card.style.zIndex = "2";
+                    card.style.pointerEvents = "auto";
+                } else if (signedDiff === 1) {
+                    card.style.transform = "translateX(calc(-50% + 260px)) scale(0.84)";
+                    card.style.opacity = "0.72";
+                    card.style.zIndex = "2";
+                    card.style.pointerEvents = "auto";
+                } else {
+                    card.style.transform = `translateX(calc(-50% + ${signedDiff * 340}px)) scale(0.72)`;
+                    card.style.opacity = "0";
+                    card.style.zIndex = "1";
+                    card.style.pointerEvents = "none";
+                }
+            });
+
+            track.style.position = "relative";
+            track.style.zIndex = "1";
+            track.style.transform = "none";
+        }
+
+        function initCarouselControls() {
+            const prevBtn =
+                document.getElementById("coverflowPrev") ||
+                document.querySelector(".cf-prev, .carousel-prev, [data-carousel='prev']");
+            const nextBtn =
+                document.getElementById("coverflowNext") ||
+                document.querySelector(".cf-next, .carousel-next, [data-carousel='next']");
+
+            for (const btn of [prevBtn, nextBtn]) {
+                if (btn) {
+                    btn.style.position = btn.style.position || "relative";
+                    btn.style.zIndex = "20";
+                    btn.style.pointerEvents = "auto";
+                }
+            }
+
+            if (prevBtn && prevBtn.dataset.bound !== "true") {
+                prevBtn.dataset.bound = "true";
+                prevBtn.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    activeCarouselIndex -= 1;
+                    updateCarouselClasses();
+                });
+            }
+
+            if (nextBtn && nextBtn.dataset.bound !== "true") {
+                nextBtn.dataset.bound = "true";
+                nextBtn.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    activeCarouselIndex += 1;
+                    updateCarouselClasses();
+                });
+            }
+        }
+
+        function renderCarousel() {
+            const track = document.getElementById("coverflowTrack");
+            if (!track || allApprovedArtworks.length === 0) return;
+
+            const displayItems = getCarouselDisplayItems();
+            track.innerHTML = displayItems
+                .map((art, i) => createCoverflowCardHTML(art, i))
+                .join("");
+
+            activeCarouselIndex = 0;
+            updateCarouselClasses();
+            initCarouselControls();
+        }
+
+        function renderGrid(filter = "ALL") {
+            const grid = document.getElementById("artworkGrid");
+            if (!grid) return;
+
+            const filtered = filter === "ALL"
+                ? allApprovedArtworks
+                : allApprovedArtworks.filter((a) => (a.category || "").toUpperCase() === filter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p style="color:#aaa; grid-column:1/-1; text-align:center;">No artworks found in this category yet.</p>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(createGridCardHTML).join("");
+        }
+
+        async function loadApprovedArtworks() {
+            try {
+                const q = query(collection(db, "artworks"), where("status", "==", "approved"));
+                const snapshot = await getDocs(q);
+                allApprovedArtworks = snapshot.docs.map((doc) => doc.data());
+
+                renderCarousel();
+                renderGrid("ALL");
+            } catch (err) {
+                console.error("Error loading artworks:", err);
+            }
+        }
+
+        // --- 4. FILTER PILLS ---
+        document.querySelectorAll("#galleryFilters .filter-pill").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll("#galleryFilters .filter-pill").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                const filterValue = (btn.dataset.filter || btn.textContent).trim().toUpperCase();
+                renderGrid(filterValue === "ALL WORKS" || filterValue === "ALL" ? "ALL" : filterValue);
+            });
+        });
+
+        // --- 5. FORM SUBMISSION (Cloudinary Upload + Firestore Save) ---
+        const form = document.getElementById("artworkSubmitForm");
+        const statusEl = document.getElementById("artSubmitStatus") || document.getElementById("artworkSuccessMsg");
+        const submitBtn = document.getElementById("artSubmitBtn") || form?.querySelector('button[type="submit"]');
+
+        if (form) {
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                const fileInput = document.getElementById("artworkFile") || document.getElementById("artImage");
+                const file = fileInput?.files?.[0];
+                if (!file) {
+                    if (statusEl) {
+                        statusEl.style.display = "block";
+                        statusEl.textContent = "Please choose an image file first.";
+                    }
+                    return;
+                }
+
+                const title = (document.getElementById("artworkTitle")?.value || document.getElementById("artTitle")?.value || "").trim();
+                const artist = (document.getElementById("artistName")?.value || document.getElementById("artArtist")?.value || "").trim();
+                const program = (document.getElementById("artistProgram")?.value || document.getElementById("artProgram")?.value || "").trim();
+                const category = (document.getElementById("artworkCategory")?.value || document.getElementById("artCategory")?.value || "UNCATEGORIZED").trim().toUpperCase();
+                const contact = (document.getElementById("artistContact")?.value || "").trim();
+                const statement = (document.getElementById("artistStatement")?.value || "").trim();
+
+                try {
+                    if (submitBtn) submitBtn.disabled = true;
+                    if (statusEl) {
+                        statusEl.style.display = "block";
+                        statusEl.textContent = "Uploading artwork...";
+                    }
+
+                    const formData = new FormData();
+                    formData.append("file", file);
+                    formData.append("upload_preset", UPLOAD_PRESET);
+
+                    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
+                        method: "POST",
+                        body: formData
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.secure_url) {
+                        throw new Error(data.error?.message || "Cloudinary upload failed");
+                    }
+
+                    if (statusEl) statusEl.textContent = "Saving submission...";
+
+                    await addDoc(collection(db, "artworks"), {
+                        title,
+                        artist,
+                        program,
+                        category,
+                        contact,
+                        statement,
+                        imageUrl: data.secure_url,
+                        publicId: data.public_id,
+                        status: "pending",
+                        createdAt: serverTimestamp()
+                    });
+
+                    if (statusEl) {
+                        statusEl.style.display = "block";
+                        statusEl.textContent = "✓ Submitted! Waiting for admin approval.";
+                    }
+                    form.reset();
+
+                    setTimeout(() => {
+                        if (modal) modal.style.display = "none";
+                    }, 1800);
+                } catch (err) {
+                    console.error(err);
+                    if (statusEl) {
+                        statusEl.style.display = "block";
+                        statusEl.textContent = "Upload failed: " + err.message;
+                    }
+                } finally {
+                    if (submitBtn) submitBtn.disabled = false;
+                }
+            });
+        }
+
+        loadApprovedArtworks();
+    </script>
+
+    <!-- OWLWAYS FOUND: FIREBASE + CLOUDINARY SYSTEM -->
+<script type="module">
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+        getFirestore, collection, addDoc, getDocs, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
+        authDomain: "cafaartworks-39562.firebaseapp.com",
+        projectId: "cafaartworks-39562",
+        storageBucket: "cafaartworks-39562.firebasestorage.app",
+        messagingSenderId: "211937538709",
+        appId: "1:211937538709:web:89475fe6775237b3a5e19c",
+        measurementId: "G-GSHCKE7RR3"
+    };
+
+    const CLOUD_NAME = "iniqxct3";
+    const UPLOAD_PRESET = "iniqxct3";
+
+    // I-reuse yung existing Firebase app para walang duplicate error
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let allLostItems = [];
+    let currentStatusFilter = "all";
+
+    // --- 1. RENDER FOUND & CLAIMED ITEMS GRID ---
+    function renderLostItems() {
+        const grid = document.getElementById("foundGrid");
+        const emptyMsg = document.getElementById("foundEmptyMsg");
+        const searchVal = (document.getElementById("foundSearchInput")?.value || "").trim().toLowerCase();
+
+        if (!grid) return;
+
+        // Kung wala pang laman ang Firebase, panatilihin muna yung sample cards
+        if (allLostItems.length === 0) return;
+
+        const filtered = allLostItems.filter((item) => {
+            const matchesStatus = currentStatusFilter === "all" || (item.status || "").toLowerCase() === currentStatusFilter;
+            const textPool = `${item.itemName} ${item.lastSeenLocation} ${item.category} ${item.description}`.toLowerCase();
+            const matchesSearch = !searchVal || textPool.includes(searchVal);
+            return matchesStatus && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+            grid.innerHTML = "";
+            if (emptyMsg) emptyMsg.style.display = "block";
+            return;
+        }
+
+        if (emptyMsg) emptyMsg.style.display = "none";
+
+        grid.innerHTML = filtered.map((item) => {
+            const status = (item.status || "pending").toLowerCase();
+            const badgeText = status === "unclaimed" ? "Unclaimed" : status === "claimed" ? "Claimed" : "Pending";
+            const imgSrc = item.imageUrl || "CAFA_LSC.png";
+
+            const actionHTML = status === "claimed"
+                ? `<span class="found-claimed-note">✓ Already Returned</span>`
+                : `<a href="#report-lost-item" class="found-action-btn">${status === "unclaimed" ? "Claim / Inquire →" : "Verify Ownership →"}</a>`;
+
+            return `
+                <article class="found-card glass-card" data-status="${status}">
+                    <div class="found-img-wrap">
+                        <img src="${imgSrc}" alt="${item.itemName}" style="object-fit:cover;">
+                        <span class="status-badge ${status}">${badgeText}</span>
+                    </div>
+                    <div class="found-body">
+                        <span class="tag">${item.category}</span>
+                        <h4>${item.itemName}</h4>
+                        <p class="found-meta"><strong>Location:</strong> ${item.lastSeenLocation}</p>
+                        <p class="found-meta"><strong>Reported by:</strong> ${item.reporterName} (${item.programSection})</p>
+                        <p class="found-desc">${item.description}</p>
+                        ${actionHTML}
+                    </div>
+                </article>
+            `;
+        }).join("");
+    }
+
+    // --- 2. LOAD ITEMS MULA SA FIRESTORE ---
+    async function loadLostItems() {
+        try {
+            const snapshot = await getDocs(collection(db, "lost_items"));
+            allLostItems = snapshot.docs.map((doc) => doc.data());
+            renderLostItems();
+        } catch (err) {
+            console.error("Error loading OWLways Found items:", err);
+        }
+    }
+
+    // --- 3. FILTER PILLS & SEARCH ---
+    document.querySelectorAll("#foundFilters .filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll("#foundFilters .filter-pill").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentStatusFilter = (btn.dataset.status || "all").toLowerCase();
+            renderLostItems();
+        });
+    });
+
+    document.getElementById("foundSearchInput")?.addEventListener("input", renderLostItems);
+
+    // --- 4. FORM SUBMISSION (Optional Cloudinary Upload + Firestore Save) ---
+    const lostForm = document.getElementById("lostItemForm");
+    const successMsg = document.getElementById("reportSuccessMsg");
+
+    if (lostForm) {
+        lostForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const submitBtn = lostForm.querySelector('button[type="submit"]');
+            const fileInput = document.getElementById("itemPhoto");
+            const file = fileInput?.files?.[0];
+
+            try {
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = "Submitting...";
+                }
+
+                let imageUrl = "";
+                if (file) {
+                    const formData = new FormData();
+                    formData.append("file", file);
+                    formData.append("upload_preset", UPLOAD_PRESET);
+
+                    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
+                        method: "POST",
+                        body: formData
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error?.message || "Image upload failed");
+                    imageUrl = data.secure_url;
+                }
+
+                await addDoc(collection(db, "lost_items"), {
+                    reporterName: document.getElementById("reporterName").value.trim(),
+                    programSection: document.getElementById("programSection").value.trim(),
+                    contactInfo: document.getElementById("contactInfo").value.trim(),
+                    category: document.getElementById("itemCategory").value,
+                    itemName: document.getElementById("itemName").value.trim(),
+                    lastSeenLocation: document.getElementById("lastSeenLocation").value.trim(),
+                    description: document.getElementById("itemDescription").value.trim(),
+                    imageUrl: imageUrl,
+                    status: "pending",
+                    createdAt: serverTimestamp()
+                });
+
+                if (successMsg) {
+                    successMsg.style.display = "block";
+                    successMsg.textContent = "✓ Your report has been submitted to OWLways Found! The CAFA LSC will verify and update its status.";
+                }
+                lostForm.reset();
+                await loadLostItems();
+            } catch (err) {
+                console.error(err);
+                alert("Hindi na-submit: " + err.message);
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Submit Lost Item Report";
+                }
+            }
+        });
+    }
+
+    loadLostItems();
+</script>
+
+<!-- CONCERNS & OFFICER EVALUATIONS: FIREBASE INTEGRATION -->
+<script type="module">
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
+        authDomain: "cafaartworks-39562.firebaseapp.com",
+        projectId: "cafaartworks-39562",
+        storageBucket: "cafaartworks-39562.firebasestorage.app",
+        messagingSenderId: "211937538709",
+        appId: "1:211937538709:web:89475fe6775237b3a5e19c",
+        measurementId: "G-GSHCKE7RR3"
+    };
+
+    const CLOUD_NAME = "iniqxct3";
+    const UPLOAD_PRESET = "iniqxct3";
+
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // --- 1. STUDENT CONCERN FORM ---
+    const concernForm = document.getElementById("concernForm");
+    const concernSuccess = document.getElementById("concernSuccess");
+
+    if (concernForm) {
+        concernForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const submitBtn = concernForm.querySelector('button[type="submit"]');
+            const fileInput = document.getElementById("concernFile");
+            const file = fileInput?.files?.[0];
+
+            try {
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = "Submitting...";
+                }
+
+                let attachmentUrl = "";
+                if (file) {
+                    const formData = new FormData();
+                    formData.append("file", file);
+                    formData.append("upload_preset", UPLOAD_PRESET);
+
+                    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`, {
+                        method: "POST",
+                        body: formData
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error?.message || "Attachment upload failed");
+                    attachmentUrl = data.secure_url;
+                }
+
+                const isConfidential = document.getElementById("concernConfidential")?.checked ?? true;
+
+                await addDoc(collection(db, "concerns"), {
+                    fullName: (document.getElementById("concernName")?.value || "").trim() || "Anonymous Student",
+                    programSection: (document.getElementById("concernProgram")?.value || "").trim(),
+                    contactInfo: (document.getElementById("concernEmail")?.value || "").trim(),
+                    category: document.getElementById("concernCategory")?.value || "Other",
+                    priority: document.getElementById("concernUrgency")?.value || "Normal",
+                    locationSubject: (document.getElementById("concernLocation")?.value || "").trim(),
+                    message: (document.getElementById("concernDetails")?.value || "").trim(),
+                    attachmentUrl: attachmentUrl,
+                    confidential: isConfidential,
+                    status: "open",
+                    createdAt: serverTimestamp()
+                });
+
+                if (concernSuccess) concernSuccess.style.display = "block";
+                concernForm.reset();
+            } catch (err) {
+                console.error(err);
+                alert("Hindi na-submit ang concern: " + err.message);
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Submit Concern";
+                }
+            }
+        });
+    }
+
+    // --- 2. OFFICER EVALUATION FORM ---
+    const evalForm = document.getElementById("officerEvalForm");
+    const evalSuccess = document.getElementById("evalSuccess");
+
+    // Live slider label sync (backup in case script.js doesn't update them)
+    const sliderPairs = [
+        ["rateLeadership", "scoreLeadership"],
+        ["rateComm", "scoreComm"],
+        ["rateTransparency", "scoreTransparency"],
+        ["rateService", "scoreService"]
+    ];
+    sliderPairs.forEach(([inputId, labelId]) => {
+        const inp = document.getElementById(inputId);
+        const lbl = document.getElementById(labelId);
+        if (inp && lbl) {
+            inp.addEventListener("input", () => {
+                lbl.textContent = `${inp.value} / 5`;
+            });
+        }
+    });
+
+    if (evalForm) {
+        evalForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const submitBtn = evalForm.querySelector('button[type="submit"]');
+            try {
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = "Submitting...";
+                }
+
+                const leadership = Number(document.getElementById("rateLeadership")?.value || 4);
+                const communication = Number(document.getElementById("rateComm")?.value || 4);
+                const transparency = Number(document.getElementById("rateTransparency")?.value || 4);
+                const service = Number(document.getElementById("rateService")?.value || 4);
+                const overallAverage = Number(((leadership + communication + transparency + service) / 4).toFixed(2));
+                const isAnon = document.getElementById("evalAnon")?.checked ?? true;
+
+                await addDoc(collection(db, "evaluations"), {
+                    officerName: document.getElementById("evalOfficer")?.value || "Unspecified Officer",
+                    evaluatorProgram: isAnon ? "Anonymous Student" : ((document.getElementById("evalProgram")?.value || "").trim() || "Anonymous Student"),
+                    isAnonymous: isAnon,
+                    leadership,
+                    communication,
+                    transparency,
+                    service,
+                    overallAverage,
+                    comments: (document.getElementById("evalFeedback")?.value || "").trim(),
+                    createdAt: serverTimestamp()
+                });
+
+                if (evalSuccess) evalSuccess.style.display = "block";
+                evalForm.reset();
+                sliderPairs.forEach(([inputId, labelId]) => {
+                    const inp = document.getElementById(inputId);
+                    const lbl = document.getElementById(labelId);
+                    if (inp && lbl) lbl.textContent = `${inp.value} / 5`;
+                });
+            } catch (err) {
+                console.error(err);
+                alert("Hindi na-submit ang evaluation: " + err.message);
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Submit Evaluation";
+                }
+            }
+        });
+    }
+</script>
+
+
+<!-- GOVERNANCE REPOSITORY: FIREBASE LIVE SYNC (governance_docs) -->
+<script type="module">
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
+        authDomain: "cafaartworks-39562.firebaseapp.com",
+        projectId: "cafaartworks-39562",
+        storageBucket: "cafaartworks-39562.firebasestorage.app",
+        messagingSenderId: "211937538709",
+        appId: "1:211937538709:web:89475fe6775237b3a5e19c",
+        measurementId: "G-GSHCKE7RR3"
+    };
+
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const statusLabels = {
+        "active": "Active / In Effect",
+        "draft": "Draft",
+        "superseded": "Superseded",
+        "ongoing": "On Going",
+        "completed": "Completed",
+        "not-started": "Not Started",
+        "archived": "Archived"
+    };
+
+    function toPreviewUrl(url) {
+        if (!url) return "";
+        // Convert Google Docs / Drive view links to embeddable preview links
+        if (url.includes("docs.google.com/document/d/")) {
+            return url.replace(/\/(edit|view).*$/, "/preview");
+        }
+        if (url.includes("drive.google.com/file/d/")) {
+            return url.replace(/\/(view|edit).*$/, "/preview");
+        }
+        return url;
+    }
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function createFolderCard(d) {
+        const cat = (d.category || "").toLowerCase();
+        const branch = (d.branch || "").toLowerCase();
+        const isMemo = cat === "memorandum";
+        const isExec = branch.includes("executive");
+        const isRes = cat === "resolution";
+        const isOrd = cat === "ordinance";
+        const isIgp = cat === "igp";
+
+        let repoCat = "memorandums";
+        let folderClass = "folder-exec";
+        let badgeClass = "issuance";
+        let tabLabel = isExec ? "EXEC • 2026" : "LEG • 2026";
+
+        if (isMemo) {
+            repoCat = "memorandums";
+            folderClass = isExec ? "folder-exec" : "folder-leg";
+            badgeClass = isExec ? "issuance" : "legislative";
+        } else if (isRes) {
+            repoCat = "resolutions";
+            folderClass = "folder-leg";
+            badgeClass = "legislative";
+            tabLabel = "RES • 2026";
+        } else if (isOrd) {
+            repoCat = "ordinances";
+            folderClass = "folder-policy";
+            badgeClass = "policy";
+            tabLabel = "ORD • 2026";
+        } else if (isIgp) {
+            repoCat = "igp";
+            folderClass = "folder-igp";
+            badgeClass = "fundraising";
+            tabLabel = "IGP • 2026";
+        }
+
+        const st = (d.status || (isMemo ? "active" : "ongoing")).toLowerCase();
+        const stLabel = statusLabels[st] || st;
+        const rawUrl = d.fileUrl || d.link || "";
+        const previewUrl = toPreviewUrl(rawUrl);
+
+        const safeTitle = escapeHtml(d.title || "Untitled File");
+        const safeCode = escapeHtml(d.code || "NO CODE");
+        const safeBranch = escapeHtml(d.branch || "CAFA LSC");
+        const safeDesc = escapeHtml(d.description || "");
+        const safeRawUrl = escapeHtml(rawUrl);
+        const safePreviewUrl = escapeHtml(previewUrl);
+
+        return `
+            <article class="glass-folder ${folderClass} repo-card" data-cat="${repoCat}">
+                <div class="folder-back">
+                    <span class="folder-tab">${tabLabel}</span>
+                </div>
+                <div class="folder-paper">
+                    <span class="paper-line short"></span>
+                    <span class="paper-line"></span>
+                    <span class="paper-line"></span>
+                </div>
+                <div class="folder-front">
+                    <span class="repo-badge ${badgeClass}">${safeCode} • ${escapeHtml(stLabel).toUpperCase()}</span>
+                    <h4>${safeTitle}</h4>
+                    <p class="repo-meta">${safeBranch}</p>
+                    <p class="repo-desc">${safeDesc}</p>
+                    <div class="repo-actions">
+                        ${rawUrl ? `
+                            <button type="button" class="btn-repo-view"
+                                data-title="${safeCode}: ${safeTitle}"
+                                data-url="${safePreviewUrl}">
+                                Read Here
+                            </button>
+                            <a href="${safeRawUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline">Open File</a>
+                        ` : `
+                            <a href="#student-concern-form" class="btn-outline">Inquire</a>
+                        `}
+                    </div>
+                </div>
+            </article>
+        `;
+    }
+
+    function applyRepoFilter() {
+        const activeTab = document.querySelector(".repo-tab.active");
+        const cat = activeTab ? activeTab.dataset.repoCat : "memorandums";
+        const q = (document.getElementById("repoSearch")?.value || "").trim().toLowerCase();
+
+        const memoGroup = document.querySelector('.repo-group[data-group="memorandums"]');
+        const othersGroup = document.querySelector('.folder-grid[data-group="others"]');
+        const emptyEl = document.getElementById("repoEmpty");
+
+        if (memoGroup) memoGroup.style.display = cat === "memorandums" ? "" : "none";
+        if (othersGroup) othersGroup.style.display = cat === "memorandums" ? "none" : "";
+
+        let visibleCount = 0;
+        document.querySelectorAll("#repoGrid .repo-card").forEach((card) => {
+            const matchCat = card.dataset.cat === cat;
+            const matchSearch = !q || card.textContent.toLowerCase().includes(q);
+            const show = matchCat && matchSearch;
+            card.style.display = show ? "" : "none";
+            if (show) visibleCount++;
+        });
+
+        if (emptyEl) emptyEl.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    async function loadGovernanceDocs() {
+        try {
+            const snapshot = await getDocs(collection(db, "governance_docs"));
+            const docs = snapshot.docs.map((doc) => doc.data());
+            if (docs.length === 0) return; // keep existing placeholder cards if Firestore is empty
+
+            const memoSubgroups = document.querySelectorAll('.repo-group[data-group="memorandums"] .repo-subgroup .folder-grid');
+            const execGrid = memoSubgroups[0];
+            const legGrid = memoSubgroups[1];
+            const othersGrid = document.querySelector('.folder-grid[data-group="others"]');
+
+            const execCards = [];
+            const legCards = [];
+            const otherCards = [];
+
+            docs.forEach((d) => {
+                const cat = (d.category || "").toLowerCase();
+                if (cat === "memorandum") {
+                    if ((d.branch || "").toLowerCase().includes("executive")) {
+                        execCards.push(createFolderCard(d));
+                    } else {
+                        legCards.push(createFolderCard(d));
+                    }
+                } else {
+                    otherCards.push(createFolderCard(d));
+                }
+            });
+
+            if (execGrid && execCards.length > 0) execGrid.innerHTML = execCards.join("");
+            if (legGrid && legCards.length > 0) legGrid.innerHTML = legCards.join("");
+            if (othersGrid && otherCards.length > 0) othersGrid.innerHTML = otherCards.join("");
+
+            applyRepoFilter();
+        } catch (err) {
+            console.error("Error loading governance docs:", err);
+        }
+    }
+
+    // Bind document preview modal for dynamically added cards
+    document.getElementById("repoGrid")?.addEventListener("click", (e) => {
+        const viewBtn = e.target.closest(".btn-repo-view");
+        if (!viewBtn) return;
+        const modal = document.getElementById("docViewerModal");
+        const titleEl = document.getElementById("docViewerTitle");
+        const frameEl = document.getElementById("docViewerFrame");
+        if (titleEl) titleEl.textContent = viewBtn.dataset.title || "Document Preview";
+        if (frameEl) frameEl.src = viewBtn.dataset.url || "";
+        if (modal) {
+            modal.classList.add("open");
+            modal.setAttribute("aria-hidden", "false");
+        }
+    });
+
+    document.querySelectorAll(".repo-tab").forEach((tab) => {
+        tab.addEventListener("click", () => setTimeout(applyRepoFilter, 0));
+    });
+    document.getElementById("repoSearch")?.addEventListener("input", applyRepoFilter);
+
+    loadGovernanceDocs();
+</script>
+
+
+<!-- FAQS: FIREBASE LIVE SYNC + ASK A QUESTION -->
+<script type="module">
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+        getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
+        authDomain: "cafaartworks-39562.firebaseapp.com",
+        projectId: "cafaartworks-39562",
+        storageBucket: "cafaartworks-39562.firebasestorage.app",
+        messagingSenderId: "211937538709",
+        appId: "1:211937538709:web:89475fe6775237b3a5e19c",
+        measurementId: "G-GSHCKE7RR3"
+    };
+
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    // Event delegation para gumana ang accordion toggle kahit sa dynamically loaded FAQs
+    const faqList = document.getElementById("faqList");
+    if (faqList) {
+        faqList.addEventListener("click", (e) => {
+            const btn = e.target.closest(".faq-question");
+            if (!btn) return;
+            const item = btn.closest(".faq-item");
+            if (!item) return;
+            item.classList.toggle("active");
+            const icon = btn.querySelector(".faq-icon");
+            if (icon) icon.textContent = item.classList.contains("active") ? "−" : "+";
+        });
+    }
+
+    // Load published FAQs mula sa Firestore
+    async function loadFaqs() {
+        if (!faqList) return;
+        try {
+            const q = query(collection(db, "faqs"), where("status", "==", "published"));
+            const snapshot = await getDocs(q);
+            const docs = snapshot.docs.map((doc) => doc.data());
+            if (docs.length === 0) return;
+
+            faqList.innerHTML = docs.map((f) => `
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span>${escapeHtml(f.question)}</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>${escapeHtml(f.answer)}</p>
+                    </div>
+                </div>
+            `).join("");
+        } catch (err) {
+            console.error("Error loading FAQs:", err);
+        }
+    }
+
+    // Submit student question -> saved as status: "pending"
+    const faqForm = document.getElementById("faqAskForm");
+    const faqSuccess = document.getElementById("faqSuccessMsg");
+    const faqSubmitBtn = document.getElementById("faqSubmitBtn");
+
+    if (faqForm) {
+        faqForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const question = document.getElementById("faqQuestionInput").value.trim();
+            if (!question) return;
+
+            try {
+                faqSubmitBtn.disabled = true;
+                faqSubmitBtn.textContent = "Submitting...";
+
+                await addDoc(collection(db, "faqs"), {
+                    question,
+                    answer: "",
+                    askedBy: document.getElementById("faqAskerName").value.trim() || "Anonymous Student",
+                    contactInfo: document.getElementById("faqAskerEmail").value.trim(),
+                    status: "pending",
+                    createdAt: serverTimestamp()
+                });
+
+                if (faqSuccess) faqSuccess.style.display = "block";
+                faqForm.reset();
+            } catch (err) {
+                console.error("Error submitting FAQ question:", err);
+                alert("Hindi naipadala ang tanong: " + err.message);
+            } finally {
+                faqSubmitBtn.disabled = false;
+                faqSubmitBtn.textContent = "Submit Question";
+            }
+        });
+    }
+
+    loadFaqs();
+</script>
+
+</body>
+</html>

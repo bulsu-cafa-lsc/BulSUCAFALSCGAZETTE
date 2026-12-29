@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAFA LSC Hub | Admin Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+        :root {
+            --bg-dark: #090809;
+            --surface: rgba(18, 16, 16, 0.85);
+            --surface-hover: rgba(28, 24, 24, 0.95);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-gold: rgba(224, 159, 62, 0.25);
+            --gold: #E09F3E;
+            --crimson: #A31621;
+            --crimson-soft: rgba(163, 22, 33, 0.16);
+            --green: #22c55e;
+            --green-soft: rgba(34, 197, 94, 0.14);
+            --amber-soft: rgba(224, 159, 62, 0.14);
+            --blue-soft: rgba(59, 130, 246, 0.14);
+            --blue: #60a5fa;
+            --text-main: #f5f2ef;
+            --text-muted: #9e9590;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background:
+                radial-gradient(ellipse 80% 50% at 10% -10%, rgba(163, 22, 33, 0.22), transparent),
+                radial-gradient(ellipse 60% 45% at 90% 105%, rgba(224, 159, 62, 0.14), transparent),
+                var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 80px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        .admin-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 8, 9, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 3px;
+            border: 1.5px solid var(--border-gold);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-text h1 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            font-size: 0.72rem;
+            color: var(--gold);
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-header {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-header:hover {
+            border-color: var(--border-gold);
+            color: var(--gold);
+            background: rgba(224, 159, 62, 0.08);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1240px;
+            margin: 28px auto 0;
+            padding: 0 24px;
+        }
+
+        /* Stats Row */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            backdrop-filter: blur(14px);
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-2px);
+        }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            opacity: 0.55;
+        }
+
+        .stat-card.accent-green::before { background: linear-gradient(90deg, var(--green), transparent); }
+        .stat-card.accent-crimson::before { background: linear-gradient(90deg, var(--crimson), transparent); }
+        .stat-card.accent-blue::before { background: linear-gradient(90deg, var(--blue), transparent); }
+
+        .stat-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .stat-value {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        /* Workspace Toolbar */
+        .workspace-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .segmented-tabs {
+            display: inline-flex;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            padding: 4px;
+            border-radius: 12px;
+            gap: 4px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 9px 18px;
+            border-radius: 9px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover { color: var(--text-main); }
+
+        .tab-btn.active {
+            background: var(--crimson);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(163, 22, 33, 0.35);
+        }
+
+        /* Filter & Search Bar */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .pill-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--border-gold);
+            color: var(--text-main);
+        }
+
+        .filter-pill.active {
+            background: var(--amber-soft);
+            border-color: var(--gold);
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .search-wrap {
+            position: relative;
+            min-width: 260px;
+            flex: 0 1 320px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 9px 14px 9px 36px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(18, 16, 16, 0.9);
+            color: var(--text-main);
+            font-size: 0.84rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .search-input:focus { border-color: var(--gold); }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            pointer-events: none;
+        }
+
+
+        /* Governance Add Form */
+        .doc-form-card {
+            background: var(--surface);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            padding: 20px 22px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(14px);
+        }
+        .doc-form-title {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .doc-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+        }
+        .doc-input, .doc-select, .doc-textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: rgba(10, 9, 10, 0.85);
+            color: var(--text-main);
+            font-size: 0.84rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+        .doc-input:focus, .doc-select:focus, .doc-textarea:focus {
+            border-color: var(--gold);
+        }
+        .doc-form-field label {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .doc-form-full {
+            grid-column: 1 / -1;
+        }
+        .doc-submit-btn {
+            background: var(--crimson);
+            border: none;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 9px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.15s ease;
+        }
+        .doc-submit-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .doc-submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .status-ongoing { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(96, 165, 250, 0.35); }
+        .status-completed { background: rgba(34, 197, 94, 0.92); color: #052e16; }
+        .status-not-started { background: rgba(224, 159, 62, 0.92); color: #140f08; }
+        .status-archived { background: rgba(255, 255, 255, 0.12); color: #d6cfc9; }
+
+        .status-published { background: rgba(34, 197, 94, 0.92); color: #052e16; }
+        .status-active { background: rgba(34, 197, 94, 0.92); color: #052e16; }
+        .status-superseded { background: rgba(224, 159, 62, 0.92); color: #140f08; }
+        .status-draft { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(96, 165, 250, 0.35); }
+
+
+        /* Cards Grid */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .admin-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(14px);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .admin-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-gold);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .card-img-wrap {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            background: #141112;
+            overflow: hidden;
+        }
+
+        .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .admin-card:hover .card-img-wrap img { transform: scale(1.03); }
+
+        .status-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            backdrop-filter: blur(8px);
+        }
+
+        .status-badge-inline {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .status-pending, .status-open { background: rgba(224, 159, 62, 0.92); color: #140f08; }
+        .status-in-progress { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(96, 165, 250, 0.35); }
+        .status-approved, .status-claimed, .status-resolved, .status-verified { background: rgba(34, 197, 94, 0.92); color: #052e16; }
+        .status-unclaimed, .status-urgent, .status-rejected { background: rgba(163, 22, 33, 0.94); color: #fff; }
+
+        .card-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .card-tag-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .card-tag {
+            font-size: 0.68rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        .card-details {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 2px;
+        }
+
+        .card-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .card-meta strong { color: #d6cfc9; font-weight: 600; }
+
+        .card-desc {
+            font-size: 0.8rem;
+            color: #b5aba5;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-top: 4px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .card-actions {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .action-btn {
+            flex: 1;
+            min-width: 85px;
+            padding: 8px 12px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .btn-approve { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.35); color: #4ade80; }
+        .btn-approve:hover { background: var(--green); color: #052e16; }
+
+        .btn-blue { background: var(--blue-soft); border-color: rgba(96, 165, 250, 0.35); color: var(--blue); }
+        .btn-blue:hover { background: var(--blue); color: #0b1526; }
+
+        .btn-unclaimed { background: var(--crimson-soft); border-color: rgba(163, 22, 33, 0.5); color: #ff8a93; }
+        .btn-unclaimed:hover { background: var(--crimson); color: #fff; }
+
+        .btn-pending { background: var(--amber-soft); border-color: rgba(224, 159, 62, 0.4); color: var(--gold); }
+        .btn-pending:hover { background: var(--gold); color: #111; }
+
+        .btn-delete {
+            flex: 0 0 auto;
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(255, 255, 255, 0.12);
+            color: var(--text-muted);
+            padding: 8px 11px;
+        }
+        .btn-delete:hover {
+            background: rgba(239, 68, 68, 0.16);
+            border-color: rgba(239, 68, 68, 0.45);
+            color: #f87171;
+        }
+
+        /* Grouped Officer Evaluations */
+        .eval-group {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            margin-bottom: 18px;
+            overflow: hidden;
+            backdrop-filter: blur(14px);
+        }
+
+        .eval-group-header {
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .eval-officer-info h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .eval-officer-info span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .eval-scores-summary {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .avg-pill {
+            background: var(--amber-soft);
+            border: 1px solid var(--border-gold);
+            color: var(--gold);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .eval-body {
+            padding: 18px 22px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .eval-entry {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .eval-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .metric-chip {
+            font-size: 0.72rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3px 8px;
+            border-radius: 6px;
+            color: #d6cfc9;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 56px 24px;
+            color: var(--text-muted);
+            background: var(--surface);
+            border: 1px dashed rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius-lg);
+            font-size: 0.9rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: rgba(18, 16, 16, 0.96);
+            border: 1px solid var(--border-gold);
+            color: var(--text-main);
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: none;
+            z-index: 999;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(12px);
+        }
+
+        .panel { display: none; }
+        .panel.active { display: block; }
+
+        @media (max-width: 1080px) {
+            .stats-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 960px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 640px) {
+            .container { padding: 0 16px; margin-top: 20px; }
+            .header-inner { padding: 12px 16px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .stat-card { padding: 14px 16px; }
+            .stat-value { font-size: 1.5rem; }
+            .segmented-tabs { width: 100%; }
+            .tab-btn { flex: 1 1 45%; text-align: center; padding: 9px 10px; font-size: 0.8rem; }
+            .search-wrap { width: 100%; flex: 1 1 100%; }
+            .items-grid { grid-template-columns: 1fr; }
+            .eval-body { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="admin-header">
+        <div class="header-inner">
+            <div class="brand">
+                <img src="CAFA_LSC.png" alt="CAFA LSC" class="brand-logo" onerror="this.style.display='none'">
+                <div class="brand-text">
+                    <span>Student Council</span>
+                    <h1>CAFA LSC Hub</h1>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button type="button" class="btn-header" id="refreshBtn">↻ Refresh</button>
+                <a href="index.html" class="btn-header">← Back to Website</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Summary Stats -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">Pending Artworks</span>
+                <strong class="stat-value" id="statArtPending">0</strong>
+            </div>
+            <div class="stat-card accent-crimson">
+                <span class="stat-label">Unclaimed Items</span>
+                <strong class="stat-value" id="statLfUnclaimed">0</strong>
+            </div>
+            <div class="stat-card accent-blue">
+                <span class="stat-label">Open Concerns</span>
+                <strong class="stat-value" id="statConcernsOpen">0</strong>
+            </div>
+            <div class="stat-card accent-green">
+                <span class="stat-label">Officer Evaluations</span>
+                <strong class="stat-value" id="statEvalsTotal">0</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Pending Donations</span>
+                <strong class="stat-value" id="statDonationsPending">0</strong>
+            </div>
+        </section>
+
+        <!-- Main Section Tabs -->
+        <div class="workspace-bar">
+            <div class="segmented-tabs">
+                <button type="button" class="tab-btn active" data-tab="artworksPanel">Art Gallery</button>
+                <button type="button" class="tab-btn" data-tab="owlwaysPanel">OWLways Found</button>
+                <button type="button" class="tab-btn" data-tab="concernsPanel">Concerns</button>
+                <button type="button" class="tab-btn" data-tab="evalsPanel">Officer Evaluations</button>
+                <button type="button" class="tab-btn" data-tab="docsPanel">LSC Files</button>
+                <button type="button" class="tab-btn" data-tab="faqsPanel">FAQs</button>
+                <button type="button" class="tab-btn" data-tab="donationsPanel">Donations</button>
+            </div>
+        </div>
+
+        <!-- PANEL 1: ART GALLERY -->
+        <section id="artworksPanel" class="panel active">
+            <div class="filter-bar">
+                <div class="pill-group" id="artFilters">
+                    <button type="button" class="filter-pill active" data-filter="all">All</button>
+                    <button type="button" class="filter-pill" data-filter="pending">Pending</button>
+                    <button type="button" class="filter-pill" data-filter="approved">Approved</button>
+                </div>
+                <div class="search-wrap">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="artSearch" class="search-input" placeholder="Search title, artist, program...">
+                </div>
+            </div>
+            <div id="artworksGrid" class="items-grid">
+                <div class="empty-state">Loading artworks...</div>
+            </div>
+        </section>
+
+        <!-- PANEL 2: OWLWAYS FOUND -->
+        <section id="owlwaysPanel" class="panel">
+            <div class="filter-bar">
+                <div class="pill-group" id="lfFilters">
+                    <button type="button" class="filter-pill active" data-filter="all">All</button>
+                    <button type="button" class="filter-pill" data-filter="pending">Pending</button>
+                    <button type="button" class="filter-pill" data-filter="unclaimed">Unclaimed</button>
+                    <button type="button" class="filter-pill" data-filter="claimed">Claimed</button>
+                </div>
+                <div class="search-wrap">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="lfSearch" class="search-input" placeholder="Search item, location, reporter...">
+                </div>
+            </div>
+            <div id="owlwaysGrid" class="items-grid">
+                <div class="empty-state">Loading OWLways Found items...</div>
+            </div>
+        </section>
+
+        <!-- PANEL 3: STUDENT CONCERNS -->
+        <section id="concernsPanel" class="panel">
+            <div class="filter-bar">
+                <div class="pill-group" id="concernFilters">
+                    <button type="button" class="filter-pill active" data-filter="all">All</button>
+                    <button type="button" class="filter-pill" data-filter="open">Open</button>
+                    <button type="button" class="filter-pill" data-filter="in-progress">In Progress</button>
+                    <button type="button" class="filter-pill" data-filter="resolved">Resolved</button>
+                </div>
+                <div class="search-wrap">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="concernSearch" class="search-input" placeholder="Search category, location, message...">
+                </div>
+            </div>
+            <div id="concernsGrid" class="items-grid">
+                <div class="empty-state">Loading student concerns...</div>
+            </div>
+        </section>
+
+        <!-- PANEL 4: OFFICER EVALUATIONS (GROUPED BY OFFICER) -->
+        <section id="evalsPanel" class="panel">
+            <div class="filter-bar">
+                <div class="pill-group">
+                    <span style="font-size:0.84rem; color:var(--text-muted);">Grouped automatically by LSC Officer with average ratings</span>
+                </div>
+                <div class="search-wrap">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="evalSearch" class="search-input" placeholder="Search officer name or comment...">
+                </div>
+            </div>
+            <div id="evalsContainer">
+                <div class="empty-state">Loading officer evaluations...</div>
+            </div>
+        </section>
+
+        <!-- PANEL 5: LSC GOVERNANCE FILES -->
+        <section id="docsPanel" class="panel">
+            <!-- Add New Document Form -->
+            <div class="doc-form-card">
+                <div class="doc-form-title">
+                    <span>+ Add New LSC File (Memorandum, Resolution, IGP, Ordinance)</span>
+                </div>
+                <form id="govDocForm" class="doc-form-grid">
+                    <div class="doc-form-field">
+                        <label for="docCode">Document Code *</label>
+                        <input type="text" id="docCode" class="doc-input" placeholder="e.g. MEMO NO. 2026-002" required>
+                    </div>
+                    <div class="doc-form-field">
+                        <label for="docTitle">Document / Project Title *</label>
+                        <input type="text" id="docTitle" class="doc-input" placeholder="e.g. Official CAFA Merch Batch 2" required>
+                    </div>
+                    <div class="doc-form-field">
+                        <label for="docCategory">Category *</label>
+                        <select id="docCategory" class="doc-select" required>
+                            <option value="Memorandum">Memorandum</option>
+                            <option value="Resolution">Resolution</option>
+                            <option value="Ordinance">Ordinance</option>
+                            <option value="IGP">IGP (Income-Generating Project)</option>
+                        </select>
+                    </div>
+                    <div class="doc-form-field">
+                        <label for="docBranch">Branch / Office</label>
+                        <select id="docBranch" class="doc-select">
+                            <option value="Executive Branch">Executive Branch</option>
+                            <option value="Legislative Board">Legislative Board</option>
+                            <option value="Finance Committee">Finance Committee</option>
+                            <option value="Whole Council">Whole Council</option>
+                        </select>
+                    </div>
+                    <div class="doc-form-field">
+                        <label for="docStatus">Status *</label>
+                        <select id="docStatus" class="doc-select" required>
+                            <option value="active">Active / In Effect</option>
+                            <option value="draft">Draft</option>
+                            <option value="superseded">Superseded</option>
+                            <option value="archived">Archived</option>
+                        </select>
+                    </div>
+                    <div class="doc-form-field">
+                        <label for="docLink">Google Drive / Doc Link (Optional)</label>
+                        <input type="url" id="docLink" class="doc-input" placeholder="https://docs.google.com/...">
+                    </div>
+                    <div class="doc-form-field doc-form-full">
+                        <label for="docDesc">Short Description / Notes *</label>
+                        <textarea id="docDesc" class="doc-textarea" rows="2" placeholder="Brief summary, purpose, or updates..." required></textarea>
+                    </div>
+                    <div class="doc-form-field doc-form-full" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:4px;">
+                        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <label for="docFile" style="margin:0; cursor:pointer; color:var(--gold); font-size:0.78rem; text-transform:none;">Or upload PDF/Image file (Optional):</label>
+                            <input type="file" id="docFile" accept=".pdf,image/*" style="color:var(--text-muted); font-size:0.78rem;">
+                        </div>
+                        <button type="submit" id="docSubmitBtn" class="doc-submit-btn">Save LSC File</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Filters & Search -->
+            <div class="filter-bar">
+                <div class="pill-group" id="docCatFilters">
+                    <button type="button" class="filter-pill active" data-doc-cat="all">All Types</button>
+                    <button type="button" class="filter-pill" data-doc-cat="memorandum">Memorandums</button>
+                    <button type="button" class="filter-pill" data-doc-cat="resolution">Resolutions</button>
+                    <button type="button" class="filter-pill" data-doc-cat="ordinance">Ordinances</button>
+                    <button type="button" class="filter-pill" data-doc-cat="igp">IGPs</button>
+                </div>
+                <div class="pill-group" id="docStatusFilters">
+                    <button type="button" class="filter-pill active" data-doc-status="all">All Status</button>
+                    <button type="button" class="filter-pill" data-doc-status="active">Active</button>
+                    <button type="button" class="filter-pill" data-doc-status="ongoing">On Going</button>
+                    <button type="button" class="filter-pill" data-doc-status="completed">Completed</button>
+                    <button type="button" class="filter-pill" data-doc-status="not-started">Not Started</button>
+                    <button type="button" class="filter-pill" data-doc-status="superseded">Superseded</button>
+                </div>
+                <div class="search-wrap">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="docSearch" class="search-input" placeholder="Search code, title, branch...">
+                </div>
+            </div>
+
+            <div id="docsGrid" class="items-grid">
+                <div class="empty-state">Loading LSC files...</div>
+            </div>
+        </section>
+
+        <!-- PANEL 6: FAQs MANAGER -->
+        <section id="faqsPanel" class="panel">
+            <!-- Add New FAQ Form -->
+            <div class="doc-form-card">
+                <div class="doc-form-title">
+                    <span>+ Add New Published FAQ</span>
+                </div>
+                <form id="faqAdminForm" class="doc-form-grid">
+                    <div class="doc-form-field doc-form-full">
+                        <label for="adminFaqQuestion">Question *</label>
+                        <input type="text" id="adminFaqQuestion" class="doc-input" placeholder="e.g. How do I request a certificate of participation?" required>
+                    </div>
+                    <div class="doc-form-field doc-form-full">
+                        <label for="adminFaqAnswer">Answer *</label>
+                        <textarea id="adminFaqAnswer" class="doc-textarea" rows="3" placeholder="Write a clear, helpful answer..." required></textarea>
+                    </div>
+                    <div class="doc-form-field doc-form-full" style="display:flex; justify-content:flex-end; margin-top:4px;">
+                        <button type="submit" id="adminFaqSubmitBtn" class="doc-submit-btn">Publish FAQ</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Filters & Search -->
+            <div class="filter-bar">
+                <div class="pill-group" id="faqFilters">
+                    <button type="button" class="filter-pill active" data-faq-status="all">All</button>
+                    <button type="button" class="filter-pill" data-faq-status="pending">Pending Questions</button>
+                    <button type="button" class="filter-pill" data-faq-status="published">Published</button>
+                </div>
+                <div class="search-wrap">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="faqSearch" class="search-input" placeholder="Search question or answer...">
+                </div>
+            </div>
+
+            <div id="faqsGrid" class="items-grid">
+                <div class="empty-state">Loading FAQs...</div>
+            </div>
+        </section>
+
+        <!-- PANEL 7: DONATIONS -->
+        <section id="donationsPanel" class="panel">
+            <div class="filter-bar">
+                <div class="pill-group" id="donationFilters">
+                    <button type="button" class="filter-pill active" data-filter="all">All</button>
+                    <button type="button" class="filter-pill" data-filter="pending">Pending</button>
+                    <button type="button" class="filter-pill" data-filter="verified">Verified</button>
+                    <button type="button" class="filter-pill" data-filter="rejected">Rejected</button>
+                </div>
+                <div class="search-wrap">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="donationSearch" class="search-input" placeholder="Search donor, channel, reference no...">
+                </div>
+            </div>
+            <div id="donationsGrid" class="items-grid">
+                <div class="empty-state">Loading donations...</div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getFirestore, collection, getDocs, addDoc, doc, updateDoc, deleteDoc, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
+            authDomain: "cafaartworks-39562.firebaseapp.com",
+            projectId: "cafaartworks-39562",
+            storageBucket: "cafaartworks-39562.firebasestorage.app",
+            messagingSenderId: "211937538709",
+            appId: "1:211937538709:web:89475fe6775237b3a5e19c",
+            measurementId: "G-GSHCKE7RR3"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let artworks = [];
+        let lostItems = [];
+        let concerns = [];
+        let evaluations = [];
+        let govDocs = [];
+        let faqs = [];
+        let donations = [];
+
+        let faqStatusFilter = "all";
+        let docCatFilter = "all";
+        let docStatusFilter = "all";
+        let artFilter = "all";
+        let lfFilter = "all";
+        let concernFilter = "all";
+        let donationFilter = "all";
+
+        const CLOUD_NAME = "iniqxct3";
+        const UPLOAD_PRESET = "iniqxct3";
+
+        function escapeHtml(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function safeUrl(url, fallback = "") {
+            const raw = String(url ?? "").trim();
+            if (!raw) return fallback;
+            if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(raw)) return raw;
+            return fallback;
+        }
+
+        const toast = document.getElementById("toast");
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.style.display = "block";
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.display = "none"; }, 2400);
+        }
+
+        // --- TAB SWITCHING ---
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+                document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+                btn.classList.add("active");
+                document.getElementById(btn.dataset.tab).classList.add("active");
+            });
+        });
+
+        // --- UPDATE STATS ---
+        function updateStats() {
+            document.getElementById("statArtPending").textContent = artworks.filter(a => (a.status || "pending") === "pending").length;
+            document.getElementById("statLfUnclaimed").textContent = lostItems.filter(i => (i.status || "pending") === "unclaimed").length;
+            document.getElementById("statConcernsOpen").textContent = concerns.filter(c => (c.status || "open") !== "resolved").length;
+            document.getElementById("statEvalsTotal").textContent = evaluations.length;
+            const donStat = document.getElementById("statDonationsPending");
+            if (donStat) {
+                donStat.textContent = donations.filter(d => (d.status || "pending") === "pending").length;
+            }
+        }
+
+        // --- RENDER ARTWORKS ---
+        function renderArtworks() {
+            const grid = document.getElementById("artworksGrid");
+            const q = document.getElementById("artSearch").value.trim().toLowerCase();
+
+            const filtered = artworks.filter((a) => {
+                const status = (a.status || "pending").toLowerCase();
+                const matchStatus = artFilter === "all" || status === artFilter;
+                const matchSearch = !q || `${a.title} ${a.artist} ${a.program} ${a.category}`.toLowerCase().includes(q);
+                return matchStatus && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state">No artworks match your current filter.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((art) => {
+                const status = (art.status || "pending").toLowerCase();
+                const img = safeUrl(art.imageUrl, "CAFA_LSC.png");
+                return `
+                    <article class="admin-card">
+                        <div class="card-img-wrap">
+                            <a href="${escapeHtml(img)}" target="_blank" rel="noopener"><img src="${escapeHtml(img)}" alt="${escapeHtml(art.title || 'Artwork')}"></a>
+                            <span class="status-badge status-${escapeHtml(status)}">${escapeHtml(status)}</span>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-tag">${escapeHtml(art.category || 'ARTWORK')}</span>
+                            <h3 class="card-title">${escapeHtml(art.title || 'Untitled')}</h3>
+                            <div class="card-details">
+                                <p class="card-meta"><strong>Artist:</strong> ${escapeHtml(art.artist || 'Unknown')} (${escapeHtml(art.program || 'N/A')})</p>
+                            </div>
+                            <div class="card-actions">
+                                ${status !== "approved"
+                                    ? `<button class="action-btn btn-approve" data-col="artworks" data-id="${escapeHtml(art.id)}" data-status="approved">Approve</button>`
+                                    : `<button class="action-btn btn-pending" data-col="artworks" data-id="${escapeHtml(art.id)}" data-status="pending">Set Pending</button>`
+                                }
+                                <button class="action-btn btn-delete" data-delete-col="artworks" data-id="${escapeHtml(art.id)}">Delete</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // --- RENDER OWLWAYS FOUND ---
+        function renderLostItems() {
+            const grid = document.getElementById("owlwaysGrid");
+            const q = document.getElementById("lfSearch").value.trim().toLowerCase();
+
+            const filtered = lostItems.filter((item) => {
+                const status = (item.status || "pending").toLowerCase();
+                const matchStatus = lfFilter === "all" || status === lfFilter;
+                const matchSearch = !q || `${item.itemName} ${item.lastSeenLocation} ${item.reporterName} ${item.category} ${item.description}`.toLowerCase().includes(q);
+                return matchStatus && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state">No OWLways Found items match your current filter.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((item) => {
+                const status = (item.status || "pending").toLowerCase();
+                const img = safeUrl(item.imageUrl, "CAFA_LSC.png");
+                return `
+                    <article class="admin-card">
+                        <div class="card-img-wrap">
+                            <a href="${escapeHtml(img)}" target="_blank" rel="noopener"><img src="${escapeHtml(img)}" alt="${escapeHtml(item.itemName || 'Lost Item')}"></a>
+                            <span class="status-badge status-${escapeHtml(status)}">${escapeHtml(status)}</span>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-tag">${escapeHtml(item.category || 'ITEM')}</span>
+                            <h3 class="card-title">${escapeHtml(item.itemName || 'Unnamed Item')}</h3>
+                            <div class="card-details">
+                                <p class="card-meta"><strong>Location:</strong> ${escapeHtml(item.lastSeenLocation || 'N/A')}</p>
+                                <p class="card-meta"><strong>Reporter:</strong> ${escapeHtml(item.reporterName || 'N/A')} (${escapeHtml(item.programSection || 'N/A')})</p>
+                                <p class="card-meta"><strong>Contact:</strong> ${escapeHtml(item.contactInfo || 'N/A')}</p>
+                            </div>
+                            ${item.description ? `<p class="card-desc">${escapeHtml(item.description)}</p>` : ""}
+                            <div class="card-actions">
+                                ${status !== "unclaimed" ? `<button class="action-btn btn-unclaimed" data-col="lost_items" data-id="${escapeHtml(item.id)}" data-status="unclaimed">Unclaimed</button>` : ""}
+                                ${status !== "claimed" ? `<button class="action-btn btn-approve" data-col="lost_items" data-id="${escapeHtml(item.id)}" data-status="claimed">Claimed</button>` : ""}
+                                ${status !== "pending" ? `<button class="action-btn btn-pending" data-col="lost_items" data-id="${escapeHtml(item.id)}" data-status="pending">Pending</button>` : ""}
+                                <button class="action-btn btn-delete" data-delete-col="lost_items" data-id="${escapeHtml(item.id)}">Delete</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // --- RENDER STUDENT CONCERNS ---
+        function renderConcerns() {
+            const grid = document.getElementById("concernsGrid");
+            const q = document.getElementById("concernSearch").value.trim().toLowerCase();
+
+            const filtered = concerns.filter((c) => {
+                const status = (c.status || "open").toLowerCase();
+                const matchStatus = concernFilter === "all" || status === concernFilter;
+                const matchSearch = !q || `${c.category} ${c.fullName} ${c.programSection} ${c.locationSubject} ${c.message} ${c.priority}`.toLowerCase().includes(q);
+                return matchStatus && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state">No student concerns submitted yet.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((c) => {
+                const status = (c.status || "open").toLowerCase();
+                const statusLabel = status === "in-progress" ? "In Progress" : status;
+                const attUrl = safeUrl(c.attachmentUrl, "");
+                return `
+                    <article class="admin-card">
+                        <div class="card-body">
+                            <div class="card-tag-row">
+                                <span class="card-tag">${escapeHtml(c.category || 'GENERAL CONCERN')}</span>
+                                <span class="status-badge-inline status-${escapeHtml(status)}">${escapeHtml(statusLabel)}</span>
+                            </div>
+                            <h3 class="card-title">${escapeHtml(c.fullName || 'Anonymous Student')}</h3>
+                            <div class="card-details">
+                                <p class="card-meta"><strong>Program:</strong> ${escapeHtml(c.programSection || 'N/A')}</p>
+                                <p class="card-meta"><strong>Contact:</strong> ${escapeHtml(c.contactInfo || 'N/A')}</p>
+                                <p class="card-meta"><strong>Priority:</strong> ${escapeHtml(c.priority || 'Normal')}</p>
+                                ${c.locationSubject ? `<p class="card-meta"><strong>Location / Subject:</strong> ${escapeHtml(c.locationSubject)}</p>` : ""}
+                            </div>
+                            <p class="card-desc">${escapeHtml(c.message || 'No details provided.')}</p>
+                            ${attUrl ? `<p class="card-meta"><a href="${escapeHtml(attUrl)}" target="_blank" rel="noopener" style="color:var(--gold); text-decoration:underline;">View Attachment ↗</a></p>` : ""}
+                            <div class="card-actions">
+                                ${status !== "in-progress" ? `<button class="action-btn btn-blue" data-col="concerns" data-id="${escapeHtml(c.id)}" data-status="in-progress">In Progress</button>` : ""}
+                                ${status !== "resolved" ? `<button class="action-btn btn-approve" data-col="concerns" data-id="${escapeHtml(c.id)}" data-status="resolved">Resolved</button>` : ""}
+                                ${status !== "open" ? `<button class="action-btn btn-pending" data-col="concerns" data-id="${escapeHtml(c.id)}" data-status="open">Reopen</button>` : ""}
+                                <button class="action-btn btn-delete" data-delete-col="concerns" data-id="${escapeHtml(c.id)}">Delete</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // --- RENDER OFFICER EVALUATIONS (GROUPED BY OFFICER) ---
+        function renderEvaluations() {
+            const container = document.getElementById("evalsContainer");
+            const q = document.getElementById("evalSearch").value.trim().toLowerCase();
+
+            const filtered = evaluations.filter((ev) => {
+                if (!q) return true;
+                return `${ev.officerName} ${ev.evaluatorProgram} ${ev.comments}`.toLowerCase().includes(q);
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="empty-state">No officer evaluations submitted yet.</div>`;
+                return;
+            }
+
+            // Group by officerName
+            const groups = {};
+            filtered.forEach((ev) => {
+                const name = ev.officerName || "Unspecified Officer";
+                if (!groups[name]) groups[name] = [];
+                groups[name].push(ev);
+            });
+
+            container.innerHTML = Object.entries(groups).map(([officerName, list]) => {
+                const avg = (list.reduce((sum, item) => sum + (Number(item.overallAverage) || 0), 0) / list.length).toFixed(2);
+                const entriesHTML = list.map((ev) => `
+                    <div class="eval-entry">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                            <span class="card-tag">${escapeHtml(ev.evaluatorProgram || 'Anonymous Student')}</span>
+                            <span style="font-size:0.78rem; color:var(--gold); font-weight:700;">★ ${Number(ev.overallAverage || 0).toFixed(2)} / 5</span>
+                        </div>
+                        <div class="eval-metrics">
+                            <span class="metric-chip">Leadership: ${escapeHtml(ev.leadership ?? '-')}</span>
+                            <span class="metric-chip">Comm: ${escapeHtml(ev.communication ?? '-')}</span>
+                            <span class="metric-chip">Transparency: ${escapeHtml(ev.transparency ?? '-')}</span>
+                            <span class="metric-chip">Service: ${escapeHtml(ev.service ?? '-')}</span>
+                        </div>
+                        ${ev.comments ? `<p class="card-desc" style="margin-top:2px;">${escapeHtml(ev.comments)}</p>` : `<p class="card-meta" style="font-style:italic;">No written comment.</p>`}
+                        <div style="display:flex; justify-content:flex-end; margin-top:auto;">
+                            <button class="action-btn btn-delete" style="padding:5px 10px; font-size:0.72rem;" data-delete-col="evaluations" data-id="${escapeHtml(ev.id)}">Delete</button>
+                        </div>
+                    </div>
+                `).join("");
+
+                return `
+                    <div class="eval-group">
+                        <div class="eval-group-header">
+                            <div class="eval-officer-info">
+                                <h3>${escapeHtml(officerName)}</h3>
+                                <span>${list.length} evaluation${list.length > 1 ? 's' : ''} received</span>
+                            </div>
+                            <div class="eval-scores-summary">
+                                <span class="avg-pill">Average: ${avg} / 5.00</span>
+                            </div>
+                        </div>
+                        <div class="eval-body">
+                            ${entriesHTML}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // --- RENDER LSC GOVERNANCE FILES ---
+        function renderGovDocs() {
+            const grid = document.getElementById("docsGrid");
+            if (!grid) return;
+            const q = (document.getElementById("docSearch")?.value || "").trim().toLowerCase();
+
+            const filtered = govDocs.filter((d) => {
+                const cat = (d.category || "").toLowerCase();
+                const st = (d.status || "ongoing").toLowerCase();
+                const matchCat = docCatFilter === "all" || cat === docCatFilter;
+                const matchStatus = docStatusFilter === "all" || st === docStatusFilter;
+                const matchSearch = !q || `${d.code} ${d.title} ${d.category} ${d.branch} ${d.description}`.toLowerCase().includes(q);
+                return matchCat && matchStatus && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state">No LSC files found. Use the form above to add a Memorandum, Resolution, IGP, or Ordinance.</div>`;
+                return;
+            }
+
+            const statusLabels = {
+                "active": "Active / In Effect",
+                "draft": "Draft",
+                "superseded": "Superseded",
+                "ongoing": "On Going",
+                "completed": "Completed",
+                "not-started": "Not Started",
+                "archived": "Archived"
+            };
+
+            grid.innerHTML = filtered.map((d) => {
+                const isMemo = (d.category || "").toLowerCase() === "memorandum";
+                const defaultSt = isMemo ? "active" : "ongoing";
+                const st = (d.status || defaultSt).toLowerCase();
+                const label = statusLabels[st] || st;
+                const fileUrl = safeUrl(d.fileUrl || d.link, "");
+
+                const actionButtons = isMemo
+                    ? `
+                        ${st !== "active" ? `<button class="action-btn btn-approve" data-col="governance_docs" data-id="${escapeHtml(d.id)}" data-status="active">Active</button>` : ""}
+                        ${st !== "draft" ? `<button class="action-btn btn-blue" data-col="governance_docs" data-id="${escapeHtml(d.id)}" data-status="draft">Draft</button>` : ""}
+                        ${st !== "superseded" ? `<button class="action-btn btn-pending" data-col="governance_docs" data-id="${escapeHtml(d.id)}" data-status="superseded">Superseded</button>` : ""}
+                    `
+                    : `
+                        ${st !== "ongoing" ? `<button class="action-btn btn-blue" data-col="governance_docs" data-id="${escapeHtml(d.id)}" data-status="ongoing">On Going</button>` : ""}
+                        ${st !== "completed" ? `<button class="action-btn btn-approve" data-col="governance_docs" data-id="${escapeHtml(d.id)}" data-status="completed">Completed</button>` : ""}
+                        ${st !== "not-started" ? `<button class="action-btn btn-pending" data-col="governance_docs" data-id="${escapeHtml(d.id)}" data-status="not-started">Not Started</button>` : ""}
+                    `;
+
+                return `
+                    <article class="admin-card">
+                        <div class="card-body">
+                            <div class="card-tag-row">
+                                <span class="card-tag">${escapeHtml(d.category || 'FILE')} • ${escapeHtml(d.code || 'NO CODE')}</span>
+                                <span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(label)}</span>
+                            </div>
+                            <h3 class="card-title">${escapeHtml(d.title || 'Untitled File')}</h3>
+                            <div class="card-details">
+                                <p class="card-meta"><strong>Branch / Office:</strong> ${escapeHtml(d.branch || 'CAFA LSC')}</p>
+                            </div>
+                            <p class="card-desc">${escapeHtml(d.description || 'No description provided.')}</p>
+                            ${fileUrl ? `<p class="card-meta"><a href="${escapeHtml(fileUrl)}" target="_blank" rel="noopener" style="color:var(--gold); text-decoration:underline;">Open File / Link ↗</a></p>` : ""}
+                            <div class="card-actions">
+                                ${actionButtons}
+                                <button class="action-btn btn-delete" data-delete-col="governance_docs" data-id="${escapeHtml(d.id)}">Delete</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // --- RENDER FAQs ---
+        function renderFaqs() {
+            const grid = document.getElementById("faqsGrid");
+            if (!grid) return;
+            const q = (document.getElementById("faqSearch")?.value || "").trim().toLowerCase();
+
+            const filtered = faqs.filter((f) => {
+                const st = (f.status || "pending").toLowerCase();
+                const matchStatus = faqStatusFilter === "all" || st === faqStatusFilter;
+                const matchSearch = !q || `${f.question} ${f.answer} ${f.askedBy}`.toLowerCase().includes(q);
+                return matchStatus && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state">No FAQs or student questions found.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((f) => {
+                const st = (f.status || "pending").toLowerCase();
+                return `
+                    <article class="admin-card">
+                        <div class="card-body">
+                            <div class="card-tag-row">
+                                <span class="card-tag">ASKED BY: ${escapeHtml(f.askedBy || "Anonymous Student")}</span>
+                                <span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(st)}</span>
+                            </div>
+                            <h3 class="card-title">${escapeHtml(f.question || "")}</h3>
+                            ${f.contactInfo ? `<p class="card-meta"><strong>Contact:</strong> ${escapeHtml(f.contactInfo)}</p>` : ""}
+                            <div class="doc-form-field" style="margin-top:8px;">
+                                <label>Answer</label>
+                                <textarea class="doc-textarea faq-answer-input" data-faq-id="${escapeHtml(f.id)}" rows="3" placeholder="Type your answer here...">${escapeHtml(f.answer || "")}</textarea>
+                            </div>
+                            <div class="card-actions">
+                                <button class="action-btn btn-approve" data-save-faq="${escapeHtml(f.id)}" data-faq-target-status="published">Save &amp; Publish</button>
+                                ${st === "published" ? `<button class="action-btn btn-pending" data-col="faqs" data-id="${escapeHtml(f.id)}" data-status="pending">Unpublish</button>` : ""}
+                                <button class="action-btn btn-delete" data-delete-col="faqs" data-id="${escapeHtml(f.id)}">Delete</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // --- RENDER DONATIONS ---
+        function renderDonations() {
+            const grid = document.getElementById("donationsGrid");
+            if (!grid) return;
+            const q = (document.getElementById("donationSearch")?.value || "").trim().toLowerCase();
+
+            const filtered = donations.filter((d) => {
+                const st = (d.status || "pending").toLowerCase();
+                const matchStatus = donationFilter === "all" || st === donationFilter;
+                const matchSearch = !q || `${d.donorName} ${d.channel} ${d.referenceNo} ${d.notes} ${d.email} ${d.programSection}`.toLowerCase().includes(q);
+                return matchStatus && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state">No donation submissions match your current filter.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((d) => {
+                const st = (d.status || "pending").toLowerCase();
+                const receipt = safeUrl(d.receiptUrl || d.proofUrl || d.imageUrl, "");
+                const amountDisplay = d.amount ? `₱${Number(d.amount).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : "Not specified";
+
+                return `
+                    <article class="admin-card">
+                        ${receipt ? `
+                        <div class="card-img-wrap">
+                            <a href="${escapeHtml(receipt)}" target="_blank" rel="noopener"><img src="${escapeHtml(receipt)}" alt="Proof of Donation"></a>
+                            <span class="status-badge status-${escapeHtml(st)}">${escapeHtml(st)}</span>
+                        </div>
+                        ` : ""}
+                        <div class="card-body">
+                            <div class="card-tag-row">
+                                <span class="card-tag">${escapeHtml(d.channel || "DONATION")}</span>
+                                ${!receipt ? `<span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(st)}</span>` : ""}
+                            </div>
+                            <h3 class="card-title">${escapeHtml(d.donorName || "Anonymous Donor")}</h3>
+                            <div class="card-details">
+                                <p class="card-meta"><strong>Amount:</strong> ${escapeHtml(amountDisplay)}</p>
+                                <p class="card-meta"><strong>Ref. No.:</strong> ${escapeHtml(d.referenceNo || "N/A")}</p>
+                                ${d.programSection ? `<p class="card-meta"><strong>Program:</strong> ${escapeHtml(d.programSection)}</p>` : ""}
+                                ${d.contactInfo ? `<p class="card-meta"><strong>Contact:</strong> ${escapeHtml(d.contactInfo)}</p>` : ""}
+                            </div>
+                            ${d.notes ? `<p class="card-desc">${escapeHtml(d.notes)}</p>` : ""}
+                            ${receipt ? `<p class="card-meta"><a href="${escapeHtml(receipt)}" target="_blank" rel="noopener" style="color:var(--gold); text-decoration:underline;">View Proof / Receipt ↗</a></p>` : ""}
+                            <div class="card-actions">
+                                ${st !== "verified" ? `<button class="action-btn btn-approve" data-col="donations" data-id="${escapeHtml(d.id)}" data-status="verified">Verify</button>` : ""}
+                                ${st !== "rejected" ? `<button class="action-btn btn-unclaimed" data-col="donations" data-id="${escapeHtml(d.id)}" data-status="rejected">Reject</button>` : ""}
+                                ${st !== "pending" ? `<button class="action-btn btn-pending" data-col="donations" data-id="${escapeHtml(d.id)}" data-status="pending">Set Pending</button>` : ""}
+                                <button class="action-btn btn-delete" data-delete-col="donations" data-id="${escapeHtml(d.id)}">Delete</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // --- LOAD ALL DATA ---
+        async function loadAllData() {
+            try {
+                const [artSnap, lfSnap, concernSnap, evalSnap, docsSnap, faqsSnap, donationsSnap] = await Promise.all([
+                    getDocs(collection(db, "artworks")),
+                    getDocs(collection(db, "lost_items")),
+                    getDocs(collection(db, "concerns")),
+                    getDocs(collection(db, "evaluations")),
+                    getDocs(collection(db, "governance_docs")),
+                    getDocs(collection(db, "faqs")),
+                    getDocs(collection(db, "donations"))
+                ]);
+
+                artworks = artSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+                lostItems = lfSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+                concerns = concernSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+                evaluations = evalSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+                govDocs = docsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+                faqs = faqsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+                donations = donationsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+                updateStats();
+                renderArtworks();
+                renderLostItems();
+                renderConcerns();
+                renderEvaluations();
+                renderGovDocs();
+                renderFaqs();
+                renderDonations();
+            } catch (err) {
+                console.error(err);
+                showToast("Error loading data: " + err.message);
+            }
+        }
+
+        // --- CLICK HANDLERS ---
+        document.body.addEventListener("click", async (e) => {
+            const updateBtn = e.target.closest("[data-col][data-status]");
+            if (updateBtn) {
+                const { col, id, status } = updateBtn.dataset;
+                updateBtn.disabled = true;
+                try {
+                    await updateDoc(doc(db, col, id), { status });
+                    showToast(`Status updated to "${status}"`);
+                    await loadAllData();
+                } catch (err) {
+                    console.error(err);
+                    showToast("Update failed: " + err.message);
+                } finally {
+                    updateBtn.disabled = false;
+                }
+                return;
+            }
+
+            const deleteBtn = e.target.closest("[data-delete-col]");
+            if (deleteBtn) {
+                const col = deleteBtn.dataset.deleteCol;
+                const id = deleteBtn.dataset.id;
+                if (!confirm("Sigurado ka bang gusto mong i-delete ang record na ito?")) return;
+                deleteBtn.disabled = true;
+                try {
+                    await deleteDoc(doc(db, col, id));
+                    showToast("Record deleted");
+                    await loadAllData();
+                } catch (err) {
+                    console.error(err);
+                    showToast("Delete failed: " + err.message);
+                } finally {
+                    deleteBtn.disabled = false;
+                }
+            }
+        });
+
+        // --- FILTERS & SEARCH ---
+        document.querySelectorAll("#artFilters .filter-pill").forEach((pill) => {
+            pill.addEventListener("click", () => {
+                document.querySelectorAll("#artFilters .filter-pill").forEach((p) => p.classList.remove("active"));
+                pill.classList.add("active");
+                artFilter = pill.dataset.filter;
+                renderArtworks();
+            });
+        });
+
+        document.querySelectorAll("#lfFilters .filter-pill").forEach((pill) => {
+            pill.addEventListener("click", () => {
+                document.querySelectorAll("#lfFilters .filter-pill").forEach((p) => p.classList.remove("active"));
+                pill.classList.add("active");
+                lfFilter = pill.dataset.filter;
+                renderLostItems();
+            });
+        });
+
+        document.querySelectorAll("#concernFilters .filter-pill").forEach((pill) => {
+            pill.addEventListener("click", () => {
+                document.querySelectorAll("#concernFilters .filter-pill").forEach((p) => p.classList.remove("active"));
+                pill.classList.add("active");
+                concernFilter = pill.dataset.filter;
+                renderConcerns();
+            });
+        });
+
+        document.querySelectorAll("#donationFilters .filter-pill").forEach((pill) => {
+            pill.addEventListener("click", () => {
+                document.querySelectorAll("#donationFilters .filter-pill").forEach((p) => p.classList.remove("active"));
+                pill.classList.add("active");
+                donationFilter = pill.dataset.filter;
+                renderDonations();
+            });
+        });
+
+        document.getElementById("artSearch").addEventListener("input", renderArtworks);
+        document.getElementById("lfSearch").addEventListener("input", renderLostItems);
+        document.getElementById("concernSearch").addEventListener("input", renderConcerns);
+        document.getElementById("evalSearch").addEventListener("input", renderEvaluations);
+        document.getElementById("donationSearch")?.addEventListener("input", renderDonations);
+        document.getElementById("refreshBtn").addEventListener("click", () => {
+            showToast("Refreshing data...");
+            loadAllData();
+        });
+
+        // --- LSC FILES FILTERS, SEARCH & FORM SUBMIT ---
+        document.querySelectorAll("#docCatFilters .filter-pill").forEach((pill) => {
+            pill.addEventListener("click", () => {
+                document.querySelectorAll("#docCatFilters .filter-pill").forEach((p) => p.classList.remove("active"));
+                pill.classList.add("active");
+                docCatFilter = pill.dataset.docCat;
+                renderGovDocs();
+            });
+        });
+
+        document.querySelectorAll("#docStatusFilters .filter-pill").forEach((pill) => {
+            pill.addEventListener("click", () => {
+                document.querySelectorAll("#docStatusFilters .filter-pill").forEach((p) => p.classList.remove("active"));
+                pill.classList.add("active");
+                docStatusFilter = pill.dataset.docStatus;
+                renderGovDocs();
+            });
+        });
+
+        document.getElementById("docSearch")?.addEventListener("input", renderGovDocs);
+
+        // --- DYNAMIC STATUS OPTIONS BASED ON CATEGORY ---
+        const docCategoryEl = document.getElementById("docCategory");
+        const docStatusEl = document.getElementById("docStatus");
+        function syncDocStatusOptions() {
+            if (!docCategoryEl || !docStatusEl) return;
+            const isMemo = docCategoryEl.value.toLowerCase() === "memorandum";
+            if (isMemo) {
+                docStatusEl.innerHTML = `
+                    <option value="active">Active / In Effect</option>
+                    <option value="draft">Draft</option>
+                    <option value="superseded">Superseded</option>
+                    <option value="archived">Archived</option>
+                `;
+            } else {
+                docStatusEl.innerHTML = `
+                    <option value="ongoing">On Going</option>
+                    <option value="completed">Completed</option>
+                    <option value="not-started">Not Started</option>
+                    <option value="archived">Archived</option>
+                `;
+            }
+        }
+        if (docCategoryEl) {
+            docCategoryEl.addEventListener("change", syncDocStatusOptions);
+            syncDocStatusOptions();
+        }
+
+        const govDocForm = document.getElementById("govDocForm");
+        if (govDocForm) {
+            govDocForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById("docSubmitBtn");
+                const fileInput = document.getElementById("docFile");
+                const file = fileInput?.files?.[0];
+
+                try {
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.textContent = "Saving...";
+                    }
+
+                    let fileUrl = "";
+                    if (file) {
+                        const formData = new FormData();
+                        formData.append("file", file);
+                        formData.append("upload_preset", UPLOAD_PRESET);
+
+                        const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`, {
+                            method: "POST",
+                            body: formData
+                        });
+                        const data = await res.json();
+                        if (!res.ok) throw new Error(data.error?.message || "File upload failed");
+                        fileUrl = data.secure_url;
+                    }
+
+                    await addDoc(collection(db, "governance_docs"), {
+                        code: document.getElementById("docCode").value.trim(),
+                        title: document.getElementById("docTitle").value.trim(),
+                        category: document.getElementById("docCategory").value,
+                        branch: document.getElementById("docBranch").value,
+                        status: document.getElementById("docStatus").value,
+                        link: (document.getElementById("docLink").value || "").trim(),
+                        fileUrl: fileUrl,
+                        description: document.getElementById("docDesc").value.trim(),
+                        createdAt: serverTimestamp()
+                    });
+
+                    showToast("LSC file saved!");
+                    govDocForm.reset();
+                    syncDocStatusOptions();
+                    await loadAllData();
+                } catch (err) {
+                    console.error(err);
+                    showToast("Save failed: " + err.message);
+                } finally {
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.textContent = "Save LSC File";
+                    }
+                }
+            });
+        }
+
+        // --- FAQ FILTERS, SEARCH, SAVE & ADD ---
+        document.querySelectorAll("#faqFilters .filter-pill").forEach((pill) => {
+            pill.addEventListener("click", () => {
+                document.querySelectorAll("#faqFilters .filter-pill").forEach((p) => p.classList.remove("active"));
+                pill.classList.add("active");
+                faqStatusFilter = pill.dataset.faqStatus;
+                renderFaqs();
+            });
+        });
+        document.getElementById("faqSearch")?.addEventListener("input", renderFaqs);
+
+        document.body.addEventListener("click", async (e) => {
+            const saveFaqBtn = e.target.closest("[data-save-faq]");
+            if (!saveFaqBtn) return;
+            const id = saveFaqBtn.dataset.saveFaq;
+            const targetStatus = saveFaqBtn.dataset.faqTargetStatus || "published";
+            const textarea = document.querySelector(`.faq-answer-input[data-faq-id="${id}"]`);
+            const answer = (textarea?.value || "").trim();
+            if (!answer) {
+                showToast("Maglagay muna ng sagot bago i-publish.");
+                return;
+            }
+            saveFaqBtn.disabled = true;
+            try {
+                await updateDoc(doc(db, "faqs", id), { answer, status: targetStatus });
+                showToast("FAQ saved & published!");
+                await loadAllData();
+            } catch (err) {
+                console.error(err);
+                showToast("Save failed: " + err.message);
+            } finally {
+                saveFaqBtn.disabled = false;
+            }
+        });
+
+        const faqAdminForm = document.getElementById("faqAdminForm");
+        if (faqAdminForm) {
+            faqAdminForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById("adminFaqSubmitBtn");
+                try {
+                    if (btn) { btn.disabled = true; btn.textContent = "Publishing..."; }
+                    await addDoc(collection(db, "faqs"), {
+                        question: document.getElementById("adminFaqQuestion").value.trim(),
+                        answer: document.getElementById("adminFaqAnswer").value.trim(),
+                        askedBy: "CAFA LSC",
+                        contactInfo: "",
+                        status: "published",
+                        createdAt: serverTimestamp()
+                    });
+                    showToast("FAQ published!");
+                    faqAdminForm.reset();
+                    await loadAllData();
+                } catch (err) {
+                    console.error(err);
+                    showToast("Failed: " + err.message);
+                } finally {
+                    if (btn) { btn.disabled = false; btn.textContent = "Publish FAQ"; }
+                }
+            });
+        }
+
+        loadAllData();
+    </script>
+</body>
+</html>
