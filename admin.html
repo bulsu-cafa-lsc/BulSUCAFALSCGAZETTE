@@ -7,6 +7,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="./CAFA_LSC.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./CAFA_LSC.png">
+<link rel="apple-touch-icon" href="./CAFA_LSC.png">
 <style>
         :root {
             --bg-dark: #0f0506;
@@ -40,12 +43,10 @@
         body {
             background-color: var(--bg-dark);
             background-image:
-                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
                 radial-gradient(circle at 18% 12%, rgba(163, 22, 33, 0.38), transparent 48%),
                 radial-gradient(circle at 82% 88%, rgba(224, 159, 62, 0.16), transparent 52%),
                 linear-gradient(135deg, var(--bg-crimson) 0%, #140708 55%, var(--bg-dark) 100%);
-            background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100%, 100% 100%;
+            background-size: 100% 100%, 100% 100%, 100% 100%;
             background-attachment: fixed;
             color: var(--text-main);
             min-height: 100vh;
@@ -58,13 +59,14 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(18, 16, 16, 0.92);
+            background: rgba(18, 16, 16, 0.94);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border);
         }
 
         .header-inner {
+            position: relative;
             max-width: 1320px;
             margin: 0 auto;
             padding: 12px 24px;
@@ -88,7 +90,17 @@
             border-radius: 50%;
             object-fit: cover;
             border: 1.5px solid var(--border-gold);
-            background: #14090b;
+            background: #ffffff;
+            padding: 2px;
+        }
+
+        .nav-drawer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex: 1 1 auto;
+            min-width: 0;
         }
 
         .nav-links-wrap {
@@ -151,6 +163,7 @@
             transition: all 0.2s ease;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
             white-space: nowrap;
         }
@@ -159,6 +172,49 @@
             border-color: var(--gold);
             color: var(--gold);
             background: rgba(224, 159, 62, 0.12);
+        }
+
+        /* Hamburger Button (Hidden on Desktop) */
+        .hamburger-btn {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: var(--text-main);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .hamburger-btn:hover {
+            border-color: var(--gold);
+            background: rgba(224, 159, 62, 0.12);
+        }
+
+        .hamburger-btn span {
+            width: 20px;
+            height: 2px;
+            background: var(--text-main);
+            border-radius: 2px;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .hamburger-btn.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger-btn.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-btn.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
         }
 
         /* Main Container */
@@ -443,7 +499,7 @@
 
         .status-pending, .status-open { background: rgba(224, 159, 62, 0.92); color: #140f08; }
         .status-in-progress { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(96, 165, 250, 0.35); }
-        .status-approved, .status-claimed, .status-resolved, .status-verified { background: rgba(34, 197, 94, 0.92); color: #052e16; }
+        .status-approved, .status-claimed, .status-resolved, .status-verified, .status-found { background: rgba(34, 197, 94, 0.92); color: #052e16; }
         .status-unclaimed, .status-urgent, .status-rejected { background: rgba(163, 22, 33, 0.94); color: #fff; }
 
         .card-body {
@@ -664,12 +720,63 @@
 
         @media (max-width: 1080px) {
             .stats-grid { grid-template-columns: repeat(3, 1fr); }
-            .header-inner { flex-wrap: wrap; gap: 12px; }
-            .nav-links-wrap { order: 3; width: 100%; justify-content: flex-start; padding-bottom: 2px; }
         }
 
+        /* Hamburger Drawer on Mobile & Tablet */
         @media (max-width: 960px) {
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+            .hamburger-btn {
+                display: inline-flex;
+            }
+
+            .nav-drawer {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                padding: 14px 20px 18px;
+                background: rgba(18, 12, 13, 0.98);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                border-bottom: 1px solid var(--border-gold);
+                box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+                z-index: 120;
+            }
+
+            .nav-drawer.open {
+                display: flex;
+            }
+
+            .nav-links-wrap {
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: flex-start;
+                overflow-x: visible;
+                gap: 6px;
+            }
+
+            .tab-btn {
+                width: 100%;
+                text-align: left;
+                padding: 11px 14px;
+                font-size: 0.9rem;
+            }
+
+            .header-actions {
+                width: 100%;
+                padding-top: 8px;
+                border-top: 1px solid var(--border);
+            }
+
+            .btn-header {
+                flex: 1;
+                padding: 10px 12px;
+            }
         }
 
         @media (max-width: 640px) {
@@ -691,18 +798,28 @@
             <a href="index.html" class="brand-logo" title="Back to Home">
                 <img src="CAFA_LSC.png" alt="CAFA LSC Logo">
             </a>
-            <nav class="nav-links-wrap" aria-label="Admin Navigation">
-                <button type="button" class="tab-btn active" data-tab="artworksPanel">Art Gallery</button>
-                <button type="button" class="tab-btn" data-tab="owlwaysPanel">OWLways Found</button>
-                <button type="button" class="tab-btn" data-tab="concernsPanel">Concerns</button>
-                <button type="button" class="tab-btn" data-tab="evalsPanel">Officer Evaluations</button>
-                <button type="button" class="tab-btn" data-tab="docsPanel">LSC Files</button>
-                <button type="button" class="tab-btn" data-tab="faqsPanel">FAQs</button>
-                <button type="button" class="tab-btn" data-tab="donationsPanel">Donations</button>
-            </nav>
-            <div class="header-actions">
-                <button type="button" class="btn-header" id="refreshBtn">↻ Refresh</button>
-                <a href="index.html" class="btn-header">← Home</a>
+
+            <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navDrawer">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-drawer" id="navDrawer">
+                <nav class="nav-links-wrap" aria-label="Admin Navigation">
+                    <button type="button" class="tab-btn active" data-tab="artworksPanel">Art Gallery</button>
+                    <button type="button" class="tab-btn" data-tab="owlwaysPanel">OWLways Found</button>
+                    <button type="button" class="tab-btn" data-tab="concernsPanel">Concerns</button>
+                    <button type="button" class="tab-btn" data-tab="evalsPanel">Officer Evaluations</button>
+                    <button type="button" class="tab-btn" data-tab="docsPanel">LSC Files</button>
+                    <button type="button" class="tab-btn" data-tab="faqsPanel">FAQs</button>
+                    <button type="button" class="tab-btn" data-tab="donationsPanel">Donations</button>
+                    <button type="button" class="tab-btn" data-tab="calendarPanel">Calendar</button>
+                </nav>
+                <div class="header-actions">
+                    <button type="button" class="btn-header" id="refreshBtn">↻ Refresh</button>
+                    <a href="index.html" class="btn-header">← Home</a>
+                </div>
             </div>
         </div>
     </header>
@@ -750,22 +867,71 @@
             </div>
         </section>
 
-        <!-- PANEL 2: OWLWAYS FOUND -->
+        <!-- PANEL 2: OWLWAYS FOUND (WITH SUB-TABS) -->
         <section id="owlwaysPanel" class="panel">
-            <div class="filter-bar">
-                <div class="pill-group" id="lfFilters">
-                    <button type="button" class="filter-pill active" data-filter="all">All</button>
-                    <button type="button" class="filter-pill" data-filter="pending">Pending</button>
-                    <button type="button" class="filter-pill" data-filter="unclaimed">Unclaimed</button>
-                    <button type="button" class="filter-pill" data-filter="claimed">Claimed</button>
-                </div>
-                <div class="search-wrap">
-                    <span class="search-icon">⌕</span>
-                    <input type="text" id="lfSearch" class="search-input" placeholder="Search item, location, reporter...">
+            <!-- Sub-tabs inside OWLways Found -->
+            <div class="filter-bar" style="border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px;">
+                <div class="pill-group" id="lfSubTabs">
+                    <button type="button" class="filter-pill active" data-lf-view="items">Found / All Items</button>
+                    <button type="button" class="filter-pill" data-lf-view="claims">Claim Requests</button>
+                    <button type="button" class="filter-pill" data-lf-view="missing">Missing Reports</button>
                 </div>
             </div>
-            <div id="owlwaysGrid" class="items-grid">
-                <div class="empty-state">Loading OWLways Found items...</div>
+
+            <!-- VIEW 1: FOUND / ALL LOST ITEMS -->
+            <div id="lfItemsView">
+                <div class="filter-bar">
+                    <div class="pill-group" id="lfFilters">
+                        <button type="button" class="filter-pill active" data-filter="all">All</button>
+                        <button type="button" class="filter-pill" data-filter="pending">Pending</button>
+                        <button type="button" class="filter-pill" data-filter="unclaimed">Unclaimed</button>
+                        <button type="button" class="filter-pill" data-filter="claimed">Claimed</button>
+                    </div>
+                    <div class="search-wrap">
+                        <span class="search-icon">⌕</span>
+                        <input type="text" id="lfSearch" class="search-input" placeholder="Search item, location, reporter...">
+                    </div>
+                </div>
+                <div id="owlwaysGrid" class="items-grid">
+                    <div class="empty-state">Loading OWLways Found items...</div>
+                </div>
+            </div>
+
+            <!-- VIEW 2: CLAIM REQUESTS -->
+            <div id="lfClaimsView" style="display:none;">
+                <div class="filter-bar">
+                    <div class="pill-group" id="claimFilters">
+                        <button type="button" class="filter-pill active" data-claim-status="all">All</button>
+                        <button type="button" class="filter-pill" data-claim-status="pending">Pending</button>
+                        <button type="button" class="filter-pill" data-claim-status="approved">Approved</button>
+                        <button type="button" class="filter-pill" data-claim-status="rejected">Rejected</button>
+                    </div>
+                    <div class="search-wrap">
+                        <span class="search-icon">⌕</span>
+                        <input type="text" id="claimSearch" class="search-input" placeholder="Search claimant, item, proof...">
+                    </div>
+                </div>
+                <div id="claimsGrid" class="items-grid">
+                    <div class="empty-state">Loading claim requests...</div>
+                </div>
+            </div>
+
+            <!-- VIEW 3: REPORTED MISSING ITEMS -->
+            <div id="lfMissingView" style="display:none;">
+                <div class="filter-bar">
+                    <div class="pill-group" id="missingFilters">
+                        <button type="button" class="filter-pill active" data-missing-status="all">All</button>
+                        <button type="button" class="filter-pill" data-missing-status="open">Open</button>
+                        <button type="button" class="filter-pill" data-missing-status="found">Found</button>
+                    </div>
+                    <div class="search-wrap">
+                        <span class="search-icon">⌕</span>
+                        <input type="text" id="missingSearch" class="search-input" placeholder="Search missing item, student, location...">
+                    </div>
+                </div>
+                <div id="missingGrid" class="items-grid">
+                    <div class="empty-state">Loading missing reports...</div>
+                </div>
             </div>
         </section>
 
@@ -947,6 +1113,70 @@
                 <div class="empty-state">Loading donations...</div>
             </div>
         </section>
+<!-- PANEL 8: CALENDAR / UPCOMING EVENTS -->
+<section id="calendarPanel" class="panel">
+    <div class="doc-form-card">
+        <div class="doc-form-title">
+            <span>+ Add Upcoming Event / Date</span>
+        </div>
+        <form id="calendarEventForm" class="doc-form-grid">
+            <div class="doc-form-field">
+                <label for="evTitle">Event Title *</label>
+                <input type="text" id="evTitle" class="doc-input" placeholder="e.g. Nocturne: An Ode to Art, Life, and Unity" required>
+            </div>
+            <div class="doc-form-field">
+                <label for="evDate">Date *</label>
+                <input type="date" id="evDate" class="doc-input" required>
+            </div>
+            <div class="doc-form-field">
+                <label for="evTime">Time (Optional)</label>
+                <input type="text" id="evTime" class="doc-input" placeholder="e.g. 9:00 AM - 5:00 PM">
+            </div>
+            <div class="doc-form-field">
+                <label for="evScope">Scope *</label>
+                <select id="evScope" class="doc-select" required>
+                    <option value="College">College (CAFA)</option>
+                    <option value="University">University (BulSU)</option>
+                </select>
+            </div>
+            <div class="doc-form-field">
+                <label for="evVenue">Venue / Location (Optional)</label>
+                <input type="text" id="evVenue" class="doc-input" placeholder="e.g. Federizo Hall">
+            </div>
+            <div class="doc-form-field">
+                <label for="evStatus">Status *</label>
+                <select id="evStatus" class="doc-select" required>
+                    <option value="upcoming">Upcoming</option>
+                    <option value="ongoing">On Going</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+            <div class="doc-form-field doc-form-full">
+                <label for="evDesc">Details / Notes</label>
+                <textarea id="evDesc" class="doc-textarea" rows="2" placeholder="Short description, dress code, or reminders..."></textarea>
+            </div>
+            <div class="doc-form-field doc-form-full" style="display:flex; justify-content:flex-end; margin-top:4px;">
+                <button type="submit" id="evSubmitBtn" class="doc-submit-btn">Save Event</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="filter-bar">
+        <div class="pill-group" id="evFilters">
+            <button type="button" class="filter-pill active" data-ev-scope="all">All</button>
+            <button type="button" class="filter-pill" data-ev-scope="college">College (CAFA)</button>
+            <button type="button" class="filter-pill" data-ev-scope="university">University (BulSU)</button>
+        </div>
+        <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input type="text" id="evSearch" class="search-input" placeholder="Search event, venue, details...">
+        </div>
+    </div>
+
+    <div id="calendarGrid" class="items-grid">
+        <div class="empty-state">Loading calendar events...</div>
+    </div>
+</section>
 
     </main>
 
@@ -973,19 +1203,25 @@
 
         let artworks = [];
         let lostItems = [];
+        let claimRequests = [];
+        let missingReports = [];
         let concerns = [];
         let evaluations = [];
         let govDocs = [];
         let faqs = [];
         let donations = [];
+        let calendarEvents = [];
 
         let faqStatusFilter = "all";
         let docCatFilter = "all";
         let docStatusFilter = "all";
         let artFilter = "all";
         let lfFilter = "all";
+        let claimFilter = "all";
+        let missingFilter = "all";
         let concernFilter = "all";
         let donationFilter = "all";
+        let evScopeFilter = "all";
 
         const CLOUD_NAME = "iniqxct3";
         const UPLOAD_PRESET = "iniqxct3";
@@ -1015,14 +1251,50 @@
             toastTimer = setTimeout(() => { toast.style.display = "none"; }, 2400);
         }
 
-        // --- TAB SWITCHING ---
+        // --- HAMBURGER DRAWER & TAB SWITCHING ---
+        const hamburgerBtn = document.getElementById("hamburgerBtn");
+        const navDrawer = document.getElementById("navDrawer");
+
+        function setDrawerOpen(isOpen) {
+            if (!hamburgerBtn || !navDrawer) return;
+            navDrawer.classList.toggle("open", isOpen);
+            hamburgerBtn.classList.toggle("open", isOpen);
+            hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+        }
+
+        hamburgerBtn?.addEventListener("click", () => {
+            const nextState = !navDrawer.classList.contains("open");
+            setDrawerOpen(nextState);
+        });
+
         function activateTab(tabId) {
             document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
             document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === tabId));
+            setDrawerOpen(false);
         }
 
         document.querySelectorAll(".tab-btn").forEach((btn) => {
             btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+        });
+
+        document.addEventListener("click", (e) => {
+            if (window.innerWidth <= 960 && navDrawer?.classList.contains("open")) {
+                if (!e.target.closest(".admin-header")) {
+                    setDrawerOpen(false);
+                }
+            }
+        });
+
+        // --- SUB-TAB SWITCHER FOR OWLWAYS FOUND ---
+        document.querySelectorAll("#lfSubTabs .filter-pill").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll("#lfSubTabs .filter-pill").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                const view = btn.dataset.lfView;
+                document.getElementById("lfItemsView").style.display = view === "items" ? "block" : "none";
+                document.getElementById("lfClaimsView").style.display = view === "claims" ? "block" : "none";
+                document.getElementById("lfMissingView").style.display = view === "missing" ? "block" : "none";
+            });
         });
 
         // --- UPDATE STATS ---
@@ -1082,7 +1354,7 @@
             }).join("");
         }
 
-        // --- RENDER OWLWAYS FOUND ---
+        // --- RENDER OWLWAYS FOUND ITEMS ---
         function renderLostItems() {
             const grid = document.getElementById("owlwaysGrid");
             const q = document.getElementById("lfSearch").value.trim().toLowerCase();
@@ -1122,6 +1394,108 @@
                                 ${status !== "claimed" ? `<button class="action-btn btn-approve" data-col="lost_items" data-id="${escapeHtml(item.id)}" data-status="claimed">Claimed</button>` : ""}
                                 ${status !== "pending" ? `<button class="action-btn btn-pending" data-col="lost_items" data-id="${escapeHtml(item.id)}" data-status="pending">Pending</button>` : ""}
                                 <button class="action-btn btn-delete" data-delete-col="lost_items" data-id="${escapeHtml(item.id)}">Delete</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // --- RENDER CLAIM REQUESTS ---
+        function renderClaimRequests() {
+            const grid = document.getElementById("claimsGrid");
+            if (!grid) return;
+            const q = (document.getElementById("claimSearch")?.value || "").trim().toLowerCase();
+
+            const filtered = claimRequests.filter((c) => {
+                const st = (c.status || "pending").toLowerCase();
+                const matchStatus = claimFilter === "all" || st === claimFilter;
+                const matchSearch = !q || `${c.itemName} ${c.claimantName} ${c.programSection} ${c.proofDescription} ${c.contactInfo}`.toLowerCase().includes(q);
+                return matchStatus && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state">No claim requests match your current filter.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((c) => {
+                const st = (c.status || "pending").toLowerCase();
+                const proofImg = safeUrl(c.proofUrl || c.imageUrl, "");
+                return `
+                    <article class="admin-card">
+                        ${proofImg ? `
+                        <div class="card-img-wrap">
+                            <a href="${escapeHtml(proofImg)}" target="_blank" rel="noopener"><img src="${escapeHtml(proofImg)}" alt="Proof of Ownership"></a>
+                            <span class="status-badge status-${escapeHtml(st)}">${escapeHtml(st)}</span>
+                        </div>` : ""}
+                        <div class="card-body">
+                            <div class="card-tag-row">
+                                <span class="card-tag">CLAIM REQUEST</span>
+                                ${!proofImg ? `<span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(st)}</span>` : ""}
+                            </div>
+                            <h3 class="card-title">${escapeHtml(c.itemName || "Unnamed Item")}</h3>
+                            <div class="card-details">
+                                <p class="card-meta"><strong>Claimant:</strong> ${escapeHtml(c.claimantName || "N/A")} (${escapeHtml(c.programSection || "N/A")})</p>
+                                <p class="card-meta"><strong>Contact:</strong> ${escapeHtml(c.contactInfo || "N/A")}</p>
+                            </div>
+                            ${c.proofDescription ? `<p class="card-desc">${escapeHtml(c.proofDescription)}</p>` : ""}
+                            <div class="card-actions">
+                                ${st !== "approved" ? `<button class="action-btn btn-approve" data-col="claim_requests" data-id="${escapeHtml(c.id)}" data-status="approved">Approve</button>` : ""}
+                                ${st !== "rejected" ? `<button class="action-btn btn-unclaimed" data-col="claim_requests" data-id="${escapeHtml(c.id)}" data-status="rejected">Reject</button>` : ""}
+                                ${st !== "pending" ? `<button class="action-btn btn-pending" data-col="claim_requests" data-id="${escapeHtml(c.id)}" data-status="pending">Pending</button>` : ""}
+                                <button class="action-btn btn-delete" data-delete-col="claim_requests" data-id="${escapeHtml(c.id)}">Delete</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // --- RENDER MISSING ITEM REPORTS ---
+        function renderMissingReports() {
+            const grid = document.getElementById("missingGrid");
+            if (!grid) return;
+            const q = (document.getElementById("missingSearch")?.value || "").trim().toLowerCase();
+
+            const filtered = missingReports.filter((m) => {
+                const st = (m.status || "open").toLowerCase();
+                const matchStatus = missingFilter === "all" || st === missingFilter;
+                const matchSearch = !q || `${m.itemName} ${m.reporterName} ${m.lastSeenLocation} ${m.description} ${m.contactInfo}`.toLowerCase().includes(q);
+                return matchStatus && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state">No missing item reports match your current filter.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((m) => {
+                const st = (m.status || "open").toLowerCase();
+                const img = safeUrl(m.imageUrl, "");
+                return `
+                    <article class="admin-card">
+                        ${img ? `
+                        <div class="card-img-wrap">
+                            <a href="${escapeHtml(img)}" target="_blank" rel="noopener"><img src="${escapeHtml(img)}" alt="${escapeHtml(m.itemName || 'Missing Item')}"></a>
+                            <span class="status-badge status-${escapeHtml(st === 'found' ? 'approved' : 'open')}">${escapeHtml(st)}</span>
+                        </div>` : ""}
+                        <div class="card-body">
+                            <div class="card-tag-row">
+                                <span class="card-tag">MISSING REPORT</span>
+                                ${!img ? `<span class="status-badge-inline status-${escapeHtml(st === 'found' ? 'approved' : 'open')}">${escapeHtml(st)}</span>` : ""}
+                            </div>
+                            <h3 class="card-title">${escapeHtml(m.itemName || "Unnamed Item")}</h3>
+                            <div class="card-details">
+                                <p class="card-meta"><strong>Last Seen:</strong> ${escapeHtml(m.lastSeenLocation || "N/A")}</p>
+                                <p class="card-meta"><strong>Reporter:</strong> ${escapeHtml(m.reporterName || "N/A")} (${escapeHtml(m.programSection || "N/A")})</p>
+                                <p class="card-meta"><strong>Contact:</strong> ${escapeHtml(m.contactInfo || "N/A")}</p>
+                            </div>
+                            ${m.description ? `<p class="card-desc">${escapeHtml(m.description)}</p>` : ""}
+                            <div class="card-actions">
+                                ${st !== "found" ? `<button class="action-btn btn-approve" data-col="missing_reports" data-id="${escapeHtml(m.id)}" data-status="found">Mark Found</button>` : ""}
+                                ${st !== "open" ? `<button class="action-btn btn-pending" data-col="missing_reports" data-id="${escapeHtml(m.id)}" data-status="open">Reopen</button>` : ""}
+                                <button class="action-btn btn-delete" data-delete-col="missing_reports" data-id="${escapeHtml(m.id)}">Delete</button>
                             </div>
                         </div>
                     </article>
@@ -1416,37 +1790,124 @@
         // --- LOAD ALL DATA ---
         async function loadAllData() {
             try {
-                const [artSnap, lfSnap, concernSnap, evalSnap, docsSnap, faqsSnap, donationsSnap] = await Promise.all([
+                const [artSnap, lfSnap, claimSnap, missingSnap, concernSnap, evalSnap, docsSnap, faqsSnap, donationsSnap, evSnap] = await Promise.all([
                     getDocs(collection(db, "artworks")),
                     getDocs(collection(db, "lost_items")),
+                    getDocs(collection(db, "claim_requests")),
+                    getDocs(collection(db, "missing_reports")),
                     getDocs(collection(db, "concerns")),
                     getDocs(collection(db, "evaluations")),
                     getDocs(collection(db, "governance_docs")),
                     getDocs(collection(db, "faqs")),
-                    getDocs(collection(db, "donations"))
+                    getDocs(collection(db, "donations")),
+                    getDocs(collection(db, "calendar_events"))
                 ]);
 
                 artworks = artSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
                 lostItems = lfSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+                claimRequests = claimSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+                missingReports = missingSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
                 concerns = concernSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
                 evaluations = evalSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
                 govDocs = docsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
                 faqs = faqsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
                 donations = donationsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+                calendarEvents = evSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
 
                 updateStats();
                 renderArtworks();
                 renderLostItems();
+                renderClaimRequests();
+                renderMissingReports();
                 renderConcerns();
                 renderEvaluations();
                 renderGovDocs();
                 renderFaqs();
                 renderDonations();
+                renderCalendarEvents();
             } catch (err) {
                 console.error(err);
                 showToast("Error loading data: " + err.message);
             }
         }
+function renderCalendarEvents() {
+    const grid = document.getElementById("calendarGrid");
+    if (!grid) return;
+    const q = (document.getElementById("evSearch")?.value || "").trim().toLowerCase();
+
+    const filtered = calendarEvents
+        .filter((ev) => {
+            const scope = (ev.scope || "college").toLowerCase();
+            const matchScope = evScopeFilter === "all" || scope === evScopeFilter;
+            const matchSearch = !q || `${ev.title} ${ev.venue} ${ev.description} ${ev.scope}`.toLowerCase().includes(q);
+            return matchScope && matchSearch;
+        })
+        .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+
+    if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">No calendar events found.</div>`;
+        return;
+    }
+
+    grid.innerHTML = filtered.map((ev) => {
+        const st = (ev.status || "upcoming").toLowerCase();
+        return `
+            <article class="admin-card">
+                <div class="card-body">
+                    <div class="card-tag-row">
+                        <span class="card-tag">${escapeHtml(ev.scope || "COLLEGE")} • ${escapeHtml(ev.date || "TBD")}</span>
+                        <span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(st)}</span>
+                    </div>
+                    <h3 class="card-title">${escapeHtml(ev.title || "Untitled Event")}</h3>
+                    <div class="card-details">
+                        ${ev.time ? `<p class="card-meta"><strong>Time:</strong> ${escapeHtml(ev.time)}</p>` : ""}
+                        ${ev.venue ? `<p class="card-meta"><strong>Venue:</strong> ${escapeHtml(ev.venue)}</p>` : ""}
+                    </div>
+                    ${ev.description ? `<p class="card-desc">${escapeHtml(ev.description)}</p>` : ""}
+                    <div class="card-actions">
+                        <button class="action-btn btn-delete" data-delete-col="calendar_events" data-id="${escapeHtml(ev.id)}">Delete</button>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+document.querySelectorAll("#evFilters .filter-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+        document.querySelectorAll("#evFilters .filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        evScopeFilter = pill.dataset.evScope;
+        renderCalendarEvents();
+    });
+});
+document.getElementById("evSearch")?.addEventListener("input", renderCalendarEvents);
+
+document.getElementById("calendarEventForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("evSubmitBtn");
+    try {
+        if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
+        await addDoc(collection(db, "calendar_events"), {
+            title: document.getElementById("evTitle").value.trim(),
+            date: document.getElementById("evDate").value,
+            time: document.getElementById("evTime").value.trim(),
+            scope: document.getElementById("evScope").value,
+            venue: document.getElementById("evVenue").value.trim(),
+            status: document.getElementById("evStatus").value,
+            description: document.getElementById("evDesc").value.trim(),
+            createdAt: serverTimestamp()
+        });
+        showToast("Event added to calendar!");
+        e.target.reset();
+        await loadAllData();
+    } catch (err) {
+        console.error(err);
+        showToast("Save failed: " + err.message);
+    } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "Save Event"; }
+    }
+});
 
         // --- CLICK HANDLERS ---
         document.body.addEventListener("click", async (e) => {
@@ -1505,6 +1966,24 @@
             });
         });
 
+        document.querySelectorAll("#claimFilters .filter-pill").forEach((pill) => {
+            pill.addEventListener("click", () => {
+                document.querySelectorAll("#claimFilters .filter-pill").forEach((p) => p.classList.remove("active"));
+                pill.classList.add("active");
+                claimFilter = pill.dataset.claimStatus;
+                renderClaimRequests();
+            });
+        });
+
+        document.querySelectorAll("#missingFilters .filter-pill").forEach((pill) => {
+            pill.addEventListener("click", () => {
+                document.querySelectorAll("#missingFilters .filter-pill").forEach((p) => p.classList.remove("active"));
+                pill.classList.add("active");
+                missingFilter = pill.dataset.missingStatus;
+                renderMissingReports();
+            });
+        });
+
         document.querySelectorAll("#concernFilters .filter-pill").forEach((pill) => {
             pill.addEventListener("click", () => {
                 document.querySelectorAll("#concernFilters .filter-pill").forEach((p) => p.classList.remove("active"));
@@ -1525,10 +2004,13 @@
 
         document.getElementById("artSearch").addEventListener("input", renderArtworks);
         document.getElementById("lfSearch").addEventListener("input", renderLostItems);
+        document.getElementById("claimSearch")?.addEventListener("input", renderClaimRequests);
+        document.getElementById("missingSearch")?.addEventListener("input", renderMissingReports);
         document.getElementById("concernSearch").addEventListener("input", renderConcerns);
         document.getElementById("evalSearch").addEventListener("input", renderEvaluations);
         document.getElementById("donationSearch")?.addEventListener("input", renderDonations);
         document.getElementById("refreshBtn").addEventListener("click", () => {
+            setDrawerOpen(false);
             showToast("Refreshing data...");
             loadAllData();
         });
