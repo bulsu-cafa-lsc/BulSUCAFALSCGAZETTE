@@ -4105,3 +4105,397 @@ section,
     border: 0;
     pointer-events: none;
 }
+.hero-blueprint {
+    display: none !important;
+    background-image: none !important;
+}
+/* =========================================================
+   AUTO-ADJUSTING PICTURE FRAMES (FIXED - ALWAYS VISIBLE)
+   ========================================================= */
+.gallery-item {
+    min-height: 220px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #141414;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.cf-img-wrap,
+.art-grid-img,
+.found-img-wrap {
+    width: 100%;
+    min-height: 210px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0d0d0d;
+    display: block;
+}
+
+.cf-img-wrap img,
+.art-grid-img img,
+.found-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.coverflow-track {
+    height: 470px;
+    min-height: 470px;
+}
+
+@media (max-width: 600px) {
+    .coverflow-track {
+        height: 440px;
+        min-height: 440px;
+    }
+}
+
+.art-modal-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0d0d0d;
+    min-height: 280px;
+}
+
+.art-modal-img img {
+    width: 100%;
+    height: auto;
+    max-height: 82vh;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* =========================================================
+   SALON WALL GALLERY & UNIFIED ARTWORK MODAL
+   ========================================================= */
+.salon-wall {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.75rem 2rem;
+    padding: 2rem 1rem 3rem;
+}
+
+.salon-frame {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: center;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+    animation: salonFadeUp 0.6s ease both;
+    animation-delay: var(--delay, 0ms);
+}
+
+.salon-frame:hover {
+    transform: translateY(-6px) scale(1.02);
+    z-index: 4;
+}
+
+@keyframes salonFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.salon-frame.size-sm { width: 190px; }
+.salon-frame.size-md { width: 245px; }
+.salon-frame.size-lg { width: 300px; }
+.salon-frame.size-xl { width: 350px; }
+
+.frame-mat {
+    width: 100%;
+    padding: 12px;
+    border-radius: 4px;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.frame-mat.frame-gold {
+    background: linear-gradient(145deg, #d99f42 0%, #8f631f 50%, #e09f3e 100%);
+    border: 2px solid #f0c272;
+}
+
+.frame-mat.frame-dark {
+    background: linear-gradient(145deg, #2a2524 0%, #141212 50%, #24201f 100%);
+    border: 2px solid rgba(224, 159, 62, 0.38);
+}
+
+.salon-frame:hover .frame-mat.frame-gold {
+    box-shadow: 0 22px 46px rgba(224, 159, 62, 0.35), 0 0 24px rgba(224, 159, 62, 0.25);
+}
+
+.salon-frame:hover .frame-mat.frame-dark {
+    border-color: var(--accent-gold, #E09F3E);
+    box-shadow: 0 22px 46px rgba(163, 22, 33, 0.35), 0 0 20px rgba(224, 159, 62, 0.2);
+}
+
+.frame-inner {
+    background: #0d0d0d;
+    padding: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+.frame-inner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.salon-frame:hover .frame-inner img {
+    transform: scale(1.04);
+}
+
+.frame-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    max-width: 100%;
+}
+
+.frame-caption strong {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.92rem;
+    color: #ffffff;
+}
+
+.frame-caption span {
+    font-size: 0.78rem;
+    color: var(--accent-gold, #E09F3E);
+}
+
+.art-modal.is-open {
+    display: flex;
+}
+
+.modal-frame.frame-gold {
+    border: 3px solid #E09F3E;
+    box-shadow: 0 0 24px rgba(224, 159, 62, 0.28);
+}
+
+.modal-frame.frame-dark {
+    border: 3px solid #2b2625;
+}
+
+.modal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.72);
+    margin-top: 0.25rem;
+}
+
+@media (max-width: 700px) {
+    .salon-wall {
+        gap: 1.25rem;
+        padding: 1.5rem 0.5rem 2rem;
+    }
+
+    .salon-frame.size-sm,
+    .salon-frame.size-md,
+    .salon-frame.size-lg,
+    .salon-frame.size-xl {
+        width: calc(50% - 0.75rem);
+        min-width: 145px;
+    }
+}
+
+@media (max-width: 480px) {
+    .salon-frame.size-sm,
+    .salon-frame.size-md,
+    .salon-frame.size-lg,
+    .salon-frame.size-xl {
+        width: 100%;
+        max-width: 310px;
+    }
+}
+/* =========================================================
+   SALON WALL OVERRIDE (CRIMSON WALL + WOOD FLOOR)
+   ========================================================= */
+#student-gallery-all.salon-gallery-section {
+    background: #121212 !important;
+    padding: 0 0 3.5rem !important;
+}
+
+#student-gallery-all .salon-wall {
+    display: block;
+    position: relative;
+    width: 100%;
+    max-width: none;
+    padding: 3.5rem clamp(1rem, 4vw, 3.5rem) 4.25rem;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 225, 205, 0.16), transparent 62%),
+        linear-gradient(180deg, #8f1d24 0%, #a5242c 48%, #7d171e 100%);
+    box-shadow: inset 0 -24px 36px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+#student-gallery-all .salon-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 2.5rem;
+}
+
+#student-gallery-all .salon-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: 68px;
+    gap: 18px 20px;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+#student-gallery-all .salon-frame {
+    position: relative;
+    width: auto;
+    padding: 9px;
+    border-radius: 2px;
+    gap: 0;
+    box-shadow:
+        0 18px 30px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+#student-gallery-all .salon-frame.frame-gold {
+    background: linear-gradient(135deg, #b88a3b 0%, #f0d28a 28%, #8f6521 55%, #e3be6c 82%, #7c5519 100%);
+    border: 2px solid #5e3f10;
+}
+
+#student-gallery-all .salon-frame.frame-dark {
+    background: linear-gradient(145deg, #2d2c2f 0%, #151417 55%, #343237 100%);
+    border: 2px solid #0c0b0d;
+}
+
+#student-gallery-all .salon-hit {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+#student-gallery-all .salon-mat {
+    width: 100%;
+    height: 100%;
+    background: #141212;
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+}
+
+#student-gallery-all .salon-mat img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+#student-gallery-all .slot-tall-left    { grid-column: 1 / 3;   grid-row: 2 / 5; }
+#student-gallery-all .slot-wide-top-a   { grid-column: 3 / 6;   grid-row: 1 / 3; }
+#student-gallery-all .slot-wide-top-b   { grid-column: 6 / 9;   grid-row: 1 / 3; }
+#student-gallery-all .slot-tall-right   { grid-column: 9 / 12;  grid-row: 1 / 5; }
+#student-gallery-all .slot-portrait-top { grid-column: 12 / 13; grid-row: 2 / 4; }
+#student-gallery-all .slot-mini-a       { grid-column: 3 / 4;   grid-row: 3 / 4; }
+#student-gallery-all .slot-mini-b       { grid-column: 4 / 6;   grid-row: 3 / 4; }
+#student-gallery-all .slot-centerpiece  { grid-column: 6 / 9;   grid-row: 3 / 6; }
+#student-gallery-all .slot-low-left     { grid-column: 1 / 3;   grid-row: 5 / 7; }
+#student-gallery-all .slot-low-mid      { grid-column: 3 / 6;   grid-row: 4 / 7; }
+#student-gallery-all .slot-low-right-a  { grid-column: 9 / 11;  grid-row: 5 / 7; }
+#student-gallery-all .slot-low-right-b  { grid-column: 11 / 12; grid-row: 5 / 7; }
+#student-gallery-all .slot-portrait-bot { grid-column: 12 / 13; grid-row: 4 / 7; }
+
+#student-gallery-all .salon-baseboard {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22px;
+    background: linear-gradient(180deg, #c9a679 0%, #9b774d 65%, #6e5130 100%);
+    border-top: 1px solid rgba(255, 236, 204, 0.35);
+}
+
+#student-gallery-all .salon-floor {
+    height: 92px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(38, 20, 10, 0.14) 0px,
+            rgba(38, 20, 10, 0.14) 2px,
+            transparent 2px,
+            transparent 110px
+        ),
+        linear-gradient(180deg, #7c5234 0%, #9d6d48 45%, #6f482c 100%);
+    box-shadow: inset 0 10px 18px rgba(0, 0, 0, 0.32);
+}
+
+@media (max-width: 960px) {
+    #student-gallery-all .salon-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 210px;
+    }
+
+    #student-gallery-all .salon-grid > [class*="slot-"] {
+        grid-column: auto / span 1;
+        grid-row: auto / span 1;
+    }
+
+    #student-gallery-all .slot-centerpiece {
+        grid-column: 1 / -1;
+        min-height: 260px;
+    }
+}
+/* Remove grid lines only — keep gradients & animations */
+.hero-blueprint,
+.hero-blueprint::before,
+.hero-blueprint::after {
+    display: none !important;
+    background-image: none !important;
+}
+
+/* Keep the animated glow orbs alive above obsidian */
+body::before,
+body::after {
+    background-image: none; /* safeguard if any external reset touches it */
+}
+
+body::before {
+    background: radial-gradient(circle, rgba(163, 22, 33, 0.95) 0%, transparent 68%) !important;
+    animation: floatGlowOne 9s ease-in-out infinite alternate !important;
+}
+
+body::after {
+    background: radial-gradient(circle, rgba(224, 159, 62, 0.8) 0%, transparent 68%) !important;
+    animation: floatGlowTwo 11s ease-in-out infinite alternate !important;
+}
