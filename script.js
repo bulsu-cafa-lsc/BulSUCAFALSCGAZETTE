@@ -164,23 +164,69 @@ document.addEventListener("DOMContentLoaded", () => {
             galleryFilterBtns.forEach((b) => b.classList.remove("active"));
             btn.classList.add("active");
 
-            const filter = btn.dataset.filter;
+            const filter = (btn.dataset.filter || "all").toLowerCase();
             gridCards.forEach((card) => {
-                const match = filter === "all" || card.dataset.category === filter;
+                const match = filter === "all" || (card.dataset.category || "").toLowerCase() === filter;
                 card.classList.toggle("hidden", !match);
             });
+
+            if (typeof window.renderSalonWall === "function" && Array.isArray(window.artworksData)) {
+                const filtered = filter === "all"
+                    ? window.artworksData
+                    : window.artworksData.filter((a) => (a.category || "").toLowerCase() === filter);
+                window.renderSalonWall(filtered);
+            }
         });
     });
 
-    // 6. Artwork Lightbox Modal
+    // 6. Artwork Lightbox Modal (Compatible with .open-art-modal, #salonGalleryGrid & #salonWall)
     const modal = document.getElementById("artModal");
     const modalImg = document.getElementById("modalImg");
     const modalTitle = document.getElementById("modalTitle");
     const modalArtist = document.getElementById("modalArtist");
     const modalMedium = document.getElementById("modalMedium");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalFrame = document.getElementById("modalFrame");
     const modalDesc = document.getElementById("modalDesc");
-    const closeBtn = document.getElementById("artModalClose");
+    const closeBtn = document.getElementById("artModalClose") || document.getElementById("modalClose");
     const backdrop = document.getElementById("artModalBackdrop");
+
+    function openArtworkModal(art, frameStyle = "frame-gold") {
+        if (!modal) return;
+        if (modalFrame) modalFrame.className = `modal-frame ${frameStyle}`;
+        if (modalImg) {
+            modalImg.src = art.image || "";
+            modalImg.alt = art.title || "";
+        }
+        if (modalCategory) modalCategory.textContent = art.category || "Artwork";
+        if (modalTitle) modalTitle.textContent = art.title || "Untitled";
+        if (modalArtist) {
+            const prog = art.program || art.section || "";
+            modalArtist.textContent = `${art.artist || "Student Artist"}${prog ? ` • ${prog}` : ""}`;
+        }
+        if (modalMedium) modalMedium.textContent = art.medium || "";
+        if (modalDesc) {
+            modalDesc.textContent = art.description || art.desc || "Walang nakalagay na artist statement para sa piyesang ito.";
+        }
+        if (modalMeta) {
+            const metaItems = [
+                art.medium && `Medium: ${art.medium}`,
+                art.year && `Year: ${art.year}`,
+                art.dimensions && `Size: ${art.dimensions}`
+            ].filter(Boolean);
+            modalMeta.innerHTML = metaItems.map((item) => `<span>${item}</span>`).join("");
+        }
+
+        modal.classList.add("open", "is-open", "active");
+        modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+        if (!modal) return;
+        modal.classList.remove("open", "is-open", "active");
+        modal.setAttribute("aria-hidden", "true");
+    }
 
     document.addEventListener("click", (e) => {
         const btn = e.target.closest(".open-art-modal");
@@ -190,28 +236,86 @@ document.addEventListener("DOMContentLoaded", () => {
 
         e.stopPropagation();
         const img = card.querySelector("img");
-        modalImg.src = img ? img.src : "";
-        modalImg.alt = card.dataset.title || "";
-        modalTitle.textContent = card.dataset.title || "";
-        modalArtist.textContent = `${card.dataset.artist || ""} • ${card.dataset.program || ""}`;
-        modalMedium.textContent = card.dataset.medium || "";
-        modalDesc.textContent = card.dataset.desc || "";
-
-        modal.classList.add("open");
-        modal.setAttribute("aria-hidden", "false");
+        const frameStyle = card.classList.contains("frame-dark") ? "frame-dark" : "frame-gold";
+        openArtworkModal({
+            image: img ? img.currentSrc || img.src : "",
+            title: card.dataset.title || "",
+            artist: card.dataset.artist || "",
+            program: card.dataset.program || "",
+            medium: card.dataset.medium || "",
+            category: card.dataset.category || "",
+            desc: card.dataset.desc || ""
+        }, frameStyle);
     });
-
-    function closeModal() {
-        if (!modal) return;
-        modal.classList.remove("open");
-        modal.setAttribute("aria-hidden", "true");
-    }
 
     closeBtn?.addEventListener("click", closeModal);
     backdrop?.addEventListener("click", closeModal);
+    modal?.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+    });
     document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") closeModal();
     });
+
+    // 6B. Salon Wall Gallery Renderer (Static #salonGalleryGrid + Dynamic #salonWall)
+    const SALON_PATTERN = [
+        { size: "size-md", style: "frame-dark" },
+        { size: "size-lg", style: "frame-gold" },
+        { size: "size-lg", style: "frame-dark" },
+        { size: "size-sm", style: "frame-gold" },
+        { size: "size-md", style: "frame-dark" },
+        { size: "size-xl", style: "frame-dark" },
+        { size: "size-lg", style: "frame-gold" },
+        { size: "size-sm", style: "frame-gold" },
+        { size: "size-md", style: "frame-dark" }
+    ];
+
+    function syncStaticSalonCards() {
+        document.querySelectorAll("#salonGalleryGrid .salon-frame").forEach((frame) => {
+            const btn = frame.querySelector(".salon-hit");
+            if (!btn) return;
+            const frameStyle = frame.classList.contains("frame-dark") ? "frame-dark" : "frame-gold";
+            btn.dataset.frameStyle = frameStyle;
+        });
+    }
+
+    window.renderSalonWall = function renderSalonWall(artworks) {
+        const wall = document.getElementById("salonWall");
+        if (!wall || !Array.isArray(artworks)) return;
+        wall.innerHTML = "";
+
+        artworks.forEach((art, index) => {
+            const slot = SALON_PATTERN[index % SALON_PATTERN.length];
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `salon-frame ${slot.size}`;
+            btn.style.setProperty("--delay", `${Math.min(index * 70, 630)}ms`);
+
+            const sub = art.section || art.program || "";
+            btn.innerHTML = `
+                <div class="frame-mat ${slot.style}">
+                    <div class="frame-inner">
+                        <img src="${art.image || ""}" alt="${art.title || "Artwork"}" loading="lazy" />
+                    </div>
+                </div>
+                <div class="frame-caption">
+                    <strong>${art.title || "Untitled"}</strong>
+                    <span>${art.artist || "Student Artist"}${sub ? ` • ${sub}` : ""}</span>
+                </div>
+            `;
+
+            btn.addEventListener("click", () => openArtworkModal(art, slot.style));
+            wall.appendChild(btn);
+        });
+    };
+
+    syncStaticSalonCards();
+    window.openArtworkModal = openArtworkModal;
+    window.closeArtworkModal = closeModal;
+
+    if (Array.isArray(window.artworksData) && document.getElementById("salonWall")) {
+        window.renderSalonWall(window.artworksData);
+    }
 
     // 7. Lost Item Report Form Handler (OWLways Found)
     const lostForm = document.getElementById("lostItemForm");
@@ -699,6 +803,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 });
+
 /* ============================================
    GLOBAL CUSTOM SELECT AUTO-ENHANCER
    ============================================ */
