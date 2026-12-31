@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Corkboard | BulSU CAFA-LSC</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="icon" type="image/png" href="CAFA_LSC.png">
+    <link rel="apple-touch-icon" href="CAFA_LSC.png">
+    <style>
+        .board-page {
+            min-height: 100vh;
+            padding: 6rem 1.5rem 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .board-header {
+            text-align: center;
+            max-width: 720px;
+        }
+
+        /* Toolbar */
+        .board-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 999px;
+            background: rgba(18, 16, 16, 0.9);
+            border: 1px solid rgba(224, 159, 62, 0.45);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .tool-btn {
+            padding: 0.55rem 1.15rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s ease;
+        }
+
+        .tool-btn:hover {
+            background: var(--accent-gold, #E09F3E);
+            color: #121212;
+            border-color: var(--accent-gold, #E09F3E);
+            transform: translateY(-2px);
+        }
+
+        /* Wooden-Framed Corkboard */
+        .corkboard-frame {
+            width: 100%;
+            max-width: 1200px;
+            padding: 18px;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #d7b28a 0%, #b3875b 45%, #8c6239 100%);
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.65),
+                inset 0 2px 4px rgba(255, 255, 255, 0.45),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .corkboard-surface {
+            position: relative;
+            width: 100%;
+            height: 680px;
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: #c28f5c;
+            background-image:
+                radial-gradient(rgba(82, 46, 18, 0.25) 1px, transparent 1px),
+                radial-gradient(rgba(255, 224, 189, 0.22) 1px, transparent 1px),
+                linear-gradient(135deg, rgba(145, 95, 50, 0.2), rgba(75, 42, 16, 0.2));
+            background-size: 14px 14px, 19px 19px, 100% 100%;
+            background-position: 0 0, 7px 9px, 0 0;
+            box-shadow: inset 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Draggable Board Items */
+        .board-item {
+            position: absolute;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .board-item:active {
+            cursor: grabbing;
+            box-shadow: 0 20px 38px rgba(0, 0, 0, 0.5);
+            z-index: 999 !important;
+        }
+
+        /* Pushpin */
+        .pushpin {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ff7b85, #A31621 70%, #590a10);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.45);
+            z-index: 5;
+        }
+
+        /* Washi Tape */
+        .washi-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 72px;
+            height: 22px;
+            background: rgba(255, 240, 200, 0.72);
+            border-left: 2px dashed rgba(255, 255, 255, 0.5);
+            border-right: 2px dashed rgba(255, 255, 255, 0.5);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            z-index: 5;
+        }
+
+        /* 1. Sticky Note Style */
+        .item-sticky {
+            width: 195px;
+            min-height: 170px;
+            padding: 1.5rem 1rem 1rem;
+            color: #1f1f1f;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            border-radius: 2px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .item-sticky .item-author {
+            font-size: 0.72rem;
+            font-weight: 700;
+            opacity: 0.65;
+            margin-top: 0.75rem;
+            text-align: right;
+        }
+
+        /* 2. Polaroid Picture Style */
+        .item-polaroid {
+            width: 220px;
+            padding: 10px 10px 28px;
+            background: #fdfcf8;
+            color: #222222;
+            border-radius: 2px;
+            text-align: center;
+        }
+
+        .item-polaroid img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+            background: #141414;
+        }
+
+        .item-polaroid .item-caption {
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-top: 8px;
+            color: #333;
+        }
+
+        /* 3. Receipt Note Style */
+        .item-receipt {
+            width: 200px;
+            padding: 1.4rem 1rem 1.2rem;
+            background: #f4f3ef;
+            color: #1e1e1e;
+            font-family: 'Courier New', monospace;
+            font-size: 0.78rem;
+            line-height: 1.4;
+            border-bottom: 3px dashed #bdbab2;
+        }
+
+        .receipt-title {
+            text-align: center;
+            font-weight: 800;
+            border-bottom: 1px dashed #666;
+            padding-bottom: 4px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+
+        /* Delete button (visible on hover) */
+        .item-delete {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(163, 22, 33, 0.9);
+            color: #fff;
+            font-size: 0.72rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            z-index: 10;
+        }
+
+        .board-item:hover .item-delete {
+            opacity: 1;
+        }
+
+        /* Modal for Adding Items */
+        .pin-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 8, 8, 0.78);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 10000;
+        }
+
+        .pin-modal.open {
+            display: flex;
+        }
+
+        .pin-modal-box {
+            width: 100%;
+            max-width: 420px;
+            background: #181616;
+            border: 1px solid rgba(224, 159, 62, 0.45);
+            border-radius: 18px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            color: #fff;
+        }
+
+        .pin-modal-box h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+        }
+
+        .color-row {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .color-swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .color-swatch.selected {
+            border-color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .corkboard-surface {
+                height: 560px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="index.html" class="nav-brand" aria-label="Back to Main Site">
+            <img src="CAFA_LSC.png" alt="CAFA LSC Logo">
+        </a>
+        <div class="nav-menu open" style="position: static; display: flex; flex-direction: row; background: none; border: none; padding: 0; width: auto;">
+            <a href="index.html" class="nav-link">← Main Site</a>
+        </div>
+    </header>
+
+    <main class="board-page">
+        <div class="board-header">
+            <span class="eyebrow">Community Freedom Wall</span>
+            <h1 class="section-title">CAFA Digital Corkboard</h1>
+            <p class="section-desc">
+                Pin sticky notes, polaroid memories, or receipt-style notes. Drag any item to rearrange the board!
+            </p>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="board-toolbar">
+            <button class="tool-btn" onclick="openModal('sticky')">📌 Add Sticky Note</button>
+            <button class="tool-btn" onclick="openModal('polaroid')">📸 Add Picture</button>
+            <button class="tool-btn" onclick="openModal('receipt')">🧾 Add Receipt Note</button>
+        </div>
+
+        <!-- Wooden Corkboard -->
+        <div class="corkboard-frame">
+            <div class="corkboard-surface" id="corkboard"></div>
+        </div>
+    </main>
+
+    <!-- Add Item Modal -->
+    <div class="pin-modal" id="pinModal">
+        <div class="pin-modal-box">
+            <h3 id="modalTitle">Add Sticky Note</h3>
+            <input type="text" id="itemAuthor" class="bulletin-search" placeholder="Your name / org (optional)" style="max-width: 100%; border-radius: 10px; padding: 0.65rem 0.9rem; background: #100e0e; color: #fff; border: 1px solid rgba(255,255,255,0.16);">
+
+            <div id="textFieldWrap">
+                <textarea id="itemText" rows="4" placeholder="Write your message here..." style="width: 100%; border-radius: 10px; padding: 0.7rem 0.9rem; background: #100e0e; color: #fff; border: 1px solid rgba(255,255,255,0.16); resize: vertical;"></textarea>
+            </div>
+
+            <div id="imageFieldWrap" style="display: none;">
+                <input type="file" id="itemFile" accept="image/*" style="color: #ccc; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                <input type="text" id="itemCaption" placeholder="Photo caption..." style="width: 100%; border-radius: 10px; padding: 0.65rem 0.9rem; background: #100e0e; color: #fff; border: 1px solid rgba(255,255,255,0.16);">
+            </div>
+
+            <div id="colorPickerWrap">
+                <span style="font-size: 0.8rem; color: #bbb; display: block; margin-bottom: 0.4rem;">Note Color:</span>
+                <div class="color-row">
+                    <button type="button" class="color-swatch selected" data-color="#ffe58f" style="background: #ffe58f;"></button>
+                    <button type="button" class="color-swatch" data-color="#ffb3c6" style="background: #ffb3c6;"></button>
+                    <button type="button" class="color-swatch" data-color="#a8e6cf" style="background: #a8e6cf;"></button>
+                    <button type="button" class="color-swatch" data-color="#bde0fe" style="background: #bde0fe;"></button>
+                    <button type="button" class="color-swatch" data-color="#ffd6a5" style="background: #ffd6a5;"></button>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 0.65rem; justify-content: flex-end; margin-top: 0.5rem;">
+                <button class="btn-outline" style="padding: 0.55rem 1.1rem;" onclick="closeModal()">Cancel</button>
+                <button id="pinSubmitBtn" class="btn-primary" style="padding: 0.55rem 1.25rem;" onclick="pinNewItem()">Pin to Board</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const board = document.getElementById('corkboard');
+        const STORAGE_KEY = 'cafa_corkboard_items_v1';
+        const CLOUD_NAME = 'iniqxct3';
+        const UPLOAD_PRESET = 'iniqxct3';
+        let currentType = 'sticky';
+        let selectedColor = '#ffe58f';
+
+        const defaultItems = [
+            {
+                id: 'demo-1',
+                type: 'sticky',
+                text: 'Welcome to the CAFA-LSC Digital Corkboard! Pin your notes, shoutouts, and memories here.',
+                author: 'CAFA-LSC',
+                color: '#ffe58f',
+                x: 60,
+                y: 55,
+                rot: -4,
+                z: 2
+            },
+            {
+                id: 'demo-2',
+                type: 'receipt',
+                text: 'CAFA STUDIO CHECK\n-----------------\nPlates Done     02\nCoffee Cups     05\nSleep Hours     03\nMotivation     100%',
+                author: 'Arki Student',
+                color: '#f4f3ef',
+                x: 320,
+                y: 90,
+                rot: 3,
+                z: 3
+            }
+        ];
+
+        let items = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultItems;
+        let topZ = items.reduce((max, i) => Math.max(max, i.z || 1), 10);
+
+        function saveItems() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+                return true;
+            } catch (err) {
+                console.error('Storage quota exceeded:', err);
+                return false;
+            }
+        }
+
+        function openModal(type) {
+            currentType = type;
+            document.getElementById('pinModal').classList.add('open');
+            document.getElementById('modalTitle').innerText =
+                type === 'sticky' ? '📌 Add Sticky Note' :
+                type === 'polaroid' ? '📸 Add Polaroid Picture' :
+                '🧾 Add Receipt Note';
+
+            document.getElementById('textFieldWrap').style.display = type === 'polaroid' ? 'none' : 'block';
+            document.getElementById('imageFieldWrap').style.display = type === 'polaroid' ? 'block' : 'none';
+            document.getElementById('colorPickerWrap').style.display = type === 'sticky' ? 'block' : 'none';
+        }
+
+        function closeModal() {
+            document.getElementById('pinModal').classList.remove('open');
+            document.getElementById('itemText').value = '';
+            document.getElementById('itemAuthor').value = '';
+            document.getElementById('itemCaption').value = '';
+            document.getElementById('itemFile').value = '';
+        }
+
+        document.querySelectorAll('.color-swatch').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.color-swatch').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                selectedColor = btn.dataset.color;
+            });
+        });
+
+        function compressImageFile(file, maxWidth = 800, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(1, maxWidth / img.width);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.max(1, Math.round(img.width * scale));
+                        canvas.height = Math.max(1, Math.round(img.height * scale));
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => reject(new Error('Failed to decode image'));
+                    img.src = reader.result;
+                };
+                reader.onerror = () => reject(new Error('Failed to read image file'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function uploadToCloudinary(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('upload_preset', UPLOAD_PRESET);
+
+            const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+            if (!res.ok || !data.secure_url) {
+                throw new Error(data.error?.message || 'Cloudinary upload failed');
+            }
+            return data.secure_url;
+        }
+
+        async function pinNewItem() {
+            const submitBtn = document.getElementById('pinSubmitBtn');
+            const author = document.getElementById('itemAuthor').value.trim() || 'Anonymous';
+            const x = 60 + Math.floor(Math.random() * Math.max(100, board.clientWidth - 280));
+            const y = 50 + Math.floor(Math.random() * Math.max(100, board.clientHeight - 260));
+            const rot = Math.floor(Math.random() * 14) - 7;
+            const id = 'item-' + Date.now();
+            topZ++;
+
+            if (currentType === 'polaroid') {
+                const fileInput = document.getElementById('itemFile');
+                const caption = document.getElementById('itemCaption').value.trim() || author;
+                const file = fileInput.files?.[0];
+                if (!file) return alert('Please choose an image first.');
+
+                try {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Pinning...';
+
+                    let imageSrc = '';
+                    try {
+                        imageSrc = await uploadToCloudinary(file);
+                    } catch (cloudErr) {
+                        console.warn('Cloudinary fallback to compressed local data URL:', cloudErr);
+                        imageSrc = await compressImageFile(file);
+                    }
+
+                    const newItem = { id, type: 'polaroid', img: imageSrc, caption, author, x, y, rot, z: topZ };
+                    items.push(newItem);
+
+                    if (!saveItems()) {
+                        items.pop();
+                        return alert('Puno na ang local storage ng browser. Mag-delete ng lumang photo o gumamit ng mas maliit na image.');
+                    }
+
+                    renderItem(newItem);
+                    closeModal();
+                } catch (err) {
+                    console.error(err);
+                    alert('Hindi na-pin ang photo: ' + err.message);
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Pin to Board';
+                }
+            } else {
+                const text = document.getElementById('itemText').value.trim();
+                if (!text) return alert('Please write a message first.');
+                const newItem = { id, type: currentType, text, author, color: selectedColor, x, y, rot, z: topZ };
+                items.push(newItem);
+                saveItems();
+                renderItem(newItem);
+                closeModal();
+            }
+        }
+
+        function deleteItem(id, el) {
+            items = items.filter(i => i.id !== id);
+            saveItems();
+            el.remove();
+        }
+
+        function makeDraggable(el, itemData) {
+            let startX, startY, origX, origY, dragging = false;
+
+            el.addEventListener('pointerdown', e => {
+                if (e.target.classList.contains('item-delete')) return;
+                dragging = true;
+                topZ++;
+                itemData.z = topZ;
+                el.style.zIndex = topZ;
+                startX = e.clientX;
+                startY = e.clientY;
+                origX = itemData.x;
+                origY = itemData.y;
+                el.setPointerCapture(e.pointerId);
+            });
+
+            el.addEventListener('pointermove', e => {
+                if (!dragging) return;
+                const nx = Math.max(0, Math.min(board.clientWidth - el.offsetWidth, origX + (e.clientX - startX)));
+                const ny = Math.max(0, Math.min(board.clientHeight - el.offsetHeight, origY + (e.clientY - startY)));
+                itemData.x = nx;
+                itemData.y = ny;
+                el.style.left = nx + 'px';
+                el.style.top = ny + 'px';
+            });
+
+            el.addEventListener('pointerup', () => {
+                if (!dragging) return;
+                dragging = false;
+                saveItems();
+            });
+        }
+
+        function renderItem(item) {
+            const el = document.createElement('div');
+            el.className = 'board-item';
+            el.style.left = item.x + 'px';
+            el.style.top = item.y + 'px';
+            el.style.zIndex = item.z || 1;
+            el.style.transform = `rotate(${item.rot}deg)`;
+
+            if (item.type === 'sticky') {
+                el.classList.add('item-sticky');
+                el.style.background = item.color || '#ffe58f';
+                el.innerHTML = `
+                    <span class="pushpin"></span>
+                    <button class="item-delete" title="Remove">×</button>
+                    <div>${item.text.replace(/\n/g, '<br>')}</div>
+                    <div class="item-author">— ${item.author}</div>
+                `;
+            } else if (item.type === 'polaroid') {
+                el.classList.add('item-polaroid');
+                el.innerHTML = `
+                    <span class="washi-tape"></span>
+                    <button class="item-delete" title="Remove">×</button>
+                    <img src="${item.img}" alt="Corkboard Photo">
+                    <div class="item-caption">${item.caption}</div>
+                `;
+            } else if (item.type === 'receipt') {
+                el.classList.add('item-receipt');
+                el.innerHTML = `
+                    <span class="pushpin" style="background: radial-gradient(circle at 35% 35%, #6aa8ff, #1d4ed8 70%, #0e2466);"></span>
+                    <button class="item-delete" title="Remove">×</button>
+                    <div class="receipt-title">CAFA BULLETIN</div>
+                    <div style="white-space: pre-wrap;">${item.text}</div>
+                    <div style="margin-top:8px; text-align:right; font-weight:bold;">- ${item.author}</div>
+                `;
+            }
+
+            el.querySelector('.item-delete').addEventListener('click', () => deleteItem(item.id, el));
+            makeDraggable(el, item);
+            board.appendChild(el);
+        }
+
+        items.forEach(renderItem);
+    </script>
+</body>
+</html>

@@ -8,9 +8,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" sizes="32x32" href="./CAFA_LSC.png">
-<link rel="icon" type="image/png" sizes="16x16" href="./CAFA_LSC.png">
-<link rel="apple-touch-icon" href="./CAFA_LSC.png">
-<style>
+    <link rel="icon" type="image/png" sizes="16x16" href="./CAFA_LSC.png">
+    <link rel="apple-touch-icon" href="./CAFA_LSC.png">
+    <style>
         :root {
             --bg-dark: #0f0506;
             --bg-crimson: #23090b;
@@ -67,13 +67,13 @@
 
         .header-inner {
             position: relative;
-            max-width: 1320px;
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 12px 24px;
+            padding: 10px 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 18px;
+            gap: 12px;
         }
 
         .brand-logo {
@@ -85,8 +85,8 @@
         }
 
         .brand-logo img {
-            width: 42px;
-            height: 42px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             object-fit: cover;
             border: 1.5px solid var(--border-gold);
@@ -98,7 +98,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 10px;
             flex: 1 1 auto;
             min-width: 0;
         }
@@ -106,12 +106,13 @@
         .nav-links-wrap {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
             flex: 1 1 auto;
-            justify-content: center;
+            justify-content: flex-start;
             min-width: 0;
             overflow-x: auto;
             scrollbar-width: none;
+            padding: 2px 4px;
         }
 
         .nav-links-wrap::-webkit-scrollbar {
@@ -122,10 +123,11 @@
             background: transparent;
             border: 1px solid transparent;
             color: var(--text-muted);
-            padding: 8px 13px;
+            padding: 7px 10px;
             border-radius: 8px;
-            font-size: 0.83rem;
+            font-size: 0.79rem;
             font-weight: 500;
+            letter-spacing: -0.01em;
             cursor: pointer;
             white-space: nowrap;
             transition: all 0.2s ease;
@@ -146,7 +148,7 @@
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             flex-shrink: 0;
         }
 
@@ -154,9 +156,9 @@
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.16);
             color: var(--text-main);
-            padding: 8px 14px;
+            padding: 7px 11px;
             border-radius: var(--radius-md);
-            font-size: 0.8rem;
+            font-size: 0.77rem;
             font-weight: 500;
             cursor: pointer;
             text-decoration: none;
@@ -807,14 +809,15 @@
 
             <div class="nav-drawer" id="navDrawer">
                 <nav class="nav-links-wrap" aria-label="Admin Navigation">
-                    <button type="button" class="tab-btn active" data-tab="artworksPanel">Art Gallery</button>
-                    <button type="button" class="tab-btn" data-tab="owlwaysPanel">OWLways Found</button>
+                    <button type="button" class="tab-btn active" data-tab="artworksPanel">Gallery</button>
+                    <button type="button" class="tab-btn" data-tab="owlwaysPanel">OWLways</button>
                     <button type="button" class="tab-btn" data-tab="concernsPanel">Concerns</button>
-                    <button type="button" class="tab-btn" data-tab="evalsPanel">Officer Evaluations</button>
-                    <button type="button" class="tab-btn" data-tab="docsPanel">LSC Files</button>
+                    <button type="button" class="tab-btn" data-tab="evalsPanel">Evaluations</button>
+                    <button type="button" class="tab-btn" data-tab="docsPanel">Files</button>
                     <button type="button" class="tab-btn" data-tab="faqsPanel">FAQs</button>
                     <button type="button" class="tab-btn" data-tab="donationsPanel">Donations</button>
                     <button type="button" class="tab-btn" data-tab="calendarPanel">Calendar</button>
+                    <button type="button" class="tab-btn" data-tab="corkboardPanel">Corkboard</button>
                 </nav>
                 <div class="header-actions">
                     <button type="button" class="btn-header" id="refreshBtn">↻ Refresh</button>
@@ -869,7 +872,6 @@
 
         <!-- PANEL 2: OWLWAYS FOUND (WITH SUB-TABS) -->
         <section id="owlwaysPanel" class="panel">
-            <!-- Sub-tabs inside OWLways Found -->
             <div class="filter-bar" style="border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px;">
                 <div class="pill-group" id="lfSubTabs">
                     <button type="button" class="filter-pill active" data-lf-view="items">Found / All Items</button>
@@ -878,7 +880,6 @@
                 </div>
             </div>
 
-            <!-- VIEW 1: FOUND / ALL LOST ITEMS -->
             <div id="lfItemsView">
                 <div class="filter-bar">
                     <div class="pill-group" id="lfFilters">
@@ -897,7 +898,6 @@
                 </div>
             </div>
 
-            <!-- VIEW 2: CLAIM REQUESTS -->
             <div id="lfClaimsView" style="display:none;">
                 <div class="filter-bar">
                     <div class="pill-group" id="claimFilters">
@@ -916,7 +916,6 @@
                 </div>
             </div>
 
-            <!-- VIEW 3: REPORTED MISSING ITEMS -->
             <div id="lfMissingView" style="display:none;">
                 <div class="filter-bar">
                     <div class="pill-group" id="missingFilters">
@@ -956,6 +955,41 @@
 
         <!-- PANEL 4: OFFICER EVALUATIONS (GROUPED BY OFFICER) -->
         <section id="evalsPanel" class="panel">
+            <div class="doc-form-card" style="margin-bottom: 18px;">
+                <div class="doc-form-title">
+                    <span>End-of-Semester Evaluation Window &amp; 1-Time Vote Controls</span>
+                    <span id="evalWindowBadge" class="status-badge-inline status-pending">Closed</span>
+                </div>
+                <form id="evalConfigForm" class="doc-form-grid">
+                    <div class="doc-form-field">
+                        <label for="evalTermInput">Semester / Term Label *</label>
+                        <input type="text" id="evalTermInput" class="doc-input" value="AY 2026–2027 • End of Semester" required>
+                    </div>
+                    <div class="doc-form-field">
+                        <label for="evalStartDate">Open Date (Start of Sem-End)</label>
+                        <input type="date" id="evalStartDate" class="doc-input">
+                    </div>
+                    <div class="doc-form-field">
+                        <label for="evalEndDate">Close Date (End of Sem-End)</label>
+                        <input type="date" id="evalEndDate" class="doc-input">
+                    </div>
+                    <div class="doc-form-field">
+                        <label for="evalIsOpenSelect">Portal Status *</label>
+                        <select id="evalIsOpenSelect" class="doc-select">
+                            <option value="false">Closed (Default)</option>
+                            <option value="true">Open for Evaluation</option>
+                        </select>
+                    </div>
+                    <div class="doc-form-field doc-form-full" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:4px;">
+                        <span id="evalReceiptCount" class="card-meta">Recorded 1-time receipts: 0</span>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button type="button" id="clearEvalReceiptsBtn" class="action-btn btn-delete">Reset Receipts</button>
+                            <button type="submit" id="saveEvalConfigBtn" class="doc-submit-btn">Save Window Settings</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
             <div class="filter-bar">
                 <div class="pill-group">
                     <span style="font-size:0.84rem; color:var(--text-muted);">Grouped automatically by LSC Officer with average ratings</span>
@@ -1113,71 +1147,88 @@
                 <div class="empty-state">Loading donations...</div>
             </div>
         </section>
-<!-- PANEL 8: CALENDAR / UPCOMING EVENTS -->
-<section id="calendarPanel" class="panel">
-    <div class="doc-form-card">
-        <div class="doc-form-title">
-            <span>+ Add Upcoming Event / Date</span>
-        </div>
-        <form id="calendarEventForm" class="doc-form-grid">
-            <div class="doc-form-field">
-                <label for="evTitle">Event Title *</label>
-                <input type="text" id="evTitle" class="doc-input" placeholder="e.g. Nocturne: An Ode to Art, Life, and Unity" required>
-            </div>
-            <div class="doc-form-field">
-                <label for="evDate">Date *</label>
-                <input type="date" id="evDate" class="doc-input" required>
-            </div>
-            <div class="doc-form-field">
-                <label for="evTime">Time (Optional)</label>
-                <input type="text" id="evTime" class="doc-input" placeholder="e.g. 9:00 AM - 5:00 PM">
-            </div>
-            <div class="doc-form-field">
-                <label for="evScope">Scope *</label>
-                <select id="evScope" class="doc-select" required>
-                    <option value="College">College (CAFA)</option>
-                    <option value="University">University (BulSU)</option>
-                </select>
-            </div>
-            <div class="doc-form-field">
-                <label for="evVenue">Venue / Location (Optional)</label>
-                <input type="text" id="evVenue" class="doc-input" placeholder="e.g. Federizo Hall">
-            </div>
-            <div class="doc-form-field">
-                <label for="evStatus">Status *</label>
-                <select id="evStatus" class="doc-select" required>
-                    <option value="upcoming">Upcoming</option>
-                    <option value="ongoing">On Going</option>
-                    <option value="completed">Completed</option>
-                </select>
-            </div>
-            <div class="doc-form-field doc-form-full">
-                <label for="evDesc">Details / Notes</label>
-                <textarea id="evDesc" class="doc-textarea" rows="2" placeholder="Short description, dress code, or reminders..."></textarea>
-            </div>
-            <div class="doc-form-field doc-form-full" style="display:flex; justify-content:flex-end; margin-top:4px;">
-                <button type="submit" id="evSubmitBtn" class="doc-submit-btn">Save Event</button>
-            </div>
-        </form>
-    </div>
 
-    <div class="filter-bar">
-        <div class="pill-group" id="evFilters">
-            <button type="button" class="filter-pill active" data-ev-scope="all">All</button>
-            <button type="button" class="filter-pill" data-ev-scope="college">College (CAFA)</button>
-            <button type="button" class="filter-pill" data-ev-scope="university">University (BulSU)</button>
-        </div>
-        <div class="search-wrap">
-            <span class="search-icon">⌕</span>
-            <input type="text" id="evSearch" class="search-input" placeholder="Search event, venue, details...">
-        </div>
-    </div>
+        <!-- PANEL 8: CALENDAR / UPCOMING EVENTS -->
+        <section id="calendarPanel" class="panel">
+            <div class="doc-form-card">
+                <div class="doc-form-title">
+                    <span>+ Add Upcoming Event / Date</span>
+                </div>
+                <form id="calendarEventForm" class="doc-form-grid">
+                    <div class="doc-form-field">
+                        <label for="evTitle">Event Title *</label>
+                        <input type="text" id="evTitle" class="doc-input" placeholder="e.g. Nocturne: An Ode to Art, Life, and Unity" required>
+                    </div>
+                    <div class="doc-form-field">
+                        <label for="evDate">Date *</label>
+                        <input type="date" id="evDate" class="doc-input" required>
+                    </div>
+                    <div class="doc-form-field">
+                        <label for="evTime">Time (Optional)</label>
+                        <input type="text" id="evTime" class="doc-input" placeholder="e.g. 9:00 AM - 5:00 PM">
+                    </div>
+                    <div class="doc-form-field">
+                        <label for="evScope">Scope *</label>
+                        <select id="evScope" class="doc-select" required>
+                            <option value="College">College (CAFA)</option>
+                            <option value="University">University (BulSU)</option>
+                        </select>
+                    </div>
+                    <div class="doc-form-field">
+                        <label for="evVenue">Venue / Location (Optional)</label>
+                        <input type="text" id="evVenue" class="doc-input" placeholder="e.g. Federizo Hall">
+                    </div>
+                    <div class="doc-form-field">
+                        <label for="evStatus">Status *</label>
+                        <select id="evStatus" class="doc-select" required>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="ongoing">On Going</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="doc-form-field doc-form-full">
+                        <label for="evDesc">Details / Notes</label>
+                        <textarea id="evDesc" class="doc-textarea" rows="2" placeholder="Short description, dress code, or reminders..."></textarea>
+                    </div>
+                    <div class="doc-form-field doc-form-full" style="display:flex; justify-content:flex-end; margin-top:4px;">
+                        <button type="submit" id="evSubmitBtn" class="doc-submit-btn">Save Event</button>
+                    </div>
+                </form>
+            </div>
 
-    <div id="calendarGrid" class="items-grid">
-        <div class="empty-state">Loading calendar events...</div>
-    </div>
-</section>
+            <div class="filter-bar">
+                <div class="pill-group" id="evFilters">
+                    <button type="button" class="filter-pill active" data-ev-scope="all">All</button>
+                    <button type="button" class="filter-pill" data-ev-scope="college">College (CAFA)</button>
+                    <button type="button" class="filter-pill" data-ev-scope="university">University (BulSU)</button>
+                </div>
+                <div class="search-wrap">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="evSearch" class="search-input" placeholder="Search event, venue, details...">
+                </div>
+            </div>
 
+            <div id="calendarGrid" class="items-grid">
+                <div class="empty-state">Loading calendar events...</div>
+            </div>
+        </section>
+
+        <!-- PANEL 9: CORKBOARD MODERATION -->
+        <section id="corkboardPanel" class="panel">
+            <div class="admin-card" id="corkboard-admin-section" style="padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                    <div>
+                        <h2 style="margin: 0;">Corkboard Moderation</h2>
+                        <p style="margin: 0.25rem 0 0; opacity: 0.75; font-size: 0.9rem;">
+                            View or remove sticky notes, polaroids, and receipt notes pinned by students.
+                        </p>
+                    </div>
+                    <button type="button" class="btn-header" id="refreshCorkboardBtn">↻ Refresh</button>
+                </div>
+
+                <div id="adminCorkboardList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem;"></div>
+            </div>
+        </section>
     </main>
 
     <div id="toast" class="toast"></div>
@@ -1185,7 +1236,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
-            getFirestore, collection, getDocs, addDoc, doc, updateDoc, deleteDoc, serverTimestamp
+            getFirestore, collection, getDocs, getDoc, setDoc, addDoc, doc, updateDoc, deleteDoc, serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -1207,6 +1258,13 @@
         let missingReports = [];
         let concerns = [];
         let evaluations = [];
+        let evalReceipts = [];
+        let evalConfig = {
+            isOpen: false,
+            termLabel: "AY 2026–2027 • End of Semester",
+            startDate: "",
+            endDate: ""
+        };
         let govDocs = [];
         let faqs = [];
         let donations = [];
@@ -1239,6 +1297,7 @@
             const raw = String(url ?? "").trim();
             if (!raw) return fallback;
             if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(raw)) return raw;
+            if (/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(raw)) return raw;
             return fallback;
         }
 
@@ -1308,6 +1367,75 @@
                 donStat.textContent = donations.filter(d => (d.status || "pending") === "pending").length;
             }
         }
+
+        // --- EVALUATION CONFIG & 1-TIME RECEIPTS ---
+        function renderEvalConfigUI() {
+            const termEl = document.getElementById("evalTermInput");
+            const startEl = document.getElementById("evalStartDate");
+            const endEl = document.getElementById("evalEndDate");
+            const statusEl = document.getElementById("evalIsOpenSelect");
+            const badgeEl = document.getElementById("evalWindowBadge");
+            const countEl = document.getElementById("evalReceiptCount");
+
+            if (termEl) termEl.value = evalConfig.termLabel || "AY 2026–2027 • End of Semester";
+            if (startEl) startEl.value = evalConfig.startDate || "";
+            if (endEl) endEl.value = evalConfig.endDate || "";
+            if (statusEl) statusEl.value = String(Boolean(evalConfig.isOpen));
+            if (countEl) countEl.textContent = `Recorded 1-time receipts: ${evalReceipts.length}`;
+            if (badgeEl) {
+                badgeEl.textContent = evalConfig.isOpen ? "Open" : "Closed";
+                badgeEl.className = `status-badge-inline ${evalConfig.isOpen ? "status-approved" : "status-pending"}`;
+            }
+        }
+
+        async function loadEvalConfigAndReceipts() {
+            const [cfgSnap, recSnap] = await Promise.all([
+                getDoc(doc(db, "site_settings", "evaluation_config")),
+                getDocs(collection(db, "evaluation_receipts"))
+            ]);
+            if (cfgSnap.exists()) {
+                evalConfig = { ...evalConfig, ...cfgSnap.data() };
+            }
+            evalReceipts = recSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderEvalConfigUI();
+        }
+
+        document.getElementById("evalConfigForm")?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("saveEvalConfigBtn");
+            try {
+                if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
+                evalConfig = {
+                    termLabel: document.getElementById("evalTermInput").value.trim() || "End of Semester",
+                    startDate: document.getElementById("evalStartDate").value || "",
+                    endDate: document.getElementById("evalEndDate").value || "",
+                    isOpen: document.getElementById("evalIsOpenSelect").value === "true",
+                    updatedAt: serverTimestamp()
+                };
+                await setDoc(doc(db, "site_settings", "evaluation_config"), evalConfig, { merge: true });
+                renderEvalConfigUI();
+                showToast("Evaluation window saved!");
+            } catch (err) {
+                console.error(err);
+                showToast("Save failed: " + err.message);
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = "Save Window Settings"; }
+            }
+        });
+
+        document.getElementById("clearEvalReceiptsBtn")?.addEventListener("click", async () => {
+            if (!confirm("I-reset lahat ng 1-time evaluation receipts para makaboto ulit sa bagong term?")) return;
+            try {
+                const snap = await getDocs(collection(db, "evaluation_receipts"));
+                await Promise.all(snap.docs.map((d) => deleteDoc(doc(db, "evaluation_receipts", d.id))));
+                evalReceipts = [];
+                renderEvalConfigUI();
+                showToast("Evaluation receipts reset!");
+            } catch (err) {
+                console.error(err);
+                showToast("Reset failed: " + err.message);
+            }
+        });
 
         // --- RENDER ARTWORKS ---
         function renderArtworks() {
@@ -1825,89 +1953,91 @@
                 renderFaqs();
                 renderDonations();
                 renderCalendarEvents();
+                await loadEvalConfigAndReceipts();
             } catch (err) {
                 console.error(err);
                 showToast("Error loading data: " + err.message);
             }
         }
-function renderCalendarEvents() {
-    const grid = document.getElementById("calendarGrid");
-    if (!grid) return;
-    const q = (document.getElementById("evSearch")?.value || "").trim().toLowerCase();
 
-    const filtered = calendarEvents
-        .filter((ev) => {
-            const scope = (ev.scope || "college").toLowerCase();
-            const matchScope = evScopeFilter === "all" || scope === evScopeFilter;
-            const matchSearch = !q || `${ev.title} ${ev.venue} ${ev.description} ${ev.scope}`.toLowerCase().includes(q);
-            return matchScope && matchSearch;
-        })
-        .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+        function renderCalendarEvents() {
+            const grid = document.getElementById("calendarGrid");
+            if (!grid) return;
+            const q = (document.getElementById("evSearch")?.value || "").trim().toLowerCase();
 
-    if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">No calendar events found.</div>`;
-        return;
-    }
+            const filtered = calendarEvents
+                .filter((ev) => {
+                    const scope = (ev.scope || "college").toLowerCase();
+                    const matchScope = evScopeFilter === "all" || scope === evScopeFilter;
+                    const matchSearch = !q || `${ev.title} ${ev.venue} ${ev.description} ${ev.scope}`.toLowerCase().includes(q);
+                    return matchScope && matchSearch;
+                })
+                .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
 
-    grid.innerHTML = filtered.map((ev) => {
-        const st = (ev.status || "upcoming").toLowerCase();
-        return `
-            <article class="admin-card">
-                <div class="card-body">
-                    <div class="card-tag-row">
-                        <span class="card-tag">${escapeHtml(ev.scope || "COLLEGE")} • ${escapeHtml(ev.date || "TBD")}</span>
-                        <span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(st)}</span>
-                    </div>
-                    <h3 class="card-title">${escapeHtml(ev.title || "Untitled Event")}</h3>
-                    <div class="card-details">
-                        ${ev.time ? `<p class="card-meta"><strong>Time:</strong> ${escapeHtml(ev.time)}</p>` : ""}
-                        ${ev.venue ? `<p class="card-meta"><strong>Venue:</strong> ${escapeHtml(ev.venue)}</p>` : ""}
-                    </div>
-                    ${ev.description ? `<p class="card-desc">${escapeHtml(ev.description)}</p>` : ""}
-                    <div class="card-actions">
-                        <button class="action-btn btn-delete" data-delete-col="calendar_events" data-id="${escapeHtml(ev.id)}">Delete</button>
-                    </div>
-                </div>
-            </article>
-        `;
-    }).join("");
-}
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state">No calendar events found.</div>`;
+                return;
+            }
 
-document.querySelectorAll("#evFilters .filter-pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-        document.querySelectorAll("#evFilters .filter-pill").forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        evScopeFilter = pill.dataset.evScope;
-        renderCalendarEvents();
-    });
-});
-document.getElementById("evSearch")?.addEventListener("input", renderCalendarEvents);
+            grid.innerHTML = filtered.map((ev) => {
+                const st = (ev.status || "upcoming").toLowerCase();
+                return `
+                    <article class="admin-card">
+                        <div class="card-body">
+                            <div class="card-tag-row">
+                                <span class="card-tag">${escapeHtml(ev.scope || "COLLEGE")} • ${escapeHtml(ev.date || "TBD")}</span>
+                                <span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(st)}</span>
+                            </div>
+                            <h3 class="card-title">${escapeHtml(ev.title || "Untitled Event")}</h3>
+                            <div class="card-details">
+                                ${ev.time ? `<p class="card-meta"><strong>Time:</strong> ${escapeHtml(ev.time)}</p>` : ""}
+                                ${ev.venue ? `<p class="card-meta"><strong>Venue:</strong> ${escapeHtml(ev.venue)}</p>` : ""}
+                            </div>
+                            ${ev.description ? `<p class="card-desc">${escapeHtml(ev.description)}</p>` : ""}
+                            <div class="card-actions">
+                                <button class="action-btn btn-delete" data-delete-col="calendar_events" data-id="${escapeHtml(ev.id)}">Delete</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
 
-document.getElementById("calendarEventForm")?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const btn = document.getElementById("evSubmitBtn");
-    try {
-        if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
-        await addDoc(collection(db, "calendar_events"), {
-            title: document.getElementById("evTitle").value.trim(),
-            date: document.getElementById("evDate").value,
-            time: document.getElementById("evTime").value.trim(),
-            scope: document.getElementById("evScope").value,
-            venue: document.getElementById("evVenue").value.trim(),
-            status: document.getElementById("evStatus").value,
-            description: document.getElementById("evDesc").value.trim(),
-            createdAt: serverTimestamp()
+        document.querySelectorAll("#evFilters .filter-pill").forEach((pill) => {
+            pill.addEventListener("click", () => {
+                document.querySelectorAll("#evFilters .filter-pill").forEach((p) => p.classList.remove("active"));
+                pill.classList.add("active");
+                evScopeFilter = pill.dataset.evScope;
+                renderCalendarEvents();
+            });
         });
-        showToast("Event added to calendar!");
-        e.target.reset();
-        await loadAllData();
-    } catch (err) {
-        console.error(err);
-        showToast("Save failed: " + err.message);
-    } finally {
-        if (btn) { btn.disabled = false; btn.textContent = "Save Event"; }
-    }
-});
+        document.getElementById("evSearch")?.addEventListener("input", renderCalendarEvents);
+
+        document.getElementById("calendarEventForm")?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("evSubmitBtn");
+            try {
+                if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
+                await addDoc(collection(db, "calendar_events"), {
+                    title: document.getElementById("evTitle").value.trim(),
+                    date: document.getElementById("evDate").value,
+                    time: document.getElementById("evTime").value.trim(),
+                    scope: document.getElementById("evScope").value,
+                    venue: document.getElementById("evVenue").value.trim(),
+                    status: document.getElementById("evStatus").value,
+                    description: document.getElementById("evDesc").value.trim(),
+                    createdAt: serverTimestamp()
+                });
+                showToast("Event added to calendar!");
+                e.target.reset();
+                await loadAllData();
+            } catch (err) {
+                console.error(err);
+                showToast("Save failed: " + err.message);
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = "Save Event"; }
+            }
+        });
 
         // --- CLICK HANDLERS ---
         document.body.addEventListener("click", async (e) => {
@@ -2182,6 +2312,52 @@ document.getElementById("calendarEventForm")?.addEventListener("submit", async (
             });
         }
 
+        const CORKBOARD_KEY = "cafa_corkboard_items_v1";
+
+        function renderAdminCorkboard() {
+            const container = document.getElementById("adminCorkboardList");
+            if (!container) return;
+
+            const items = JSON.parse(localStorage.getItem(CORKBOARD_KEY)) || [];
+            if (!items.length) {
+                container.innerHTML = `<div class="empty-state">No corkboard items yet in this browser.</div>`;
+                return;
+            }
+
+            container.innerHTML = items.map((item) => `
+                <article class="admin-card" style="padding: 1rem;">
+                    <div class="card-tag-row" style="margin-bottom: 0.5rem;">
+                        <span class="card-tag">${escapeHtml(item.type || "item")}</span>
+                        <button type="button" class="action-btn btn-delete" data-delete-corkboard="${escapeHtml(item.id)}">Delete</button>
+                    </div>
+                    ${item.type === "polaroid"
+                        ? `<img src="${escapeHtml(safeUrl(item.img, "CAFA_LSC.png"))}" alt="Submitted photo" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem;">
+                           <p class="card-meta">${escapeHtml(item.caption || "")}</p>`
+                        : `<p class="card-desc">${escapeHtml(item.text || "")}</p>`
+                    }
+                    <span class="card-meta" style="margin-top: 0.5rem;">By: ${escapeHtml(item.author || "Anonymous")}</span>
+                </article>
+            `).join("");
+        }
+
+        document.getElementById("refreshCorkboardBtn")?.addEventListener("click", () => {
+            renderAdminCorkboard();
+            showToast("Corkboard refreshed");
+        });
+
+        document.body.addEventListener("click", (e) => {
+            const delBtn = e.target.closest("[data-delete-corkboard]");
+            if (!delBtn) return;
+            const id = delBtn.dataset.deleteCorkboard;
+            if (!confirm("Remove this item from the corkboard?")) return;
+            const items = JSON.parse(localStorage.getItem(CORKBOARD_KEY)) || [];
+            const updated = items.filter((i) => i.id !== id);
+            localStorage.setItem(CORKBOARD_KEY, JSON.stringify(updated));
+            renderAdminCorkboard();
+            showToast("Corkboard item removed");
+        });
+
+        renderAdminCorkboard();
         loadAllData();
     </script>
 </body>

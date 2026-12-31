@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BulSU CAFA LSC | Official Website</title>
-        <title>BulSU CAFA LSC | Official Website</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" sizes="32x32" href="./CAFA_LSC.png">
-<link rel="icon" type="image/png" sizes="16x16" href="./CAFA_LSC.png">
-<link rel="apple-touch-icon" href="./CAFA_LSC.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./CAFA_LSC.png">
+    <link rel="apple-touch-icon" href="./CAFA_LSC.png">
 </head>
 <body>
 
@@ -30,7 +29,7 @@
             <a href="#organizations" class="nav-link">Organizations</a>
             <a href="#events" class="nav-link">Events</a>
             <a href="#resources" class="nav-link">Resources</a>
-            <a href="#lost-and-found" class="nav-link">Lost & Found</a>
+            <a href="#lost-and-found" class="nav-link">Lost &amp; Found</a>
             <!-- Expanding Navbar Search -->
             <div class="nav-search" id="navSearch">
                 <input
@@ -144,14 +143,25 @@
                     </div>
                 </div>
             </div>
+            <!-- Digital Corkboard Access Card -->
+            <div class="eval-cta-card" style="width: 100%; max-width: 1200px; margin-top: 2.5rem;">
+                <div>
+                    <span class="tag-pill">03 / Community Board</span>
+                    <h3>CAFA Digital Corkboard</h3>
+                    <p>
+                        Pin sticky notes, polaroid memories, and receipt-style notes on our interactive freedom wall.
+                    </p>
+                </div>
+                <a href="cockboard.html" class="btn-submit-report">Open Corkboard →</a>
+            </div>
         </section>
 
         <!-- 3. GOVERNANCE DOCUMENTS, IGPs & LSC CODE -->
         <section id="governance" class="section">
             <div class="docs-section">
                 <div class="section-header">
-                    <span class="tag gold">Transparency & Governance</span>
-                    <h2 class="section-title">Official Documents & Projects</h2>
+                    <span class="tag gold">Transparency &amp; Governance</span>
+                    <h2 class="section-title">Official Documents &amp; Projects</h2>
                     <p class="section-desc">
                         Access council memorandums, legislative issuances, and student-centered income-generating projects.
                     </p>
@@ -533,11 +543,25 @@
             <div class="section-header">
                 <span class="tag-pill">ACCOUNTABILITY</span>
                 <h2>CAFA LSC Officer Evaluation</h2>
-                <p>Rate your council officers fairly and confidentially. Your responses help strengthen transparency and leadership in CAFA.</p>
+                <p>Rate your council officers fairly and confidentially. Open during end-of-semester evaluation periods (one submission per officer per student).</p>
             </div>
 
             <div class="report-form-wrapper">
+                <div id="evalWindowBanner" class="report-success" style="display:none; margin-bottom:1rem;"></div>
+
                 <form id="officerEvalForm" class="lost-form">
+                    <!-- Row 0: Student Identifier (for 1x per semester enforcement) -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="evalStudentKey">Student Number or BulSU Email (1x per officer/term) *</label>
+                            <input type="text" id="evalStudentKey" placeholder="e.g., 2023123456 or name.bulsu@bulsu.edu.ph" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="evalTermDisplay">Evaluation Period</label>
+                            <input type="text" id="evalTermDisplay" value="AY 2026–2027 • End of Semester" readonly>
+                        </div>
+                    </div>
+
                     <!-- Row 1: Officer Dropdown + Program -->
                     <div class="form-row">
                         <div class="form-group">
@@ -623,12 +647,12 @@
                     <!-- Row 4: Anonymous Checkbox -->
                     <label class="concern-checkbox">
                         <input type="checkbox" id="evalAnon" checked>
-                        <span>Submit this evaluation anonymously.</span>
+                        <span>Submit this evaluation anonymously (your Student ID/Email is only used to prevent duplicate votes).</span>
                     </label>
 
                     <!-- Row 5: Actions -->
                     <div class="form-actions">
-                        <button type="submit" class="btn-submit-report">Submit Evaluation</button>
+                        <button type="submit" id="evalSubmitBtn" class="btn-submit-report">Submit Evaluation</button>
                         <a href="#officers" class="btn-outline">← Back to Officers</a>
                     </div>
 
@@ -643,7 +667,7 @@
         <section id="committees" class="section">
             <div class="section-header">
                 <span class="tag">Get Involved</span>
-                <h2 class="section-title">Council Branches & Committees</h2>
+                <h2 class="section-title">Council Branches &amp; Committees</h2>
                 <p class="section-desc">
                     Explore the executive, legislative, and working committees of the BulSU CAFA LSC.
                     Join a branch that matches your advocacy, skills, and passion for student service.
@@ -690,7 +714,7 @@
 
                     <div class="glass-card committee-card">
                         <span class="tag gold">Welfare</span>
-                        <h3>Students' Rights & Welfare (SRW)</h3>
+                        <h3>Students' Rights &amp; Welfare (SRW)</h3>
                         <p>Defends student rights, handles academic and facility grievances, and ensures fair treatment on campus.</p>
                         <a href="#join-srw" class="card-link">View Committee →</a>
                     </div>
@@ -717,7 +741,7 @@
                     </div>
 
                     <div class="glass-card committee-card">
-                        <span class="tag">Media & Comms</span>
+                        <span class="tag">Media &amp; Comms</span>
                         <h3>Public Relations and Societal Affairs (PRSA)</h3>
                         <p>Leads publicity materials, social media campaigns, media coverage, and community outreach.</p>
                         <a href="#join-prsa" class="card-link">View Committee →</a>
@@ -867,8 +891,8 @@
                     <ul class="roles-list">
                         <li>Vice Chairperson</li>
                         <li>Secretary</li>
-                        <li>Director for Visual Communication & Creatives</li>
-                        <li>Director for Competitions & Events</li>
+                        <li>Director for Visual Communication &amp; Creatives</li>
+                        <li>Director for Competitions &amp; Events</li>
                         <li>Committee Member</li>
                     </ul>
                     <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
@@ -887,8 +911,8 @@
                     <ul class="roles-list">
                         <li>Vice Chairperson</li>
                         <li>Secretary</li>
-                        <li>Director for Peer Support & Counseling</li>
-                        <li>Director for Partnerships & Community Outreach</li>
+                        <li>Director for Peer Support &amp; Counseling</li>
+                        <li>Director for Partnerships &amp; Community Outreach</li>
                         <li>Committee Member</li>
                     </ul>
                     <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
@@ -901,13 +925,13 @@
                 <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
                 <div class="glass-card" style="padding: 2.5rem;">
                     <span class="tag gold">Standing Committee</span>
-                    <h2 class="section-title" style="margin-top: 0.75rem;">Students' Rights & Welfare (SRW)</h2>
+                    <h2 class="section-title" style="margin-top: 0.75rem;">Students' Rights &amp; Welfare (SRW)</h2>
                     <p class="section-desc" style="margin-bottom: 1.5rem;">Defends student rights, handles academic and facility grievances, and ensures fair treatment on campus.</p>
                     <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
                     <ul class="roles-list">
                         <li>Vice Chairperson</li>
                         <li>Secretary</li>
-                        <li>Director for Student Advocacy & Engagement</li>
+                        <li>Director for Student Advocacy &amp; Engagement</li>
                         <li>Creatives Head</li>
                         <li>Committee Member</li>
                     </ul>
@@ -926,7 +950,7 @@
                     <h4 style="color: #fff; margin-bottom: 0.75rem;">Qualifications / Roles</h4>
                     <ul class="roles-list">
                         <li>Vice Chairperson</li>
-                        <li>Director for Investigations & Compliance</li>
+                        <li>Director for Investigations &amp; Compliance</li>
                         <li>Committee Member</li>
                     </ul>
                     <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
@@ -945,8 +969,8 @@
                     <ul class="roles-list">
                         <li>Vice Chairperson</li>
                         <li>Secretary</li>
-                        <li>Director for Event Management & Logistics</li>
-                        <li>Director for Visual Communication & Creatives</li>
+                        <li>Director for Event Management &amp; Logistics</li>
+                        <li>Director for Visual Communication &amp; Creatives</li>
                         <li>Committee Member</li>
                     </ul>
                     <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
@@ -954,7 +978,6 @@
             </div>
         </section>
 
-        <!-- GENDER EQUALITY, DIVERSITY, AND INCLUSION COMMITTEE (GEDIC) -->
         <section id="join-gedic" class="section">
             <div style="max-width: 900px; margin: 0 auto;">
                 <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
@@ -966,15 +989,14 @@
                     <ul class="roles-list">
                         <li>Vice Chairperson</li>
                         <li>Secretary</li>
-                        <li>Director for Student Advocacy & Engagement</li>
-                        <li>Director for Visual Communication & Creatives</li>
+                        <li>Director for Student Advocacy &amp; Engagement</li>
+                        <li>Director for Visual Communication &amp; Creatives</li>
                     </ul>
                     <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
                 </div>
             </div>
         </section>
 
-        <!-- PUBLIC RELATIONS AND SOCIETAL AFFAIRS (PRSA) -->
         <section id="join-prsa" class="section">
             <div style="max-width: 900px; margin: 0 auto;">
                 <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
@@ -994,7 +1016,6 @@
             </div>
         </section>
 
-        <!-- COMMITTEE ON RULES AND PROCEDURES (CoMRaP) -->
         <section id="join-rules" class="section">
             <div style="max-width: 900px; margin: 0 auto;">
                 <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
@@ -1012,7 +1033,6 @@
             </div>
         </section>
 
-        <!-- FINANCE COMMITTEE -->
         <section id="join-finance" class="section">
             <div style="max-width: 900px; margin: 0 auto;">
                 <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
@@ -1024,7 +1044,7 @@
                     <ul class="roles-list">
                         <li>Vice Chairperson</li>
                         <li>Secretary</li>
-                        <li>Director for Accounting & Reporting</li>
+                        <li>Director for Accounting &amp; Reporting</li>
                         <li>Committee Member</li>
                     </ul>
                     <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
@@ -1032,7 +1052,6 @@
             </div>
         </section>
 
-        <!-- RESEARCH AND DEVELOPMENT (ResDev) -->
         <section id="join-research" class="section">
             <div style="max-width: 900px; margin: 0 auto;">
                 <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
@@ -1044,7 +1063,7 @@
                     <ul class="roles-list">
                         <li>Vice Chairperson</li>
                         <li>Secretary</li>
-                        <li>Director for Research & Survey Coordination</li>
+                        <li>Director for Research &amp; Survey Coordination</li>
                         <li>Committee Member</li>
                     </ul>
                     <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
@@ -1052,7 +1071,6 @@
             </div>
         </section>
 
-        <!-- ACADEMIC AFFAIRS -->
         <section id="join-academic" class="section">
             <div style="max-width: 900px; margin: 0 auto;">
                 <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
@@ -1074,7 +1092,6 @@
             </div>
         </section>
 
-        <!-- SECRETARIAT COMMITTEE -->
         <section id="join-secretariat" class="section">
             <div style="max-width: 900px; margin: 0 auto;">
                 <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
@@ -1086,7 +1103,7 @@
                     <ul class="roles-list">
                         <li>Vice Chairperson</li>
                         <li>Secretary</li>
-                        <li>Director for Communication & Coordination</li>
+                        <li>Director for Communication &amp; Coordination</li>
                         <li>Committee Member</li>
                     </ul>
                     <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
@@ -1094,7 +1111,6 @@
             </div>
         </section>
 
-        <!-- COMMITTEE ON STUDENT GROUPS (CSG) -->
         <section id="join-csg" class="section">
             <div style="max-width: 900px; margin: 0 auto;">
                 <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
@@ -1114,7 +1130,6 @@
             </div>
         </section>
 
-        <!-- ENVIRONMENTAL COMMITTEE (ENVI-COM) -->
         <section id="join-environmental" class="section">
             <div style="max-width: 900px; margin: 0 auto;">
                 <a href="#committees" class="btn-outline" style="margin-bottom: 1.5rem; display: inline-block;">← Back to Committees</a>
@@ -1126,7 +1141,7 @@
                     <ul class="roles-list">
                         <li>Vice Chairperson</li>
                         <li>Secretary</li>
-                        <li>Director for Visual Communication & Creatives</li>
+                        <li>Director for Visual Communication &amp; Creatives</li>
                     </ul>
                     <a href="https://forms.gle/kzwwfdb1Mh67Jf6V7" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply via Google Form</a>
                 </div>
@@ -1336,7 +1351,7 @@
             <div class="section-header-row">
                 <div>
                     <span class="tag gold">Updates</span>
-                    <h2 class="section-title" style="margin-bottom: 0;">Latest Announcements & Events</h2>
+                    <h2 class="section-title" style="margin-bottom: 0;">Latest Announcements &amp; Events</h2>
                 </div>
                 <a href="#events-calendar" class="btn-outline">Show All →</a>
             </div>
@@ -1361,7 +1376,7 @@
                         <div class="event-tags">
                             <span class="tag gold">Workshop</span>
                         </div>
-                        <h3>Drafting & Design Workshop</h3>
+                        <h3>Drafting &amp; Design Workshop</h3>
                         <p class="event-date">October 11, 2026</p>
                         <p>Hands-on sessions covering layout composition, manual drafting, and digital portfolio building.</p>
                     </div>
@@ -1465,7 +1480,7 @@
         <section id="events-calendar" class="section">
             <div class="section-header">
                 <span class="tag gold">Academic Calendar</span>
-                <h2 class="section-title">CAFA Events & Announcements Calendar</h2>
+                <h2 class="section-title">CAFA Events &amp; Announcements Calendar</h2>
                 <p class="section-desc">
                     Click any highlighted date to view event details, schedules, and council announcements.
                 </p>
@@ -1620,7 +1635,7 @@
             </div>
         </section>
 
-        <!-- 10. SUBMIT YOUR ARTWORK SECTION (Renamed ID to avoid duplicate conflict with modal) -->
+        <!-- 10. SUBMIT YOUR ARTWORK SECTION -->
         <section id="submit-artwork" class="section">
             <div class="section-header">
                 <span class="tag gold">Open Call for Creatives</span>
@@ -1639,7 +1654,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="artistProgram">Program & Year/Section *</label>
+                            <label for="artistProgram">Program &amp; Year/Section *</label>
                             <input type="text" id="artistProgram" name="artistProgram" placeholder="e.g. BFA 4A / BS Arch 3B" required>
                         </div>
                     </div>
@@ -1663,7 +1678,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="artistContact">Facebook / Instagram / Email (for credit & updates) *</label>
+                        <label for="artistContact">Facebook / Instagram / Email (for credit &amp; updates) *</label>
                         <input type="text" id="artistContact" name="artistContact" placeholder="e.g. fb.com/username or email@bulsu.edu.ph" required>
                     </div>
 
@@ -1678,13 +1693,13 @@
                     </div>
 
                     <div class="form-actions">
-                    <button type="submit" id="artSubmitBtn" class="btn-submit-report">Submit Artwork</button>
-                    <a href="#student-gallery-all" class="btn-outline">← Back to All Artworks</a>
-                </div>
+                        <button type="submit" id="artSubmitBtn" class="btn-submit-report">Submit Artwork</button>
+                        <a href="#student-gallery-all" class="btn-outline">← Back to All Artworks</a>
+                    </div>
 
-                <div id="artSubmitStatus" class="report-success" style="display: none;">
-                    ✓ Thank you for submitting! Your artwork will be reviewed by the BulSU CAFA LSC before being featured in the gallery.
-                </div>
+                    <div id="artSubmitStatus" class="report-success" style="display: none;">
+                        ✓ Thank you for submitting! Your artwork will be reviewed by the BulSU CAFA LSC before being featured in the gallery.
+                    </div>
                 </form>
             </div>
         </section>
@@ -1710,7 +1725,7 @@
         <section id="resources" class="section">
             <div class="section-header">
                 <span class="tag">Student Support</span>
-                <h2 class="section-title">Student Services & Resources</h2>
+                <h2 class="section-title">Student Services &amp; Resources</h2>
                 <p class="section-desc">
                     Access essential forms, academic guides, and direct student support channels
                     prepared by the CAFA Local Student Council.
@@ -1726,22 +1741,23 @@
                 </div>
                 <div class="glass-card">
                     <span class="tag">Academics</span>
-                    <h3>Enrollment & Curriculum Guides</h3>
+                    <h3>Enrollment &amp; Curriculum Guides</h3>
                     <p>Downloadable checklists, academic calendar dates, and shifting/adding-dropping procedures.</p>
                     <a href="#" class="card-link">Download Guides →</a>
                 </div>
                 <div class="glass-card">
                     <span class="tag gold">References</span>
-                    <h3>Thesis & Plate Resources</h3>
+                    <h3>Thesis &amp; Plate Resources</h3>
                     <p>Formatting templates, printing guidelines, and curated references for Architecture and Fine Arts plates.</p>
                     <a href="#" class="card-link">Browse Resources →</a>
                 </div>
                 <div class="glass-card">
-    <span class="tag gold">Donations</span>
-    <h3>Support &amp; Donations</h3>
-    <p>Help sustain student welfare drives, art supply banks, and council initiatives through GCash, Maya, or GoTyme Bank transfers.</p>
-    <a href="#donation-channels" class="card-link">View Donation Channels &rarr;</a>
-</div>
+                    <span class="tag gold">Donations</span>
+                    <h3>Support &amp; Donations</h3>
+                    <p>Help sustain student welfare drives, art supply banks, and council initiatives through GCash, Maya, or GoTyme Bank transfers.</p>
+                    <a href="#donation-channels" class="card-link">View Donation Channels &rarr;</a>
+                </div>
+            </div>
         </section>
 
         <!-- STUDENT CONCERN FORM SECTION -->
@@ -1950,7 +1966,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="programSection">Program & Year/Section *</label>
+                            <label for="programSection">Program &amp; Year/Section *</label>
                             <input type="text" id="programSection" name="programSection" placeholder="e.g. BFA 4A / BS Arch 3B" required>
                         </div>
                     </div>
@@ -1982,7 +1998,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="lastSeenLocation">Last Seen Location & Date *</label>
+                            <label for="lastSeenLocation">Last Seen Location &amp; Date *</label>
                             <input type="text" id="lastSeenLocation" name="lastSeenLocation" placeholder="e.g. Room 302, Dec 24, around 2 PM" required>
                         </div>
                     </div>
@@ -2013,7 +2029,7 @@
         <section id="view-found-items" class="section">
             <div class="section-header">
                 <span class="tag gold">OWLways Found</span>
-                <h2 class="section-title">Found & Claimed Items Log</h2>
+                <h2 class="section-title">Found &amp; Claimed Items Log</h2>
                 <p class="section-desc">
                     Track belongings turned over to the BulSU CAFA LSC. Filter by status or search for your item below.
                 </p>
@@ -2086,7 +2102,7 @@
                     </div>
                     <div class="found-body">
                         <span class="tag gold">Plate / Art Materials</span>
-                        <h4>Metal Watercolor Palette & Brush Roll</h4>
+                        <h4>Metal Watercolor Palette &amp; Brush Roll</h4>
                         <p class="found-meta"><strong>Found at:</strong> CAFA Lobby Bench</p>
                         <p class="found-meta"><strong>Date Found:</strong> Dec 24, 2026</p>
                         <p class="found-desc">Wrapped in a canvas pouch with 5 round brushes inside.</p>
@@ -2127,7 +2143,7 @@
 
             <div class="footer-links">
                 <h5>Connect</h5>
-                <a href="#events">Events & Updates</a>
+                <a href="#events">Events &amp; Updates</a>
                 <a href="#resources">Student Portal</a>
                 <a href="mailto:bulsucafalsc@gmail.com">bulsucafalsc@gmail.com</a>
 
@@ -2279,7 +2295,6 @@
 
         let allApprovedArtworks = [];
 
-        // --- 1. MODAL TOGGLE ---
         const modal = document.getElementById("artworkModal");
         document.getElementById("openArtworkModalBtn")?.addEventListener("click", (e) => {
             e.preventDefault();
@@ -2289,7 +2304,6 @@
             if (modal) modal.style.display = "none";
         });
 
-        // --- 2. CARD TEMPLATES ---
         function createCoverflowCardHTML(art, index) {
             return `
                 <article class="cf-card ${index === 0 ? "active" : ""}"
@@ -2474,7 +2488,6 @@
             }
         }
 
-        // --- 4. FILTER PILLS ---
         document.querySelectorAll("#galleryFilters .filter-pill").forEach((btn) => {
             btn.addEventListener("click", () => {
                 document.querySelectorAll("#galleryFilters .filter-pill").forEach((b) => b.classList.remove("active"));
@@ -2484,7 +2497,6 @@
             });
         });
 
-        // --- 5. FORM SUBMISSION (Cloudinary Upload + Firestore Save) ---
         const form = document.getElementById("artworkSubmitForm");
         const statusEl = document.getElementById("artSubmitStatus") || document.getElementById("artworkSuccessMsg");
         const submitBtn = document.getElementById("artSubmitBtn") || form?.querySelector('button[type="submit"]');
@@ -2570,648 +2582,739 @@
     </script>
 
     <!-- OWLWAYS FOUND: FIREBASE + CLOUDINARY SYSTEM -->
-<script type="module">
-    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-        getFirestore, collection, addDoc, getDocs, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    <script type="module">
+        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getFirestore, collection, addDoc, getDocs, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
-        authDomain: "cafaartworks-39562.firebaseapp.com",
-        projectId: "cafaartworks-39562",
-        storageBucket: "cafaartworks-39562.firebasestorage.app",
-        messagingSenderId: "211937538709",
-        appId: "1:211937538709:web:89475fe6775237b3a5e19c",
-        measurementId: "G-GSHCKE7RR3"
-    };
+        const firebaseConfig = {
+            apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
+            authDomain: "cafaartworks-39562.firebaseapp.com",
+            projectId: "cafaartworks-39562",
+            storageBucket: "cafaartworks-39562.firebasestorage.app",
+            messagingSenderId: "211937538709",
+            appId: "1:211937538709:web:89475fe6775237b3a5e19c",
+            measurementId: "G-GSHCKE7RR3"
+        };
 
-    const CLOUD_NAME = "iniqxct3";
-    const UPLOAD_PRESET = "iniqxct3";
+        const CLOUD_NAME = "iniqxct3";
+        const UPLOAD_PRESET = "iniqxct3";
 
-    // I-reuse yung existing Firebase app para walang duplicate error
-    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        const db = getFirestore(app);
 
-    let allLostItems = [];
-    let currentStatusFilter = "all";
+        let allLostItems = [];
+        let currentStatusFilter = "all";
 
-    // --- 1. RENDER FOUND & CLAIMED ITEMS GRID ---
-    function renderLostItems() {
-        const grid = document.getElementById("foundGrid");
-        const emptyMsg = document.getElementById("foundEmptyMsg");
-        const searchVal = (document.getElementById("foundSearchInput")?.value || "").trim().toLowerCase();
+        function renderLostItems() {
+            const grid = document.getElementById("foundGrid");
+            const emptyMsg = document.getElementById("foundEmptyMsg");
+            const searchVal = (document.getElementById("foundSearchInput")?.value || "").trim().toLowerCase();
 
-        if (!grid) return;
+            if (!grid) return;
+            if (allLostItems.length === 0) return;
 
-        // Kung wala pang laman ang Firebase, panatilihin muna yung sample cards
-        if (allLostItems.length === 0) return;
+            const filtered = allLostItems.filter((item) => {
+                const matchesStatus = currentStatusFilter === "all" || (item.status || "").toLowerCase() === currentStatusFilter;
+                const textPool = `${item.itemName} ${item.lastSeenLocation} ${item.category} ${item.description}`.toLowerCase();
+                const matchesSearch = !searchVal || textPool.includes(searchVal);
+                return matchesStatus && matchesSearch;
+            });
 
-        const filtered = allLostItems.filter((item) => {
-            const matchesStatus = currentStatusFilter === "all" || (item.status || "").toLowerCase() === currentStatusFilter;
-            const textPool = `${item.itemName} ${item.lastSeenLocation} ${item.category} ${item.description}`.toLowerCase();
-            const matchesSearch = !searchVal || textPool.includes(searchVal);
-            return matchesStatus && matchesSearch;
-        });
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                if (emptyMsg) emptyMsg.style.display = "block";
+                return;
+            }
 
-        if (filtered.length === 0) {
-            grid.innerHTML = "";
-            if (emptyMsg) emptyMsg.style.display = "block";
-            return;
+            if (emptyMsg) emptyMsg.style.display = "none";
+
+            grid.innerHTML = filtered.map((item) => {
+                const status = (item.status || "pending").toLowerCase();
+                const badgeText = status === "unclaimed" ? "Unclaimed" : status === "claimed" ? "Claimed" : "Pending";
+                const imgSrc = item.imageUrl || "CAFA_LSC.png";
+
+                const actionHTML = status === "claimed"
+                    ? `<span class="found-claimed-note">✓ Already Returned</span>`
+                    : `<a href="#report-lost-item" class="found-action-btn">${status === "unclaimed" ? "Claim / Inquire →" : "Verify Ownership →"}</a>`;
+
+                return `
+                    <article class="found-card glass-card" data-status="${status}">
+                        <div class="found-img-wrap">
+                            <img src="${imgSrc}" alt="${item.itemName}" style="object-fit:cover;">
+                            <span class="status-badge ${status}">${badgeText}</span>
+                        </div>
+                        <div class="found-body">
+                            <span class="tag">${item.category}</span>
+                            <h4>${item.itemName}</h4>
+                            <p class="found-meta"><strong>Location:</strong> ${item.lastSeenLocation}</p>
+                            <p class="found-meta"><strong>Reported by:</strong> ${item.reporterName} (${item.programSection})</p>
+                            <p class="found-desc">${item.description}</p>
+                            ${actionHTML}
+                        </div>
+                    </article>
+                `;
+            }).join("");
         }
 
-        if (emptyMsg) emptyMsg.style.display = "none";
+        async function loadLostItems() {
+            try {
+                const snapshot = await getDocs(collection(db, "lost_items"));
+                allLostItems = snapshot.docs.map((doc) => doc.data());
+                renderLostItems();
+            } catch (err) {
+                console.error("Error loading OWLways Found items:", err);
+            }
+        }
 
-        grid.innerHTML = filtered.map((item) => {
-            const status = (item.status || "pending").toLowerCase();
-            const badgeText = status === "unclaimed" ? "Unclaimed" : status === "claimed" ? "Claimed" : "Pending";
-            const imgSrc = item.imageUrl || "CAFA_LSC.png";
+        document.querySelectorAll("#foundFilters .filter-pill").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll("#foundFilters .filter-pill").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentStatusFilter = (btn.dataset.status || "all").toLowerCase();
+                renderLostItems();
+            });
+        });
 
-            const actionHTML = status === "claimed"
-                ? `<span class="found-claimed-note">✓ Already Returned</span>`
-                : `<a href="#report-lost-item" class="found-action-btn">${status === "unclaimed" ? "Claim / Inquire →" : "Verify Ownership →"}</a>`;
+        document.getElementById("foundSearchInput")?.addEventListener("input", renderLostItems);
+
+        const lostForm = document.getElementById("lostItemForm");
+        const successMsg = document.getElementById("reportSuccessMsg");
+
+        if (lostForm) {
+            lostForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const submitBtn = lostForm.querySelector('button[type="submit"]');
+                const fileInput = document.getElementById("itemPhoto");
+                const file = fileInput?.files?.[0];
+
+                try {
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = "Submitting...";
+                    }
+
+                    let imageUrl = "";
+                    if (file) {
+                        const formData = new FormData();
+                        formData.append("file", file);
+                        formData.append("upload_preset", UPLOAD_PRESET);
+
+                        const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
+                            method: "POST",
+                            body: formData
+                        });
+                        const data = await res.json();
+                        if (!res.ok) throw new Error(data.error?.message || "Image upload failed");
+                        imageUrl = data.secure_url;
+                    }
+
+                    await addDoc(collection(db, "lost_items"), {
+                        reporterName: document.getElementById("reporterName").value.trim(),
+                        programSection: document.getElementById("programSection").value.trim(),
+                        contactInfo: document.getElementById("contactInfo").value.trim(),
+                        category: document.getElementById("itemCategory").value,
+                        itemName: document.getElementById("itemName").value.trim(),
+                        lastSeenLocation: document.getElementById("lastSeenLocation").value.trim(),
+                        description: document.getElementById("itemDescription").value.trim(),
+                        imageUrl: imageUrl,
+                        status: "pending",
+                        createdAt: serverTimestamp()
+                    });
+
+                    if (successMsg) {
+                        successMsg.style.display = "block";
+                        successMsg.textContent = "✓ Your report has been submitted to OWLways Found! The CAFA LSC will verify and update its status.";
+                    }
+                    lostForm.reset();
+                    await loadLostItems();
+                } catch (err) {
+                    console.error(err);
+                    alert("Hindi na-submit: " + err.message);
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = "Submit Lost Item Report";
+                    }
+                }
+            });
+        }
+
+        loadLostItems();
+    </script>
+
+    <!-- CONCERNS & OFFICER EVALUATIONS: FIREBASE INTEGRATION -->
+    <script type="module">
+        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getFirestore, collection, addDoc, doc, getDoc, setDoc, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
+            authDomain: "cafaartworks-39562.firebaseapp.com",
+            projectId: "cafaartworks-39562",
+            storageBucket: "cafaartworks-39562.firebasestorage.app",
+            messagingSenderId: "211937538709",
+            appId: "1:211937538709:web:89475fe6775237b3a5e19c",
+            measurementId: "G-GSHCKE7RR3"
+        };
+
+        const CLOUD_NAME = "iniqxct3";
+        const UPLOAD_PRESET = "iniqxct3";
+
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- 1. STUDENT CONCERN FORM ---
+        const concernForm = document.getElementById("concernForm");
+        const concernSuccess = document.getElementById("concernSuccess");
+
+        if (concernForm) {
+            concernForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const submitBtn = concernForm.querySelector('button[type="submit"]');
+                const fileInput = document.getElementById("concernFile");
+                const file = fileInput?.files?.[0];
+
+                try {
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = "Submitting...";
+                    }
+
+                    let attachmentUrl = "";
+                    if (file) {
+                        const formData = new FormData();
+                        formData.append("file", file);
+                        formData.append("upload_preset", UPLOAD_PRESET);
+
+                        const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`, {
+                            method: "POST",
+                            body: formData
+                        });
+                        const data = await res.json();
+                        if (!res.ok) throw new Error(data.error?.message || "Attachment upload failed");
+                        attachmentUrl = data.secure_url;
+                    }
+
+                    const isConfidential = document.getElementById("concernConfidential")?.checked ?? true;
+
+                    await addDoc(collection(db, "concerns"), {
+                        fullName: (document.getElementById("concernName")?.value || "").trim() || "Anonymous Student",
+                        programSection: (document.getElementById("concernProgram")?.value || "").trim(),
+                        contactInfo: (document.getElementById("concernEmail")?.value || "").trim(),
+                        category: document.getElementById("concernCategory")?.value || "Other",
+                        priority: document.getElementById("concernUrgency")?.value || "Normal",
+                        locationSubject: (document.getElementById("concernLocation")?.value || "").trim(),
+                        message: (document.getElementById("concernDetails")?.value || "").trim(),
+                        attachmentUrl: attachmentUrl,
+                        confidential: isConfidential,
+                        status: "open",
+                        createdAt: serverTimestamp()
+                    });
+
+                    if (concernSuccess) concernSuccess.style.display = "block";
+                    concernForm.reset();
+                } catch (err) {
+                    console.error(err);
+                    alert("Hindi na-submit ang concern: " + err.message);
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = "Submit Concern";
+                    }
+                }
+            });
+        }
+
+        // --- 2. OFFICER EVALUATION FORM (1x PER TERM + END-OF-SEM WINDOW) ---
+        const evalForm = document.getElementById("officerEvalForm");
+        const evalSuccess = document.getElementById("evalSuccess");
+        const evalBanner = document.getElementById("evalWindowBanner");
+        const evalSubmitBtn = document.getElementById("evalSubmitBtn");
+        const evalTermDisplay = document.getElementById("evalTermDisplay");
+
+        let evalConfig = {
+            isOpen: false,
+            termLabel: "AY 2026–2027 • End of Semester",
+            startDate: "",
+            endDate: ""
+        };
+
+        function isEvaluationWindowOpen(cfg) {
+            if (!cfg.isOpen) return false;
+            const today = new Date().toISOString().slice(0, 10);
+            if (cfg.startDate && today < cfg.startDate) return false;
+            if (cfg.endDate && today > cfg.endDate) return false;
+            return true;
+        }
+
+        function normalizeVoterKey(raw) {
+            return String(raw || "").trim().toLowerCase().replace(/[^a-z0-9@._-]/g, "_");
+        }
+
+        function hasLocalReceipt(termLabel, officerName, voterKey) {
+            const k = `cafa_eval_receipt_${termLabel}_${officerName}_${voterKey}`;
+            return Boolean(localStorage.getItem(k));
+        }
+
+        function saveLocalReceipt(termLabel, officerName, voterKey) {
+            const k = `cafa_eval_receipt_${termLabel}_${officerName}_${voterKey}`;
+            localStorage.setItem(k, new Date().toISOString());
+        }
+
+        async function loadEvaluationConfig() {
+            try {
+                const snap = await getDoc(doc(db, "site_settings", "evaluation_config"));
+                if (snap.exists()) {
+                    evalConfig = { ...evalConfig, ...snap.data() };
+                }
+            } catch (err) {
+                console.warn("Using default evaluation config:", err);
+            }
+
+            if (evalTermDisplay) evalTermDisplay.value = evalConfig.termLabel || "End of Semester";
+
+            const open = isEvaluationWindowOpen(evalConfig);
+            if (evalBanner) {
+                evalBanner.style.display = "block";
+                if (open) {
+                    const rangeText = (evalConfig.startDate || evalConfig.endDate)
+                        ? ` (${evalConfig.startDate || "Start"} to ${evalConfig.endDate || "End"})`
+                        : "";
+                    evalBanner.textContent = `✓ Officer Evaluation is OPEN for ${evalConfig.termLabel}${rangeText}. One submission per officer per student.`;
+                } else {
+                    evalBanner.textContent = `Officer Evaluation is currently CLOSED. It only opens at the end of the semester (${evalConfig.termLabel}).`;
+                }
+            }
+
+            if (evalSubmitBtn) {
+                evalSubmitBtn.disabled = !open;
+                evalSubmitBtn.textContent = open ? "Submit Evaluation" : "Closed (End of Sem Only)";
+            }
+        }
+
+        const sliderPairs = [
+            ["rateLeadership", "scoreLeadership"],
+            ["rateComm", "scoreComm"],
+            ["rateTransparency", "scoreTransparency"],
+            ["rateService", "scoreService"]
+        ];
+        sliderPairs.forEach(([inputId, labelId]) => {
+            const inp = document.getElementById(inputId);
+            const lbl = document.getElementById(labelId);
+            if (inp && lbl) {
+                inp.addEventListener("input", () => {
+                    lbl.textContent = `${inp.value} / 5`;
+                });
+            }
+        });
+
+        if (evalForm) {
+            evalForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                if (!isEvaluationWindowOpen(evalConfig)) {
+                    alert("Sarado pa ang Officer Evaluation. Bubukas lang ito sa end of semester.");
+                    return;
+                }
+
+                const officerName = document.getElementById("evalOfficer")?.value || "";
+                const voterKey = normalizeVoterKey(document.getElementById("evalStudentKey")?.value);
+                if (!officerName) {
+                    alert("Pumili muna ng officer.");
+                    return;
+                }
+                if (!voterKey || voterKey.length < 4) {
+                    alert("Ilagay ang valid na Student Number o BulSU Email.");
+                    return;
+                }
+
+                const termKey = (evalConfig.termLabel || "default_term").toLowerCase().replace(/[^a-z0-9_-]/g, "_");
+                const officerKey = officerName.toLowerCase().replace(/[^a-z0-9_-]/g, "_");
+                const receiptId = `${termKey}__${officerKey}__${voterKey}`;
+
+                if (hasLocalReceipt(termKey, officerKey, voterKey)) {
+                    alert("Nakapag-evaluate ka na para sa officer na ito ngayong semester.");
+                    return;
+                }
+
+                try {
+                    if (evalSubmitBtn) {
+                        evalSubmitBtn.disabled = true;
+                        evalSubmitBtn.textContent = "Checking & Submitting...";
+                    }
+
+                    const receiptRef = doc(db, "evaluation_receipts", receiptId);
+                    const existingReceipt = await getDoc(receiptRef);
+                    if (existingReceipt.exists()) {
+                        saveLocalReceipt(termKey, officerKey, voterKey);
+                        alert("Isang beses lang puwedeng mag-evaluate ng bawat officer kada semester.");
+                        return;
+                    }
+
+                    const leadership = Number(document.getElementById("rateLeadership")?.value || 4);
+                    const communication = Number(document.getElementById("rateComm")?.value || 4);
+                    const transparency = Number(document.getElementById("rateTransparency")?.value || 4);
+                    const service = Number(document.getElementById("rateService")?.value || 4);
+                    const overallAverage = Number(((leadership + communication + transparency + service) / 4).toFixed(2));
+                    const isAnon = document.getElementById("evalAnon")?.checked ?? true;
+
+                    await setDoc(receiptRef, {
+                        termLabel: evalConfig.termLabel || "End of Semester",
+                        officerName,
+                        voterKey,
+                        createdAt: serverTimestamp()
+                    });
+
+                    await addDoc(collection(db, "evaluations"), {
+                        termLabel: evalConfig.termLabel || "End of Semester",
+                        officerName,
+                        evaluatorProgram: isAnon ? "Anonymous Student" : ((document.getElementById("evalProgram")?.value || "").trim() || "Anonymous Student"),
+                        isAnonymous: isAnon,
+                        leadership,
+                        communication,
+                        transparency,
+                        service,
+                        overallAverage,
+                        comments: (document.getElementById("evalFeedback")?.value || "").trim(),
+                        createdAt: serverTimestamp()
+                    });
+
+                    saveLocalReceipt(termKey, officerKey, voterKey);
+                    if (evalSuccess) evalSuccess.style.display = "block";
+                    evalForm.reset();
+                    if (evalTermDisplay) evalTermDisplay.value = evalConfig.termLabel || "End of Semester";
+                    sliderPairs.forEach(([inputId, labelId]) => {
+                        const inp = document.getElementById(inputId);
+                        const lbl = document.getElementById(labelId);
+                        if (inp && lbl) lbl.textContent = `${inp.value} / 5`;
+                    });
+                } catch (err) {
+                    console.error(err);
+                    alert("Hindi na-submit ang evaluation: " + err.message);
+                } finally {
+                    await loadEvaluationConfig();
+                }
+            });
+        }
+
+        loadEvaluationConfig();
+    </script>
+
+    <!-- GOVERNANCE REPOSITORY: FIREBASE LIVE SYNC (governance_docs) -->
+    <script type="module">
+        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
+            authDomain: "cafaartworks-39562.firebaseapp.com",
+            projectId: "cafaartworks-39562",
+            storageBucket: "cafaartworks-39562.firebasestorage.app",
+            messagingSenderId: "211937538709",
+            appId: "1:211937538709:web:89475fe6775237b3a5e19c",
+            measurementId: "G-GSHCKE7RR3"
+        };
+
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const statusLabels = {
+            "active": "Active / In Effect",
+            "draft": "Draft",
+            "superseded": "Superseded",
+            "ongoing": "On Going",
+            "completed": "Completed",
+            "not-started": "Not Started",
+            "archived": "Archived"
+        };
+
+        function toPreviewUrl(url) {
+            if (!url) return "";
+            if (url.includes("docs.google.com/document/d/")) {
+                return url.replace(/\/(edit|view).*$/, "/preview");
+            }
+            if (url.includes("drive.google.com/file/d/")) {
+                return url.replace(/\/(view|edit).*$/, "/preview");
+            }
+            return url;
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function createFolderCard(d) {
+            const cat = (d.category || "").toLowerCase();
+            const branch = (d.branch || "").toLowerCase();
+            const isMemo = cat === "memorandum";
+            const isExec = branch.includes("executive");
+            const isRes = cat === "resolution";
+            const isOrd = cat === "ordinance";
+            const isIgp = cat === "igp";
+
+            let repoCat = "memorandums";
+            let folderClass = "folder-exec";
+            let badgeClass = "issuance";
+            let tabLabel = isExec ? "EXEC • 2026" : "LEG • 2026";
+
+            if (isMemo) {
+                repoCat = "memorandums";
+                folderClass = isExec ? "folder-exec" : "folder-leg";
+                badgeClass = isExec ? "issuance" : "legislative";
+            } else if (isRes) {
+                repoCat = "resolutions";
+                folderClass = "folder-leg";
+                badgeClass = "legislative";
+                tabLabel = "RES • 2026";
+            } else if (isOrd) {
+                repoCat = "ordinances";
+                folderClass = "folder-policy";
+                badgeClass = "policy";
+                tabLabel = "ORD • 2026";
+            } else if (isIgp) {
+                repoCat = "igp";
+                folderClass = "folder-igp";
+                badgeClass = "fundraising";
+                tabLabel = "IGP • 2026";
+            }
+
+            const st = (d.status || (isMemo ? "active" : "ongoing")).toLowerCase();
+            const stLabel = statusLabels[st] || st;
+            const rawUrl = d.fileUrl || d.link || "";
+            const previewUrl = toPreviewUrl(rawUrl);
+
+            const safeTitle = escapeHtml(d.title || "Untitled File");
+            const safeCode = escapeHtml(d.code || "NO CODE");
+            const safeBranch = escapeHtml(d.branch || "CAFA LSC");
+            const safeDesc = escapeHtml(d.description || "");
+            const safeRawUrl = escapeHtml(rawUrl);
+            const safePreviewUrl = escapeHtml(previewUrl);
 
             return `
-                <article class="found-card glass-card" data-status="${status}">
-                    <div class="found-img-wrap">
-                        <img src="${imgSrc}" alt="${item.itemName}" style="object-fit:cover;">
-                        <span class="status-badge ${status}">${badgeText}</span>
+                <article class="glass-folder ${folderClass} repo-card" data-cat="${repoCat}">
+                    <div class="folder-back">
+                        <span class="folder-tab">${tabLabel}</span>
                     </div>
-                    <div class="found-body">
-                        <span class="tag">${item.category}</span>
-                        <h4>${item.itemName}</h4>
-                        <p class="found-meta"><strong>Location:</strong> ${item.lastSeenLocation}</p>
-                        <p class="found-meta"><strong>Reported by:</strong> ${item.reporterName} (${item.programSection})</p>
-                        <p class="found-desc">${item.description}</p>
-                        ${actionHTML}
+                    <div class="folder-paper">
+                        <span class="paper-line short"></span>
+                        <span class="paper-line"></span>
+                        <span class="paper-line"></span>
+                    </div>
+                    <div class="folder-front">
+                        <span class="repo-badge ${badgeClass}">${safeCode} • ${escapeHtml(stLabel).toUpperCase()}</span>
+                        <h4>${safeTitle}</h4>
+                        <p class="repo-meta">${safeBranch}</p>
+                        <p class="repo-desc">${safeDesc}</p>
+                        <div class="repo-actions">
+                            ${rawUrl ? `
+                                <button type="button" class="btn-repo-view"
+                                    data-title="${safeCode}: ${safeTitle}"
+                                    data-url="${safePreviewUrl}">
+                                    Read Here
+                                </button>
+                                <a href="${safeRawUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline">Open File</a>
+                            ` : `
+                                <a href="#student-concern-form" class="btn-outline">Inquire</a>
+                            `}
+                        </div>
                     </div>
                 </article>
             `;
-        }).join("");
-    }
-
-    // --- 2. LOAD ITEMS MULA SA FIRESTORE ---
-    async function loadLostItems() {
-        try {
-            const snapshot = await getDocs(collection(db, "lost_items"));
-            allLostItems = snapshot.docs.map((doc) => doc.data());
-            renderLostItems();
-        } catch (err) {
-            console.error("Error loading OWLways Found items:", err);
         }
-    }
 
-    // --- 3. FILTER PILLS & SEARCH ---
-    document.querySelectorAll("#foundFilters .filter-pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            document.querySelectorAll("#foundFilters .filter-pill").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            currentStatusFilter = (btn.dataset.status || "all").toLowerCase();
-            renderLostItems();
-        });
-    });
+        function applyRepoFilter() {
+            const activeTab = document.querySelector(".repo-tab.active");
+            const cat = activeTab ? activeTab.dataset.repoCat : "memorandums";
+            const q = (document.getElementById("repoSearch")?.value || "").trim().toLowerCase();
 
-    document.getElementById("foundSearchInput")?.addEventListener("input", renderLostItems);
+            const memoGroup = document.querySelector('.repo-group[data-group="memorandums"]');
+            const othersGroup = document.querySelector('.folder-grid[data-group="others"]');
+            const emptyEl = document.getElementById("repoEmpty");
 
-    // --- 4. FORM SUBMISSION (Optional Cloudinary Upload + Firestore Save) ---
-    const lostForm = document.getElementById("lostItemForm");
-    const successMsg = document.getElementById("reportSuccessMsg");
+            if (memoGroup) memoGroup.style.display = cat === "memorandums" ? "" : "none";
+            if (othersGroup) othersGroup.style.display = cat === "memorandums" ? "none" : "";
 
-    if (lostForm) {
-        lostForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const submitBtn = lostForm.querySelector('button[type="submit"]');
-            const fileInput = document.getElementById("itemPhoto");
-            const file = fileInput?.files?.[0];
-
-            try {
-                if (submitBtn) {
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = "Submitting...";
-                }
-
-                let imageUrl = "";
-                if (file) {
-                    const formData = new FormData();
-                    formData.append("file", file);
-                    formData.append("upload_preset", UPLOAD_PRESET);
-
-                    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
-                        method: "POST",
-                        body: formData
-                    });
-                    const data = await res.json();
-                    if (!res.ok) throw new Error(data.error?.message || "Image upload failed");
-                    imageUrl = data.secure_url;
-                }
-
-                await addDoc(collection(db, "lost_items"), {
-                    reporterName: document.getElementById("reporterName").value.trim(),
-                    programSection: document.getElementById("programSection").value.trim(),
-                    contactInfo: document.getElementById("contactInfo").value.trim(),
-                    category: document.getElementById("itemCategory").value,
-                    itemName: document.getElementById("itemName").value.trim(),
-                    lastSeenLocation: document.getElementById("lastSeenLocation").value.trim(),
-                    description: document.getElementById("itemDescription").value.trim(),
-                    imageUrl: imageUrl,
-                    status: "pending",
-                    createdAt: serverTimestamp()
-                });
-
-                if (successMsg) {
-                    successMsg.style.display = "block";
-                    successMsg.textContent = "✓ Your report has been submitted to OWLways Found! The CAFA LSC will verify and update its status.";
-                }
-                lostForm.reset();
-                await loadLostItems();
-            } catch (err) {
-                console.error(err);
-                alert("Hindi na-submit: " + err.message);
-            } finally {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = "Submit Lost Item Report";
-                }
-            }
-        });
-    }
-
-    loadLostItems();
-</script>
-
-<!-- CONCERNS & OFFICER EVALUATIONS: FIREBASE INTEGRATION -->
-<script type="module">
-    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-        apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
-        authDomain: "cafaartworks-39562.firebaseapp.com",
-        projectId: "cafaartworks-39562",
-        storageBucket: "cafaartworks-39562.firebasestorage.app",
-        messagingSenderId: "211937538709",
-        appId: "1:211937538709:web:89475fe6775237b3a5e19c",
-        measurementId: "G-GSHCKE7RR3"
-    };
-
-    const CLOUD_NAME = "iniqxct3";
-    const UPLOAD_PRESET = "iniqxct3";
-
-    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    // --- 1. STUDENT CONCERN FORM ---
-    const concernForm = document.getElementById("concernForm");
-    const concernSuccess = document.getElementById("concernSuccess");
-
-    if (concernForm) {
-        concernForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const submitBtn = concernForm.querySelector('button[type="submit"]');
-            const fileInput = document.getElementById("concernFile");
-            const file = fileInput?.files?.[0];
-
-            try {
-                if (submitBtn) {
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = "Submitting...";
-                }
-
-                let attachmentUrl = "";
-                if (file) {
-                    const formData = new FormData();
-                    formData.append("file", file);
-                    formData.append("upload_preset", UPLOAD_PRESET);
-
-                    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`, {
-                        method: "POST",
-                        body: formData
-                    });
-                    const data = await res.json();
-                    if (!res.ok) throw new Error(data.error?.message || "Attachment upload failed");
-                    attachmentUrl = data.secure_url;
-                }
-
-                const isConfidential = document.getElementById("concernConfidential")?.checked ?? true;
-
-                await addDoc(collection(db, "concerns"), {
-                    fullName: (document.getElementById("concernName")?.value || "").trim() || "Anonymous Student",
-                    programSection: (document.getElementById("concernProgram")?.value || "").trim(),
-                    contactInfo: (document.getElementById("concernEmail")?.value || "").trim(),
-                    category: document.getElementById("concernCategory")?.value || "Other",
-                    priority: document.getElementById("concernUrgency")?.value || "Normal",
-                    locationSubject: (document.getElementById("concernLocation")?.value || "").trim(),
-                    message: (document.getElementById("concernDetails")?.value || "").trim(),
-                    attachmentUrl: attachmentUrl,
-                    confidential: isConfidential,
-                    status: "open",
-                    createdAt: serverTimestamp()
-                });
-
-                if (concernSuccess) concernSuccess.style.display = "block";
-                concernForm.reset();
-            } catch (err) {
-                console.error(err);
-                alert("Hindi na-submit ang concern: " + err.message);
-            } finally {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = "Submit Concern";
-                }
-            }
-        });
-    }
-
-    // --- 2. OFFICER EVALUATION FORM ---
-    const evalForm = document.getElementById("officerEvalForm");
-    const evalSuccess = document.getElementById("evalSuccess");
-
-    // Live slider label sync (backup in case script.js doesn't update them)
-    const sliderPairs = [
-        ["rateLeadership", "scoreLeadership"],
-        ["rateComm", "scoreComm"],
-        ["rateTransparency", "scoreTransparency"],
-        ["rateService", "scoreService"]
-    ];
-    sliderPairs.forEach(([inputId, labelId]) => {
-        const inp = document.getElementById(inputId);
-        const lbl = document.getElementById(labelId);
-        if (inp && lbl) {
-            inp.addEventListener("input", () => {
-                lbl.textContent = `${inp.value} / 5`;
+            let visibleCount = 0;
+            document.querySelectorAll("#repoGrid .repo-card").forEach((card) => {
+                const matchCat = card.dataset.cat === cat;
+                const matchSearch = !q || card.textContent.toLowerCase().includes(q);
+                const show = matchCat && matchSearch;
+                card.style.display = show ? "" : "none";
+                if (show) visibleCount++;
             });
-        }
-    });
 
-    if (evalForm) {
-        evalForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const submitBtn = evalForm.querySelector('button[type="submit"]');
+            if (emptyEl) emptyEl.style.display = visibleCount === 0 ? "block" : "none";
+        }
+
+        async function loadGovernanceDocs() {
             try {
-                if (submitBtn) {
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = "Submitting...";
-                }
+                const snapshot = await getDocs(collection(db, "governance_docs"));
+                const docs = snapshot.docs.map((doc) => doc.data());
+                if (docs.length === 0) return;
 
-                const leadership = Number(document.getElementById("rateLeadership")?.value || 4);
-                const communication = Number(document.getElementById("rateComm")?.value || 4);
-                const transparency = Number(document.getElementById("rateTransparency")?.value || 4);
-                const service = Number(document.getElementById("rateService")?.value || 4);
-                const overallAverage = Number(((leadership + communication + transparency + service) / 4).toFixed(2));
-                const isAnon = document.getElementById("evalAnon")?.checked ?? true;
+                const memoSubgroups = document.querySelectorAll('.repo-group[data-group="memorandums"] .repo-subgroup .folder-grid');
+                const execGrid = memoSubgroups[0];
+                const legGrid = memoSubgroups[1];
+                const othersGrid = document.querySelector('.folder-grid[data-group="others"]');
 
-                await addDoc(collection(db, "evaluations"), {
-                    officerName: document.getElementById("evalOfficer")?.value || "Unspecified Officer",
-                    evaluatorProgram: isAnon ? "Anonymous Student" : ((document.getElementById("evalProgram")?.value || "").trim() || "Anonymous Student"),
-                    isAnonymous: isAnon,
-                    leadership,
-                    communication,
-                    transparency,
-                    service,
-                    overallAverage,
-                    comments: (document.getElementById("evalFeedback")?.value || "").trim(),
-                    createdAt: serverTimestamp()
-                });
+                const execCards = [];
+                const legCards = [];
+                const otherCards = [];
 
-                if (evalSuccess) evalSuccess.style.display = "block";
-                evalForm.reset();
-                sliderPairs.forEach(([inputId, labelId]) => {
-                    const inp = document.getElementById(inputId);
-                    const lbl = document.getElementById(labelId);
-                    if (inp && lbl) lbl.textContent = `${inp.value} / 5`;
-                });
-            } catch (err) {
-                console.error(err);
-                alert("Hindi na-submit ang evaluation: " + err.message);
-            } finally {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = "Submit Evaluation";
-                }
-            }
-        });
-    }
-</script>
-
-
-<!-- GOVERNANCE REPOSITORY: FIREBASE LIVE SYNC (governance_docs) -->
-<script type="module">
-    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-        apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
-        authDomain: "cafaartworks-39562.firebaseapp.com",
-        projectId: "cafaartworks-39562",
-        storageBucket: "cafaartworks-39562.firebasestorage.app",
-        messagingSenderId: "211937538709",
-        appId: "1:211937538709:web:89475fe6775237b3a5e19c",
-        measurementId: "G-GSHCKE7RR3"
-    };
-
-    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    const statusLabels = {
-        "active": "Active / In Effect",
-        "draft": "Draft",
-        "superseded": "Superseded",
-        "ongoing": "On Going",
-        "completed": "Completed",
-        "not-started": "Not Started",
-        "archived": "Archived"
-    };
-
-    function toPreviewUrl(url) {
-        if (!url) return "";
-        // Convert Google Docs / Drive view links to embeddable preview links
-        if (url.includes("docs.google.com/document/d/")) {
-            return url.replace(/\/(edit|view).*$/, "/preview");
-        }
-        if (url.includes("drive.google.com/file/d/")) {
-            return url.replace(/\/(view|edit).*$/, "/preview");
-        }
-        return url;
-    }
-
-    function escapeHtml(str) {
-        return String(str || "")
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;");
-    }
-
-    function createFolderCard(d) {
-        const cat = (d.category || "").toLowerCase();
-        const branch = (d.branch || "").toLowerCase();
-        const isMemo = cat === "memorandum";
-        const isExec = branch.includes("executive");
-        const isRes = cat === "resolution";
-        const isOrd = cat === "ordinance";
-        const isIgp = cat === "igp";
-
-        let repoCat = "memorandums";
-        let folderClass = "folder-exec";
-        let badgeClass = "issuance";
-        let tabLabel = isExec ? "EXEC • 2026" : "LEG • 2026";
-
-        if (isMemo) {
-            repoCat = "memorandums";
-            folderClass = isExec ? "folder-exec" : "folder-leg";
-            badgeClass = isExec ? "issuance" : "legislative";
-        } else if (isRes) {
-            repoCat = "resolutions";
-            folderClass = "folder-leg";
-            badgeClass = "legislative";
-            tabLabel = "RES • 2026";
-        } else if (isOrd) {
-            repoCat = "ordinances";
-            folderClass = "folder-policy";
-            badgeClass = "policy";
-            tabLabel = "ORD • 2026";
-        } else if (isIgp) {
-            repoCat = "igp";
-            folderClass = "folder-igp";
-            badgeClass = "fundraising";
-            tabLabel = "IGP • 2026";
-        }
-
-        const st = (d.status || (isMemo ? "active" : "ongoing")).toLowerCase();
-        const stLabel = statusLabels[st] || st;
-        const rawUrl = d.fileUrl || d.link || "";
-        const previewUrl = toPreviewUrl(rawUrl);
-
-        const safeTitle = escapeHtml(d.title || "Untitled File");
-        const safeCode = escapeHtml(d.code || "NO CODE");
-        const safeBranch = escapeHtml(d.branch || "CAFA LSC");
-        const safeDesc = escapeHtml(d.description || "");
-        const safeRawUrl = escapeHtml(rawUrl);
-        const safePreviewUrl = escapeHtml(previewUrl);
-
-        return `
-            <article class="glass-folder ${folderClass} repo-card" data-cat="${repoCat}">
-                <div class="folder-back">
-                    <span class="folder-tab">${tabLabel}</span>
-                </div>
-                <div class="folder-paper">
-                    <span class="paper-line short"></span>
-                    <span class="paper-line"></span>
-                    <span class="paper-line"></span>
-                </div>
-                <div class="folder-front">
-                    <span class="repo-badge ${badgeClass}">${safeCode} • ${escapeHtml(stLabel).toUpperCase()}</span>
-                    <h4>${safeTitle}</h4>
-                    <p class="repo-meta">${safeBranch}</p>
-                    <p class="repo-desc">${safeDesc}</p>
-                    <div class="repo-actions">
-                        ${rawUrl ? `
-                            <button type="button" class="btn-repo-view"
-                                data-title="${safeCode}: ${safeTitle}"
-                                data-url="${safePreviewUrl}">
-                                Read Here
-                            </button>
-                            <a href="${safeRawUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline">Open File</a>
-                        ` : `
-                            <a href="#student-concern-form" class="btn-outline">Inquire</a>
-                        `}
-                    </div>
-                </div>
-            </article>
-        `;
-    }
-
-    function applyRepoFilter() {
-        const activeTab = document.querySelector(".repo-tab.active");
-        const cat = activeTab ? activeTab.dataset.repoCat : "memorandums";
-        const q = (document.getElementById("repoSearch")?.value || "").trim().toLowerCase();
-
-        const memoGroup = document.querySelector('.repo-group[data-group="memorandums"]');
-        const othersGroup = document.querySelector('.folder-grid[data-group="others"]');
-        const emptyEl = document.getElementById("repoEmpty");
-
-        if (memoGroup) memoGroup.style.display = cat === "memorandums" ? "" : "none";
-        if (othersGroup) othersGroup.style.display = cat === "memorandums" ? "none" : "";
-
-        let visibleCount = 0;
-        document.querySelectorAll("#repoGrid .repo-card").forEach((card) => {
-            const matchCat = card.dataset.cat === cat;
-            const matchSearch = !q || card.textContent.toLowerCase().includes(q);
-            const show = matchCat && matchSearch;
-            card.style.display = show ? "" : "none";
-            if (show) visibleCount++;
-        });
-
-        if (emptyEl) emptyEl.style.display = visibleCount === 0 ? "block" : "none";
-    }
-
-    async function loadGovernanceDocs() {
-        try {
-            const snapshot = await getDocs(collection(db, "governance_docs"));
-            const docs = snapshot.docs.map((doc) => doc.data());
-            if (docs.length === 0) return; // keep existing placeholder cards if Firestore is empty
-
-            const memoSubgroups = document.querySelectorAll('.repo-group[data-group="memorandums"] .repo-subgroup .folder-grid');
-            const execGrid = memoSubgroups[0];
-            const legGrid = memoSubgroups[1];
-            const othersGrid = document.querySelector('.folder-grid[data-group="others"]');
-
-            const execCards = [];
-            const legCards = [];
-            const otherCards = [];
-
-            docs.forEach((d) => {
-                const cat = (d.category || "").toLowerCase();
-                if (cat === "memorandum") {
-                    if ((d.branch || "").toLowerCase().includes("executive")) {
-                        execCards.push(createFolderCard(d));
+                docs.forEach((d) => {
+                    const cat = (d.category || "").toLowerCase();
+                    if (cat === "memorandum") {
+                        if ((d.branch || "").toLowerCase().includes("executive")) {
+                            execCards.push(createFolderCard(d));
+                        } else {
+                            legCards.push(createFolderCard(d));
+                        }
                     } else {
-                        legCards.push(createFolderCard(d));
+                        otherCards.push(createFolderCard(d));
                     }
-                } else {
-                    otherCards.push(createFolderCard(d));
-                }
-            });
-
-            if (execGrid && execCards.length > 0) execGrid.innerHTML = execCards.join("");
-            if (legGrid && legCards.length > 0) legGrid.innerHTML = legCards.join("");
-            if (othersGrid && otherCards.length > 0) othersGrid.innerHTML = otherCards.join("");
-
-            applyRepoFilter();
-        } catch (err) {
-            console.error("Error loading governance docs:", err);
-        }
-    }
-
-    // Bind document preview modal for dynamically added cards
-    document.getElementById("repoGrid")?.addEventListener("click", (e) => {
-        const viewBtn = e.target.closest(".btn-repo-view");
-        if (!viewBtn) return;
-        const modal = document.getElementById("docViewerModal");
-        const titleEl = document.getElementById("docViewerTitle");
-        const frameEl = document.getElementById("docViewerFrame");
-        if (titleEl) titleEl.textContent = viewBtn.dataset.title || "Document Preview";
-        if (frameEl) frameEl.src = viewBtn.dataset.url || "";
-        if (modal) {
-            modal.classList.add("open");
-            modal.setAttribute("aria-hidden", "false");
-        }
-    });
-
-    document.querySelectorAll(".repo-tab").forEach((tab) => {
-        tab.addEventListener("click", () => setTimeout(applyRepoFilter, 0));
-    });
-    document.getElementById("repoSearch")?.addEventListener("input", applyRepoFilter);
-
-    loadGovernanceDocs();
-</script>
-
-
-<!-- FAQS: FIREBASE LIVE SYNC + ASK A QUESTION -->
-<script type="module">
-    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-        getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-        apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
-        authDomain: "cafaartworks-39562.firebaseapp.com",
-        projectId: "cafaartworks-39562",
-        storageBucket: "cafaartworks-39562.firebasestorage.app",
-        messagingSenderId: "211937538709",
-        appId: "1:211937538709:web:89475fe6775237b3a5e19c",
-        measurementId: "G-GSHCKE7RR3"
-    };
-
-    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    function escapeHtml(str) {
-        return String(str || "")
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;");
-    }
-
-    // Event delegation para gumana ang accordion toggle kahit sa dynamically loaded FAQs
-    const faqList = document.getElementById("faqList");
-    if (faqList) {
-        faqList.addEventListener("click", (e) => {
-            const btn = e.target.closest(".faq-question");
-            if (!btn) return;
-            const item = btn.closest(".faq-item");
-            if (!item) return;
-            item.classList.toggle("active");
-            const icon = btn.querySelector(".faq-icon");
-            if (icon) icon.textContent = item.classList.contains("active") ? "−" : "+";
-        });
-    }
-
-    // Load published FAQs mula sa Firestore
-    async function loadFaqs() {
-        if (!faqList) return;
-        try {
-            const q = query(collection(db, "faqs"), where("status", "==", "published"));
-            const snapshot = await getDocs(q);
-            const docs = snapshot.docs.map((doc) => doc.data());
-            if (docs.length === 0) return;
-
-            faqList.innerHTML = docs.map((f) => `
-                <div class="faq-item">
-                    <button class="faq-question" type="button">
-                        <span>${escapeHtml(f.question)}</span>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>${escapeHtml(f.answer)}</p>
-                    </div>
-                </div>
-            `).join("");
-        } catch (err) {
-            console.error("Error loading FAQs:", err);
-        }
-    }
-
-    // Submit student question -> saved as status: "pending"
-    const faqForm = document.getElementById("faqAskForm");
-    const faqSuccess = document.getElementById("faqSuccessMsg");
-    const faqSubmitBtn = document.getElementById("faqSubmitBtn");
-
-    if (faqForm) {
-        faqForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const question = document.getElementById("faqQuestionInput").value.trim();
-            if (!question) return;
-
-            try {
-                faqSubmitBtn.disabled = true;
-                faqSubmitBtn.textContent = "Submitting...";
-
-                await addDoc(collection(db, "faqs"), {
-                    question,
-                    answer: "",
-                    askedBy: document.getElementById("faqAskerName").value.trim() || "Anonymous Student",
-                    contactInfo: document.getElementById("faqAskerEmail").value.trim(),
-                    status: "pending",
-                    createdAt: serverTimestamp()
                 });
 
-                if (faqSuccess) faqSuccess.style.display = "block";
-                faqForm.reset();
+                if (execGrid && execCards.length > 0) execGrid.innerHTML = execCards.join("");
+                if (legGrid && legCards.length > 0) legGrid.innerHTML = legCards.join("");
+                if (othersGrid && otherCards.length > 0) othersGrid.innerHTML = otherCards.join("");
+
+                applyRepoFilter();
             } catch (err) {
-                console.error("Error submitting FAQ question:", err);
-                alert("Hindi naipadala ang tanong: " + err.message);
-            } finally {
-                faqSubmitBtn.disabled = false;
-                faqSubmitBtn.textContent = "Submit Question";
+                console.error("Error loading governance docs:", err);
+            }
+        }
+
+        document.getElementById("repoGrid")?.addEventListener("click", (e) => {
+            const viewBtn = e.target.closest(".btn-repo-view");
+            if (!viewBtn) return;
+            const modal = document.getElementById("docViewerModal");
+            const titleEl = document.getElementById("docViewerTitle");
+            const frameEl = document.getElementById("docViewerFrame");
+            if (titleEl) titleEl.textContent = viewBtn.dataset.title || "Document Preview";
+            if (frameEl) frameEl.src = viewBtn.dataset.url || "";
+            if (modal) {
+                modal.classList.add("open");
+                modal.setAttribute("aria-hidden", "false");
             }
         });
-    }
 
-    loadFaqs();
-</script>
+        document.querySelectorAll(".repo-tab").forEach((tab) => {
+            tab.addEventListener("click", () => setTimeout(applyRepoFilter, 0));
+        });
+        document.getElementById("repoSearch")?.addEventListener("input", applyRepoFilter);
+
+        loadGovernanceDocs();
+    </script>
+
+    <!-- FAQS: FIREBASE LIVE SYNC + ASK A QUESTION -->
+    <script type="module">
+        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
+            authDomain: "cafaartworks-39562.firebaseapp.com",
+            projectId: "cafaartworks-39562",
+            storageBucket: "cafaartworks-39562.firebasestorage.app",
+            messagingSenderId: "211937538709",
+            appId: "1:211937538709:web:89475fe6775237b3a5e19c",
+            measurementId: "G-GSHCKE7RR3"
+        };
+
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        const faqList = document.getElementById("faqList");
+        if (faqList) {
+            faqList.addEventListener("click", (e) => {
+                const btn = e.target.closest(".faq-question");
+                if (!btn) return;
+                const item = btn.closest(".faq-item");
+                if (!item) return;
+                item.classList.toggle("active");
+                const icon = btn.querySelector(".faq-icon");
+                if (icon) icon.textContent = item.classList.contains("active") ? "−" : "+";
+            });
+        }
+
+        async function loadFaqs() {
+            if (!faqList) return;
+            try {
+                const q = query(collection(db, "faqs"), where("status", "==", "published"));
+                const snapshot = await getDocs(q);
+                const docs = snapshot.docs.map((doc) => doc.data());
+                if (docs.length === 0) return;
+
+                faqList.innerHTML = docs.map((f) => `
+                    <div class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>${escapeHtml(f.question)}</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>${escapeHtml(f.answer)}</p>
+                        </div>
+                    </div>
+                `).join("");
+            } catch (err) {
+                console.error("Error loading FAQs:", err);
+            }
+        }
+
+        const faqForm = document.getElementById("faqAskForm");
+        const faqSuccess = document.getElementById("faqSuccessMsg");
+        const faqSubmitBtn = document.getElementById("faqSubmitBtn");
+
+        if (faqForm) {
+            faqForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const question = document.getElementById("faqQuestionInput").value.trim();
+                if (!question) return;
+
+                try {
+                    faqSubmitBtn.disabled = true;
+                    faqSubmitBtn.textContent = "Submitting...";
+
+                    await addDoc(collection(db, "faqs"), {
+                        question,
+                        answer: "",
+                        askedBy: document.getElementById("faqAskerName").value.trim() || "Anonymous Student",
+                        contactInfo: document.getElementById("faqAskerEmail").value.trim(),
+                        status: "pending",
+                        createdAt: serverTimestamp()
+                    });
+
+                    if (faqSuccess) faqSuccess.style.display = "block";
+                    faqForm.reset();
+                } catch (err) {
+                    console.error("Error submitting FAQ question:", err);
+                    alert("Hindi naipadala ang tanong: " + err.message);
+                } finally {
+                    faqSubmitBtn.disabled = false;
+                    faqSubmitBtn.textContent = "Submit Question";
+                }
+            });
+        }
+
+        loadFaqs();
+    </script>
 
 </body>
 </html>
