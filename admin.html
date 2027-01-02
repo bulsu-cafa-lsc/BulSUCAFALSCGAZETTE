@@ -14,9 +14,9 @@
         :root {
             --bg-dark: #0f0506;
             --bg-crimson: #23090b;
-            --surface: rgba(30, 14, 16, 0.72);
-            --surface-hover: rgba(44, 19, 23, 0.88);
-            --border: rgba(255, 210, 180, 0.12);
+            --surface: rgba(30, 14, 16, 0.76);
+            --surface-hover: rgba(44, 19, 23, 0.9);
+            --border: rgba(255, 210, 180, 0.1);
             --border-gold: rgba(224, 159, 62, 0.34);
             --gold: #E09F3E;
             --gold-soft: rgba(224, 159, 62, 0.16);
@@ -31,6 +31,8 @@
             --text-muted: #b7aba6;
             --radius-lg: 16px;
             --radius-md: 10px;
+            --inner-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -10px 24px rgba(0, 0, 0, 0.38);
+            --inner-shadow-deep: inset 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
         }
 
         * {
@@ -46,7 +48,6 @@
                 radial-gradient(circle at 18% 12%, rgba(163, 22, 33, 0.38), transparent 48%),
                 radial-gradient(circle at 82% 88%, rgba(224, 159, 62, 0.16), transparent 52%),
                 linear-gradient(135deg, var(--bg-crimson) 0%, #140708 55%, var(--bg-dark) 100%);
-            background-size: 100% 100%, 100% 100%, 100% 100%;
             background-attachment: fixed;
             color: var(--text-main);
             min-height: 100vh;
@@ -54,15 +55,16 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Main-Site Style Navbar */
+        /* Main-Site Style Navbar (logo only, no stacked brand text) */
         .admin-header {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(18, 16, 16, 0.94);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            background: rgba(18, 12, 13, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), inset 0 -1px 0 rgba(255, 210, 180, 0.06);
         }
 
         .header-inner {
@@ -79,19 +81,25 @@
         .brand-logo {
             display: flex;
             align-items: center;
-            gap: 12px;
             text-decoration: none;
             flex-shrink: 0;
         }
 
         .brand-logo img {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             object-fit: cover;
             border: 1.5px solid var(--border-gold);
             background: #ffffff;
             padding: 2px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .brand-logo:hover img {
+            transform: scale(1.04);
+            box-shadow: 0 6px 18px rgba(224, 159, 62, 0.25);
         }
 
         .nav-drawer {
@@ -103,33 +111,79 @@
             min-width: 0;
         }
 
-        .nav-links-wrap {
+        .nav-links-wrap.nav-clusters {
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 8px;
             flex: 1 1 auto;
             justify-content: flex-start;
             min-width: 0;
-            overflow-x: auto;
-            scrollbar-width: none;
+            overflow: visible;
             padding: 2px 4px;
         }
 
-        .nav-links-wrap::-webkit-scrollbar {
+        .nav-cluster {
+            position: relative;
+        }
+
+        .cluster-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 7px 13px;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            box-shadow: var(--inner-shadow);
+            transition: all 0.2s ease;
+        }
+
+        .cluster-btn:hover,
+        .nav-cluster.open .cluster-btn,
+        .cluster-btn.has-active {
+            border-color: var(--border-gold);
+            background: var(--gold-soft);
+            color: var(--gold);
+        }
+
+        .cluster-menu {
             display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            min-width: 195px;
+            padding: 6px;
+            border-radius: 12px;
+            background: rgba(20, 11, 13, 0.96);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-gold);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), var(--inner-shadow);
+            z-index: 150;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .nav-cluster.open .cluster-menu {
+            display: flex;
         }
 
         .tab-btn {
             background: transparent;
             border: 1px solid transparent;
             color: var(--text-muted);
-            padding: 7px 10px;
+            padding: 8px 12px;
             border-radius: 8px;
-            font-size: 0.79rem;
+            font-size: 0.83rem;
             font-weight: 500;
-            letter-spacing: -0.01em;
             cursor: pointer;
             white-space: nowrap;
+            text-align: left;
             transition: all 0.2s ease;
         }
 
@@ -143,6 +197,7 @@
             color: var(--gold);
             border-color: var(--border-gold);
             font-weight: 600;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
         .header-actions {
@@ -154,7 +209,7 @@
 
         .btn-header {
             background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             color: var(--text-main);
             padding: 7px 11px;
             border-radius: var(--radius-md);
@@ -162,6 +217,7 @@
             font-weight: 500;
             cursor: pointer;
             text-decoration: none;
+            box-shadow: var(--inner-shadow);
             transition: all 0.2s ease;
             display: inline-flex;
             align-items: center;
@@ -176,7 +232,6 @@
             background: rgba(224, 159, 62, 0.12);
         }
 
-        /* Hamburger Button (Hidden on Desktop) */
         .hamburger-btn {
             display: none;
             width: 42px;
@@ -191,12 +246,7 @@
             gap: 5px;
             cursor: pointer;
             flex-shrink: 0;
-            transition: border-color 0.2s ease, background 0.2s ease;
-        }
-
-        .hamburger-btn:hover {
-            border-color: var(--gold);
-            background: rgba(224, 159, 62, 0.12);
+            box-shadow: var(--inner-shadow);
         }
 
         .hamburger-btn span {
@@ -207,29 +257,19 @@
             transition: transform 0.25s ease, opacity 0.25s ease;
         }
 
-        .hamburger-btn.open span:nth-child(1) {
-            transform: translateY(7px) rotate(45deg);
-        }
+        .hamburger-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger-btn.open span:nth-child(2) { opacity: 0; }
+        .hamburger-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-        .hamburger-btn.open span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .hamburger-btn.open span:nth-child(3) {
-            transform: translateY(-7px) rotate(-45deg);
-        }
-
-        /* Main Container */
         .container {
             max-width: 1280px;
             margin: 26px auto 0;
             padding: 0 24px;
         }
 
-        /* Stats Row */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(6, 1fr);
             gap: 14px;
             margin-bottom: 24px;
         }
@@ -239,17 +279,17 @@
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
             padding: 18px 20px;
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             position: relative;
             overflow: hidden;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
-            transition: border-color 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34), var(--inner-shadow);
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
         .stat-card:hover {
-            border-color: var(--border-gold);
             transform: translateY(-2px);
+            border-color: rgba(255, 210, 180, 0.22);
         }
 
         .stat-card::before {
@@ -260,7 +300,7 @@
             width: 100%;
             height: 2px;
             background: linear-gradient(90deg, var(--gold), transparent);
-            opacity: 0.7;
+            opacity: 0.78;
         }
 
         .stat-card.accent-green::before { background: linear-gradient(90deg, var(--green), transparent); }
@@ -282,10 +322,8 @@
             font-weight: 700;
             color: var(--text-main);
             line-height: 1;
-            letter-spacing: -0.02em;
         }
 
-        /* Filter & Search Bar */
         .filter-bar {
             display: flex;
             align-items: center;
@@ -295,11 +333,7 @@
             margin-bottom: 22px;
         }
 
-        .pill-group {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+        .pill-group { display: flex; gap: 8px; flex-wrap: wrap; }
 
         .filter-pill {
             background: rgba(255, 255, 255, 0.04);
@@ -310,42 +344,37 @@
             font-size: 0.8rem;
             font-weight: 500;
             cursor: pointer;
+            box-shadow: var(--inner-shadow);
             transition: all 0.2s ease;
         }
 
-        .filter-pill:hover {
-            border-color: var(--border-gold);
-            color: var(--text-main);
-        }
-
+        .filter-pill:hover { border-color: var(--border-gold); color: var(--text-main); }
         .filter-pill.active {
             background: var(--amber-soft);
             border-color: var(--gold);
             color: var(--gold);
             font-weight: 600;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
         }
 
-        .search-wrap {
-            position: relative;
-            min-width: 260px;
-            flex: 0 1 320px;
-        }
+        .search-wrap { position: relative; min-width: 260px; flex: 0 1 320px; }
 
         .search-input {
             width: 100%;
             padding: 9px 14px 9px 36px;
             border-radius: 10px;
             border: 1px solid var(--border);
-            background: rgba(14, 6, 8, 0.78);
+            background: rgba(14, 6, 8, 0.8);
             color: var(--text-main);
             font-size: 0.84rem;
             outline: none;
+            box-shadow: var(--inner-shadow-deep);
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .search-input:focus {
             border-color: var(--gold);
-            box-shadow: 0 0 0 2px rgba(224, 159, 62, 0.18);
+            box-shadow: 0 0 0 2px rgba(224, 159, 62, 0.18), var(--inner-shadow-deep);
         }
 
         .search-icon {
@@ -358,17 +387,17 @@
             pointer-events: none;
         }
 
-        /* Governance Add Form */
         .doc-form-card {
             background: var(--surface);
             border: 1px solid var(--border-gold);
             border-radius: var(--radius-lg);
             padding: 20px 22px;
             margin-bottom: 24px;
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36), var(--inner-shadow);
         }
+
         .doc-form-title {
             font-size: 0.98rem;
             font-weight: 600;
@@ -379,26 +408,31 @@
             justify-content: space-between;
             gap: 10px;
         }
+
         .doc-form-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
             gap: 12px;
         }
+
         .doc-input, .doc-select, .doc-textarea {
             width: 100%;
             padding: 9px 12px;
             border-radius: 10px;
             border: 1px solid var(--border);
-            background: rgba(12, 6, 7, 0.72);
+            background: rgba(12, 6, 7, 0.78);
             color: var(--text-main);
             font-size: 0.84rem;
             outline: none;
+            box-shadow: var(--inner-shadow-deep);
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
+
         .doc-input:focus, .doc-select:focus, .doc-textarea:focus {
             border-color: var(--gold);
-            box-shadow: 0 0 0 2px rgba(224, 159, 62, 0.18);
+            box-shadow: 0 0 0 2px rgba(224, 159, 62, 0.16), var(--inner-shadow-deep);
         }
+
         .doc-form-field label {
             display: block;
             font-size: 0.72rem;
@@ -408,39 +442,36 @@
             text-transform: uppercase;
             letter-spacing: 0.04em;
         }
-        .doc-form-full {
-            grid-column: 1 / -1;
-        }
+
+        .doc-form-full { grid-column: 1 / -1; }
+
         .doc-submit-btn {
             background: linear-gradient(135deg, #b81b28, #8f121d);
-            border: 1px solid rgba(255, 160, 160, 0.22);
+            border: 1px solid rgba(255, 160, 160, 0.24);
             color: #fff;
             padding: 10px 20px;
             border-radius: 10px;
             font-size: 0.85rem;
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 6px 18px rgba(163, 22, 33, 0.35);
-            transition: opacity 0.2s ease, transform 0.15s ease;
+            box-shadow: 0 6px 16px rgba(163, 22, 33, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            transition: transform 0.15s ease, filter 0.15s ease;
         }
-        .doc-submit-btn:hover { opacity: 0.94; transform: translateY(-1px); }
-        .doc-submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+        .doc-submit-btn:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
         .status-ongoing { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(96, 165, 250, 0.35); }
         .status-completed { background: rgba(34, 197, 94, 0.92); color: #052e16; }
         .status-not-started { background: rgba(224, 159, 62, 0.92); color: #140f08; }
         .status-archived { background: rgba(255, 255, 255, 0.14); color: #e2dbd6; }
-
-        .status-published { background: rgba(34, 197, 94, 0.92); color: #052e16; }
-        .status-active { background: rgba(34, 197, 94, 0.92); color: #052e16; }
+        .status-published, .status-active { background: rgba(34, 197, 94, 0.92); color: #052e16; }
         .status-superseded { background: rgba(224, 159, 62, 0.92); color: #140f08; }
         .status-draft { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(96, 165, 250, 0.35); }
 
-        /* Cards Grid */
-        .items-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-        }
+        .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
 
         .admin-card {
             background: var(--surface);
@@ -449,15 +480,15 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34), var(--inner-shadow);
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
         .admin-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--border-gold);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+            transform: translateY(-2px);
+            border-color: rgba(224, 159, 62, 0.28);
         }
 
         .card-img-wrap {
@@ -465,16 +496,9 @@
             aspect-ratio: 16 / 10;
             background: #14090b;
             overflow: hidden;
+            box-shadow: inset 0 -16px 28px rgba(0, 0, 0, 0.42);
         }
-
-        .card-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.35s ease;
-        }
-
-        .admin-card:hover .card-img-wrap img { transform: scale(1.03); }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
 
         .status-badge {
             position: absolute;
@@ -485,8 +509,7 @@
             font-size: 0.68rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
-            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
         }
 
         .status-badge-inline {
@@ -496,7 +519,6 @@
             font-size: 0.68rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
         }
 
         .status-pending, .status-open { background: rgba(224, 159, 62, 0.92); color: #140f08; }
@@ -504,61 +526,22 @@
         .status-approved, .status-claimed, .status-resolved, .status-verified, .status-found { background: rgba(34, 197, 94, 0.92); color: #052e16; }
         .status-unclaimed, .status-urgent, .status-rejected { background: rgba(163, 22, 33, 0.94); color: #fff; }
 
-        .card-body {
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            flex: 1;
-        }
-
-        .card-tag-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .card-tag {
-            font-size: 0.68rem;
-            color: var(--gold);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            font-weight: 700;
-        }
-
-        .card-title {
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: var(--text-main);
-            line-height: 1.3;
-        }
-
-        .card-details {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            margin-top: 2px;
-        }
-
-        .card-meta {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            line-height: 1.45;
-        }
-
-        .card-meta strong { color: #e2dbd6; font-weight: 600; }
-
+        .card-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .card-tag-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .card-tag { font-size: 0.68rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+        .card-title { font-size: 1.05rem; font-weight: 600; color: var(--text-main); }
+        .card-details { display: flex; flex-direction: column; gap: 4px; }
+        .card-meta { font-size: 0.82rem; color: var(--text-muted); line-height: 1.45; }
         .card-desc {
             font-size: 0.8rem;
             color: #c8bdb7;
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(0, 0, 0, 0.22);
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 10px 12px;
-            margin-top: 4px;
             line-height: 1.5;
             white-space: pre-wrap;
+            box-shadow: var(--inner-shadow-deep);
         }
 
         .card-actions {
@@ -569,7 +552,6 @@
             flex-wrap: wrap;
             gap: 8px;
         }
-
         .action-btn {
             flex: 1;
             min-width: 85px;
@@ -579,45 +561,24 @@
             font-size: 0.78rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.18s ease;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: filter 0.15s ease, transform 0.15s ease;
         }
-
+        .action-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
         .btn-approve { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.35); color: #4ade80; }
-        .btn-approve:hover { background: var(--green); color: #052e16; }
-
         .btn-blue { background: var(--blue-soft); border-color: rgba(96, 165, 250, 0.35); color: var(--blue); }
-        .btn-blue:hover { background: var(--blue); color: #0b1526; }
-
         .btn-unclaimed { background: var(--crimson-soft); border-color: rgba(163, 22, 33, 0.55); color: #ff99a2; }
-        .btn-unclaimed:hover { background: var(--crimson); color: #fff; }
-
         .btn-pending { background: var(--amber-soft); border-color: rgba(224, 159, 62, 0.42); color: var(--gold); }
-        .btn-pending:hover { background: var(--gold); color: #111; }
+        .btn-delete { flex: 0 0 auto; background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.14); color: var(--text-muted); padding: 8px 11px; }
 
-        .btn-delete {
-            flex: 0 0 auto;
-            background: rgba(255, 255, 255, 0.04);
-            border-color: rgba(255, 255, 255, 0.14);
-            color: var(--text-muted);
-            padding: 8px 11px;
-        }
-        .btn-delete:hover {
-            background: rgba(239, 68, 68, 0.18);
-            border-color: rgba(239, 68, 68, 0.48);
-            color: #fca5a5;
-        }
-
-        /* Grouped Officer Evaluations */
         .eval-group {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
             margin-bottom: 18px;
             overflow: hidden;
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34), var(--inner-shadow);
         }
-
         .eval-group-header {
             padding: 18px 22px;
             display: flex;
@@ -625,29 +586,8 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
-            background: rgba(255, 255, 255, 0.025);
             border-bottom: 1px solid var(--border);
-            cursor: pointer;
         }
-
-        .eval-officer-info h3 {
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: var(--text-main);
-        }
-
-        .eval-officer-info span {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-
-        .eval-scores-summary {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
         .avg-pill {
             background: var(--amber-soft);
             border: 1px solid var(--border-gold);
@@ -656,38 +596,21 @@
             border-radius: 999px;
             font-size: 0.85rem;
             font-weight: 700;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
-
-        .eval-body {
-            padding: 18px 22px;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 14px;
-        }
-
+        .eval-body { padding: 18px 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
         .eval-entry {
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(0, 0, 0, 0.22);
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 14px;
             display: flex;
             flex-direction: column;
             gap: 8px;
+            box-shadow: var(--inner-shadow-deep);
         }
-
-        .eval-metrics {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .metric-chip {
-            font-size: 0.72rem;
-            background: rgba(255, 255, 255, 0.06);
-            padding: 3px 8px;
-            border-radius: 6px;
-            color: #e2dbd6;
-        }
+        .eval-metrics { display: flex; flex-wrap: wrap; gap: 6px; }
+        .metric-chip { font-size: 0.72rem; background: rgba(255, 255, 255, 0.06); padding: 3px 8px; border-radius: 6px; color: #e2dbd6; }
 
         .empty-state {
             grid-column: 1 / -1;
@@ -698,6 +621,7 @@
             border: 1px dashed rgba(224, 159, 62, 0.25);
             border-radius: var(--radius-lg);
             font-size: 0.9rem;
+            box-shadow: var(--inner-shadow-deep);
         }
 
         .toast {
@@ -713,25 +637,16 @@
             font-weight: 500;
             display: none;
             z-index: 999;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-            backdrop-filter: blur(12px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), var(--inner-shadow);
         }
 
         .panel { display: none; }
         .panel.active { display: block; }
 
-        @media (max-width: 1080px) {
-            .stats-grid { grid-template-columns: repeat(3, 1fr); }
-        }
+        @media (max-width: 1200px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
 
-        /* Hamburger Drawer on Mobile & Tablet */
         @media (max-width: 960px) {
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
-
-            .hamburger-btn {
-                display: inline-flex;
-            }
-
+            .hamburger-btn { display: inline-flex; }
             .nav-drawer {
                 display: none;
                 position: absolute;
@@ -743,58 +658,27 @@
                 gap: 10px;
                 padding: 14px 20px 18px;
                 background: rgba(18, 12, 13, 0.98);
-                backdrop-filter: blur(18px);
-                -webkit-backdrop-filter: blur(18px);
                 border-bottom: 1px solid var(--border-gold);
-                box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
                 z-index: 120;
             }
-
-            .nav-drawer.open {
-                display: flex;
-            }
-
-            .nav-links-wrap {
-                flex-direction: column;
-                align-items: stretch;
-                justify-content: flex-start;
-                overflow-x: visible;
-                gap: 6px;
-            }
-
-            .tab-btn {
-                width: 100%;
-                text-align: left;
-                padding: 11px 14px;
-                font-size: 0.9rem;
-            }
-
-            .header-actions {
-                width: 100%;
-                padding-top: 8px;
-                border-top: 1px solid var(--border);
-            }
-
-            .btn-header {
-                flex: 1;
-                padding: 10px 12px;
-            }
+            .nav-drawer.open { display: flex; }
+            .nav-links-wrap.nav-clusters { flex-direction: column; align-items: stretch; gap: 8px; }
+            .cluster-menu { position: static; display: flex; min-width: 0; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); box-shadow: none; margin-top: 6px; }
+            .tab-btn { width: 100%; padding: 11px 14px; font-size: 0.9rem; }
+            .header-actions { width: 100%; padding-top: 8px; border-top: 1px solid var(--border); }
+            .btn-header { flex: 1; padding: 10px 12px; }
         }
 
         @media (max-width: 640px) {
             .container { padding: 0 16px; margin-top: 20px; }
             .header-inner { padding: 10px 16px; }
             .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-            .stat-card { padding: 14px 16px; }
-            .stat-value { font-size: 1.5rem; }
             .search-wrap { width: 100%; flex: 1 1 100%; }
-            .items-grid { grid-template-columns: 1fr; }
-            .eval-body { grid-template-columns: 1fr; }
+            .items-grid, .eval-body { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-
     <header class="admin-header">
         <div class="header-inner">
             <a href="index.html" class="brand-logo" title="Back to Home">
@@ -802,23 +686,41 @@
             </a>
 
             <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navDrawer">
-                <span></span>
-                <span></span>
-                <span></span>
+                <span></span><span></span><span></span>
             </button>
 
             <div class="nav-drawer" id="navDrawer">
-                <nav class="nav-links-wrap" aria-label="Admin Navigation">
-                    <button type="button" class="tab-btn active" data-tab="artworksPanel">Gallery</button>
-                    <button type="button" class="tab-btn" data-tab="owlwaysPanel">OWLways</button>
-                    <button type="button" class="tab-btn" data-tab="concernsPanel">Concerns</button>
-                    <button type="button" class="tab-btn" data-tab="evalsPanel">Evaluations</button>
-                    <button type="button" class="tab-btn" data-tab="docsPanel">Files</button>
-                    <button type="button" class="tab-btn" data-tab="faqsPanel">FAQs</button>
-                    <button type="button" class="tab-btn" data-tab="donationsPanel">Donations</button>
-                    <button type="button" class="tab-btn" data-tab="calendarPanel">Calendar</button>
-                    <button type="button" class="tab-btn" data-tab="corkboardPanel">Corkboard</button>
+                <nav class="nav-links-wrap nav-clusters" aria-label="Admin Navigation">
+                    <div class="nav-cluster">
+                        <button type="button" class="cluster-btn has-active" data-cluster-toggle>Community ▾</button>
+                        <div class="cluster-menu">
+                            <button type="button" class="tab-btn active" data-tab="artworksPanel">Gallery</button>
+                            <button type="button" class="tab-btn" data-tab="corkboardPanel">Corkboard</button>
+                            <button type="button" class="tab-btn" data-tab="faqsPanel">FAQs</button>
+                        </div>
+                    </div>
+
+                    <div class="nav-cluster">
+                        <button type="button" class="cluster-btn" data-cluster-toggle>Student Services ▾</button>
+                        <div class="cluster-menu">
+                            <button type="button" class="tab-btn" data-tab="owlwaysPanel">OWLways</button>
+                            <button type="button" class="tab-btn" data-tab="concernsPanel">Concerns</button>
+                            <button type="button" class="tab-btn" data-tab="roomsPanel">Rooms</button>
+                            <button type="button" class="tab-btn" data-tab="donationsPanel">Donations</button>
+                        </div>
+                    </div>
+
+                    <div class="nav-cluster">
+                        <button type="button" class="cluster-btn" data-cluster-toggle>Governance ▾</button>
+                        <div class="cluster-menu">
+                            <button type="button" class="tab-btn" data-tab="docsPanel">Files</button>
+                            <button type="button" class="tab-btn" data-tab="evalsPanel">Evaluations</button>
+                            <button type="button" class="tab-btn" data-tab="calendarPanel">Calendar</button>
+                            <button type="button" class="tab-btn" data-tab="guidesPanel">Guides &amp; Refs</button>
+                        </div>
+                    </div>
                 </nav>
+
                 <div class="header-actions">
                     <button type="button" class="btn-header" id="refreshBtn">↻ Refresh</button>
                     <a href="index.html" class="btn-header">← Home</a>
@@ -828,28 +730,13 @@
     </header>
 
     <main class="container">
-        <!-- Summary Stats -->
         <section class="stats-grid">
-            <div class="stat-card">
-                <span class="stat-label">Pending Artworks</span>
-                <strong class="stat-value" id="statArtPending">0</strong>
-            </div>
-            <div class="stat-card accent-crimson">
-                <span class="stat-label">Unclaimed Items</span>
-                <strong class="stat-value" id="statLfUnclaimed">0</strong>
-            </div>
-            <div class="stat-card accent-blue">
-                <span class="stat-label">Open Concerns</span>
-                <strong class="stat-value" id="statConcernsOpen">0</strong>
-            </div>
-            <div class="stat-card accent-green">
-                <span class="stat-label">Officer Evaluations</span>
-                <strong class="stat-value" id="statEvalsTotal">0</strong>
-            </div>
-            <div class="stat-card">
-                <span class="stat-label">Pending Donations</span>
-                <strong class="stat-value" id="statDonationsPending">0</strong>
-            </div>
+            <div class="stat-card"><span class="stat-label">Pending Artworks</span><strong class="stat-value" id="statArtPending">0</strong></div>
+            <div class="stat-card accent-crimson"><span class="stat-label">Unclaimed Items</span><strong class="stat-value" id="statLfUnclaimed">0</strong></div>
+            <div class="stat-card accent-blue"><span class="stat-label">Open Concerns</span><strong class="stat-value" id="statConcernsOpen">0</strong></div>
+            <div class="stat-card accent-green"><span class="stat-label">Officer Evaluations</span><strong class="stat-value" id="statEvalsTotal">0</strong></div>
+            <div class="stat-card"><span class="stat-label">Pending Donations</span><strong class="stat-value" id="statDonationsPending">0</strong></div>
+            <div class="stat-card accent-blue"><span class="stat-label">Pending Room Inquiries</span><strong class="stat-value" id="statRoomsPending">0</strong></div>
         </section>
 
         <!-- PANEL 1: ART GALLERY -->
@@ -860,17 +747,12 @@
                     <button type="button" class="filter-pill" data-filter="pending">Pending</button>
                     <button type="button" class="filter-pill" data-filter="approved">Approved</button>
                 </div>
-                <div class="search-wrap">
-                    <span class="search-icon">⌕</span>
-                    <input type="text" id="artSearch" class="search-input" placeholder="Search title, artist, program...">
-                </div>
+                <div class="search-wrap"><span class="search-icon">⌕</span><input type="text" id="artSearch" class="search-input" placeholder="Search title, artist, program..."></div>
             </div>
-            <div id="artworksGrid" class="items-grid">
-                <div class="empty-state">Loading artworks...</div>
-            </div>
+            <div id="artworksGrid" class="items-grid"><div class="empty-state">Loading artworks...</div></div>
         </section>
 
-        <!-- PANEL 2: OWLWAYS FOUND (WITH SUB-TABS) -->
+        <!-- PANEL 2: OWLWAYS -->
         <section id="owlwaysPanel" class="panel">
             <div class="filter-bar" style="border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px;">
                 <div class="pill-group" id="lfSubTabs">
@@ -879,7 +761,6 @@
                     <button type="button" class="filter-pill" data-lf-view="missing">Missing Reports</button>
                 </div>
             </div>
-
             <div id="lfItemsView">
                 <div class="filter-bar">
                     <div class="pill-group" id="lfFilters">
@@ -888,16 +769,10 @@
                         <button type="button" class="filter-pill" data-filter="unclaimed">Unclaimed</button>
                         <button type="button" class="filter-pill" data-filter="claimed">Claimed</button>
                     </div>
-                    <div class="search-wrap">
-                        <span class="search-icon">⌕</span>
-                        <input type="text" id="lfSearch" class="search-input" placeholder="Search item, location, reporter...">
-                    </div>
+                    <div class="search-wrap"><span class="search-icon">⌕</span><input type="text" id="lfSearch" class="search-input" placeholder="Search item, location, reporter..."></div>
                 </div>
-                <div id="owlwaysGrid" class="items-grid">
-                    <div class="empty-state">Loading OWLways Found items...</div>
-                </div>
+                <div id="owlwaysGrid" class="items-grid"><div class="empty-state">Loading OWLways Found items...</div></div>
             </div>
-
             <div id="lfClaimsView" style="display:none;">
                 <div class="filter-bar">
                     <div class="pill-group" id="claimFilters">
@@ -906,16 +781,10 @@
                         <button type="button" class="filter-pill" data-claim-status="approved">Approved</button>
                         <button type="button" class="filter-pill" data-claim-status="rejected">Rejected</button>
                     </div>
-                    <div class="search-wrap">
-                        <span class="search-icon">⌕</span>
-                        <input type="text" id="claimSearch" class="search-input" placeholder="Search claimant, item, proof...">
-                    </div>
+                    <div class="search-wrap"><span class="search-icon">⌕</span><input type="text" id="claimSearch" class="search-input" placeholder="Search claimant, item, proof..."></div>
                 </div>
-                <div id="claimsGrid" class="items-grid">
-                    <div class="empty-state">Loading claim requests...</div>
-                </div>
+                <div id="claimsGrid" class="items-grid"><div class="empty-state">Loading claim requests...</div></div>
             </div>
-
             <div id="lfMissingView" style="display:none;">
                 <div class="filter-bar">
                     <div class="pill-group" id="missingFilters">
@@ -923,18 +792,13 @@
                         <button type="button" class="filter-pill" data-missing-status="open">Open</button>
                         <button type="button" class="filter-pill" data-missing-status="found">Found</button>
                     </div>
-                    <div class="search-wrap">
-                        <span class="search-icon">⌕</span>
-                        <input type="text" id="missingSearch" class="search-input" placeholder="Search missing item, student, location...">
-                    </div>
+                    <div class="search-wrap"><span class="search-icon">⌕</span><input type="text" id="missingSearch" class="search-input" placeholder="Search missing item, student, location..."></div>
                 </div>
-                <div id="missingGrid" class="items-grid">
-                    <div class="empty-state">Loading missing reports...</div>
-                </div>
+                <div id="missingGrid" class="items-grid"><div class="empty-state">Loading missing reports...</div></div>
             </div>
         </section>
 
-        <!-- PANEL 3: STUDENT CONCERNS -->
+        <!-- PANEL 3: CONCERNS -->
         <section id="concernsPanel" class="panel">
             <div class="filter-bar">
                 <div class="pill-group" id="concernFilters">
@@ -943,17 +807,12 @@
                     <button type="button" class="filter-pill" data-filter="in-progress">In Progress</button>
                     <button type="button" class="filter-pill" data-filter="resolved">Resolved</button>
                 </div>
-                <div class="search-wrap">
-                    <span class="search-icon">⌕</span>
-                    <input type="text" id="concernSearch" class="search-input" placeholder="Search category, location, message...">
-                </div>
+                <div class="search-wrap"><span class="search-icon">⌕</span><input type="text" id="concernSearch" class="search-input" placeholder="Search category, location, message..."></div>
             </div>
-            <div id="concernsGrid" class="items-grid">
-                <div class="empty-state">Loading student concerns...</div>
-            </div>
+            <div id="concernsGrid" class="items-grid"><div class="empty-state">Loading student concerns...</div></div>
         </section>
 
-        <!-- PANEL 4: OFFICER EVALUATIONS (GROUPED BY OFFICER) -->
+        <!-- PANEL 4: EVALUATIONS -->
         <section id="evalsPanel" class="panel">
             <div class="doc-form-card" style="margin-bottom: 18px;">
                 <div class="doc-form-title">
@@ -961,18 +820,9 @@
                     <span id="evalWindowBadge" class="status-badge-inline status-pending">Closed</span>
                 </div>
                 <form id="evalConfigForm" class="doc-form-grid">
-                    <div class="doc-form-field">
-                        <label for="evalTermInput">Semester / Term Label *</label>
-                        <input type="text" id="evalTermInput" class="doc-input" value="AY 2026–2027 • End of Semester" required>
-                    </div>
-                    <div class="doc-form-field">
-                        <label for="evalStartDate">Open Date (Start of Sem-End)</label>
-                        <input type="date" id="evalStartDate" class="doc-input">
-                    </div>
-                    <div class="doc-form-field">
-                        <label for="evalEndDate">Close Date (End of Sem-End)</label>
-                        <input type="date" id="evalEndDate" class="doc-input">
-                    </div>
+                    <div class="doc-form-field"><label for="evalTermInput">Semester / Term Label *</label><input type="text" id="evalTermInput" class="doc-input" value="AY 2026–2027 • End of Semester" required></div>
+                    <div class="doc-form-field"><label for="evalStartDate">Open Date</label><input type="date" id="evalStartDate" class="doc-input"></div>
+                    <div class="doc-form-field"><label for="evalEndDate">Close Date</label><input type="date" id="evalEndDate" class="doc-input"></div>
                     <div class="doc-form-field">
                         <label for="evalIsOpenSelect">Portal Status *</label>
                         <select id="evalIsOpenSelect" class="doc-select">
@@ -980,7 +830,7 @@
                             <option value="true">Open for Evaluation</option>
                         </select>
                     </div>
-                    <div class="doc-form-field doc-form-full" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:4px;">
+                    <div class="doc-form-field doc-form-full" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                         <span id="evalReceiptCount" class="card-meta">Recorded 1-time receipts: 0</span>
                         <div style="display:flex; gap:8px; flex-wrap:wrap;">
                             <button type="button" id="clearEvalReceiptsBtn" class="action-btn btn-delete">Reset Receipts</button>
@@ -989,36 +839,20 @@
                     </div>
                 </form>
             </div>
-
             <div class="filter-bar">
-                <div class="pill-group">
-                    <span style="font-size:0.84rem; color:var(--text-muted);">Grouped automatically by LSC Officer with average ratings</span>
-                </div>
-                <div class="search-wrap">
-                    <span class="search-icon">⌕</span>
-                    <input type="text" id="evalSearch" class="search-input" placeholder="Search officer name or comment...">
-                </div>
+                <div class="pill-group"><span style="font-size:0.84rem; color:var(--text-muted);">Grouped automatically by LSC Officer with average ratings</span></div>
+                <div class="search-wrap"><span class="search-icon">⌕</span><input type="text" id="evalSearch" class="search-input" placeholder="Search officer name or comment..."></div>
             </div>
-            <div id="evalsContainer">
-                <div class="empty-state">Loading officer evaluations...</div>
-            </div>
+            <div id="evalsContainer"><div class="empty-state">Loading officer evaluations...</div></div>
         </section>
 
-        <!-- PANEL 5: LSC GOVERNANCE FILES -->
+        <!-- PANEL 5: FILES -->
         <section id="docsPanel" class="panel">
             <div class="doc-form-card">
-                <div class="doc-form-title">
-                    <span>+ Add New LSC File (Memorandum, Resolution, IGP, Ordinance)</span>
-                </div>
+                <div class="doc-form-title"><span>+ Add New LSC File (Memorandum, Resolution, IGP, Ordinance)</span></div>
                 <form id="govDocForm" class="doc-form-grid">
-                    <div class="doc-form-field">
-                        <label for="docCode">Document Code *</label>
-                        <input type="text" id="docCode" class="doc-input" placeholder="e.g. MEMO NO. 2026-002" required>
-                    </div>
-                    <div class="doc-form-field">
-                        <label for="docTitle">Document / Project Title *</label>
-                        <input type="text" id="docTitle" class="doc-input" placeholder="e.g. Official CAFA Merch Batch 2" required>
-                    </div>
+                    <div class="doc-form-field"><label for="docCode">Document Code *</label><input type="text" id="docCode" class="doc-input" required></div>
+                    <div class="doc-form-field"><label for="docTitle">Document / Project Title *</label><input type="text" id="docTitle" class="doc-input" required></div>
                     <div class="doc-form-field">
                         <label for="docCategory">Category *</label>
                         <select id="docCategory" class="doc-select" required>
@@ -1037,24 +871,10 @@
                             <option value="Whole Council">Whole Council</option>
                         </select>
                     </div>
-                    <div class="doc-form-field">
-                        <label for="docStatus">Status *</label>
-                        <select id="docStatus" class="doc-select" required>
-                            <option value="active">Active / In Effect</option>
-                            <option value="draft">Draft</option>
-                            <option value="superseded">Superseded</option>
-                            <option value="archived">Archived</option>
-                        </select>
-                    </div>
-                    <div class="doc-form-field">
-                        <label for="docLink">Google Drive / Doc Link (Optional)</label>
-                        <input type="url" id="docLink" class="doc-input" placeholder="https://docs.google.com/...">
-                    </div>
-                    <div class="doc-form-field doc-form-full">
-                        <label for="docDesc">Short Description / Notes *</label>
-                        <textarea id="docDesc" class="doc-textarea" rows="2" placeholder="Brief summary, purpose, or updates..." required></textarea>
-                    </div>
-                    <div class="doc-form-field doc-form-full" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:4px;">
+                    <div class="doc-form-field"><label for="docStatus">Status *</label><select id="docStatus" class="doc-select" required></select></div>
+                    <div class="doc-form-field"><label for="docLink">Google Drive / Doc Link (Optional)</label><input type="url" id="docLink" class="doc-input"></div>
+                    <div class="doc-form-field doc-form-full"><label for="docDesc">Short Description / Notes *</label><textarea id="docDesc" class="doc-textarea" rows="2" required></textarea></div>
+                    <div class="doc-form-field doc-form-full" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
                         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                             <label for="docFile" style="margin:0; cursor:pointer; color:var(--gold); font-size:0.78rem; text-transform:none;">Or upload PDF/Image file (Optional):</label>
                             <input type="file" id="docFile" accept=".pdf,image/*" style="color:var(--text-muted); font-size:0.78rem;">
@@ -1063,7 +883,6 @@
                     </div>
                 </form>
             </div>
-
             <div class="filter-bar">
                 <div class="pill-group" id="docCatFilters">
                     <button type="button" class="filter-pill active" data-doc-cat="all">All Types</button>
@@ -1080,53 +899,30 @@
                     <button type="button" class="filter-pill" data-doc-status="not-started">Not Started</button>
                     <button type="button" class="filter-pill" data-doc-status="superseded">Superseded</button>
                 </div>
-                <div class="search-wrap">
-                    <span class="search-icon">⌕</span>
-                    <input type="text" id="docSearch" class="search-input" placeholder="Search code, title, branch...">
-                </div>
+                <div class="search-wrap"><span class="search-icon">⌕</span><input type="text" id="docSearch" class="search-input" placeholder="Search code, title, branch..."></div>
             </div>
-
-            <div id="docsGrid" class="items-grid">
-                <div class="empty-state">Loading LSC files...</div>
-            </div>
+            <div id="docsGrid" class="items-grid"><div class="empty-state">Loading LSC files...</div></div>
         </section>
 
-        <!-- PANEL 6: FAQs MANAGER -->
+        <!-- PANEL 6: FAQs -->
         <section id="faqsPanel" class="panel">
             <div class="doc-form-card">
-                <div class="doc-form-title">
-                    <span>+ Add New Published FAQ</span>
-                </div>
+                <div class="doc-form-title"><span>+ Add New Published FAQ</span></div>
                 <form id="faqAdminForm" class="doc-form-grid">
-                    <div class="doc-form-field doc-form-full">
-                        <label for="adminFaqQuestion">Question *</label>
-                        <input type="text" id="adminFaqQuestion" class="doc-input" placeholder="e.g. How do I request a certificate of participation?" required>
-                    </div>
-                    <div class="doc-form-field doc-form-full">
-                        <label for="adminFaqAnswer">Answer *</label>
-                        <textarea id="adminFaqAnswer" class="doc-textarea" rows="3" placeholder="Write a clear, helpful answer..." required></textarea>
-                    </div>
-                    <div class="doc-form-field doc-form-full" style="display:flex; justify-content:flex-end; margin-top:4px;">
-                        <button type="submit" id="adminFaqSubmitBtn" class="doc-submit-btn">Publish FAQ</button>
-                    </div>
+                    <div class="doc-form-field doc-form-full"><label for="adminFaqQuestion">Question *</label><input type="text" id="adminFaqQuestion" class="doc-input" required></div>
+                    <div class="doc-form-field doc-form-full"><label for="adminFaqAnswer">Answer *</label><textarea id="adminFaqAnswer" class="doc-textarea" rows="3" required></textarea></div>
+                    <div class="doc-form-field doc-form-full" style="display:flex; justify-content:flex-end;"><button type="submit" id="adminFaqSubmitBtn" class="doc-submit-btn">Publish FAQ</button></div>
                 </form>
             </div>
-
             <div class="filter-bar">
                 <div class="pill-group" id="faqFilters">
                     <button type="button" class="filter-pill active" data-faq-status="all">All</button>
                     <button type="button" class="filter-pill" data-faq-status="pending">Pending Questions</button>
                     <button type="button" class="filter-pill" data-faq-status="published">Published</button>
                 </div>
-                <div class="search-wrap">
-                    <span class="search-icon">⌕</span>
-                    <input type="text" id="faqSearch" class="search-input" placeholder="Search question or answer...">
-                </div>
+                <div class="search-wrap"><span class="search-icon">⌕</span><input type="text" id="faqSearch" class="search-input" placeholder="Search question or answer..."></div>
             </div>
-
-            <div id="faqsGrid" class="items-grid">
-                <div class="empty-state">Loading FAQs...</div>
-            </div>
+            <div id="faqsGrid" class="items-grid"><div class="empty-state">Loading FAQs...</div></div>
         </section>
 
         <!-- PANEL 7: DONATIONS -->
@@ -1138,35 +934,19 @@
                     <button type="button" class="filter-pill" data-filter="verified">Verified</button>
                     <button type="button" class="filter-pill" data-filter="rejected">Rejected</button>
                 </div>
-                <div class="search-wrap">
-                    <span class="search-icon">⌕</span>
-                    <input type="text" id="donationSearch" class="search-input" placeholder="Search donor, channel, reference no...">
-                </div>
+                <div class="search-wrap"><span class="search-icon">⌕</span><input type="text" id="donationSearch" class="search-input" placeholder="Search donor, channel, reference no..."></div>
             </div>
-            <div id="donationsGrid" class="items-grid">
-                <div class="empty-state">Loading donations...</div>
-            </div>
+            <div id="donationsGrid" class="items-grid"><div class="empty-state">Loading donations...</div></div>
         </section>
 
-        <!-- PANEL 8: CALENDAR / UPCOMING EVENTS -->
+        <!-- PANEL 8: CALENDAR -->
         <section id="calendarPanel" class="panel">
             <div class="doc-form-card">
-                <div class="doc-form-title">
-                    <span>+ Add Upcoming Event / Date</span>
-                </div>
+                <div class="doc-form-title"><span>+ Add Upcoming Event / Date</span></div>
                 <form id="calendarEventForm" class="doc-form-grid">
-                    <div class="doc-form-field">
-                        <label for="evTitle">Event Title *</label>
-                        <input type="text" id="evTitle" class="doc-input" placeholder="e.g. Nocturne: An Ode to Art, Life, and Unity" required>
-                    </div>
-                    <div class="doc-form-field">
-                        <label for="evDate">Date *</label>
-                        <input type="date" id="evDate" class="doc-input" required>
-                    </div>
-                    <div class="doc-form-field">
-                        <label for="evTime">Time (Optional)</label>
-                        <input type="text" id="evTime" class="doc-input" placeholder="e.g. 9:00 AM - 5:00 PM">
-                    </div>
+                    <div class="doc-form-field"><label for="evTitle">Event Title *</label><input type="text" id="evTitle" class="doc-input" required></div>
+                    <div class="doc-form-field"><label for="evDate">Date *</label><input type="date" id="evDate" class="doc-input" required></div>
+                    <div class="doc-form-field"><label for="evTime">Time</label><input type="text" id="evTime" class="doc-input"></div>
                     <div class="doc-form-field">
                         <label for="evScope">Scope *</label>
                         <select id="evScope" class="doc-select" required>
@@ -1174,10 +954,7 @@
                             <option value="University">University (BulSU)</option>
                         </select>
                     </div>
-                    <div class="doc-form-field">
-                        <label for="evVenue">Venue / Location (Optional)</label>
-                        <input type="text" id="evVenue" class="doc-input" placeholder="e.g. Federizo Hall">
-                    </div>
+                    <div class="doc-form-field"><label for="evVenue">Venue / Location</label><input type="text" id="evVenue" class="doc-input"></div>
                     <div class="doc-form-field">
                         <label for="evStatus">Status *</label>
                         <select id="evStatus" class="doc-select" required>
@@ -1186,47 +963,129 @@
                             <option value="completed">Completed</option>
                         </select>
                     </div>
-                    <div class="doc-form-field doc-form-full">
-                        <label for="evDesc">Details / Notes</label>
-                        <textarea id="evDesc" class="doc-textarea" rows="2" placeholder="Short description, dress code, or reminders..."></textarea>
-                    </div>
-                    <div class="doc-form-field doc-form-full" style="display:flex; justify-content:flex-end; margin-top:4px;">
-                        <button type="submit" id="evSubmitBtn" class="doc-submit-btn">Save Event</button>
-                    </div>
+                    <div class="doc-form-field doc-form-full"><label for="evDesc">Details / Notes</label><textarea id="evDesc" class="doc-textarea" rows="2"></textarea></div>
+                    <div class="doc-form-field doc-form-full" style="display:flex; justify-content:flex-end;"><button type="submit" id="evSubmitBtn" class="doc-submit-btn">Save Event</button></div>
                 </form>
             </div>
-
             <div class="filter-bar">
                 <div class="pill-group" id="evFilters">
                     <button type="button" class="filter-pill active" data-ev-scope="all">All</button>
                     <button type="button" class="filter-pill" data-ev-scope="college">College (CAFA)</button>
                     <button type="button" class="filter-pill" data-ev-scope="university">University (BulSU)</button>
                 </div>
-                <div class="search-wrap">
-                    <span class="search-icon">⌕</span>
-                    <input type="text" id="evSearch" class="search-input" placeholder="Search event, venue, details...">
-                </div>
+                <div class="search-wrap"><span class="search-icon">⌕</span><input type="text" id="evSearch" class="search-input" placeholder="Search event, venue, details..."></div>
             </div>
-
-            <div id="calendarGrid" class="items-grid">
-                <div class="empty-state">Loading calendar events...</div>
-            </div>
+            <div id="calendarGrid" class="items-grid"><div class="empty-state">Loading calendar events...</div></div>
         </section>
 
-        <!-- PANEL 9: CORKBOARD MODERATION -->
+        <!-- PANEL 8.5: GUIDES & REFS -->
+        <section id="guidesPanel" class="panel">
+            <div class="doc-form-card">
+                <div class="doc-form-title"><span>+ Add Enrollment Guide / Thesis &amp; Plate Resource</span></div>
+                <form id="resourceItemForm" class="doc-form-grid">
+                    <div class="doc-form-field"><label for="resTitle">Title *</label><input type="text" id="resTitle" class="doc-input" required></div>
+                    <div class="doc-form-field">
+                        <label for="resType">Section / Type *</label>
+                        <select id="resType" class="doc-select" required>
+                            <option value="enrollment">Enrollment &amp; Curriculum Guide</option>
+                            <option value="thesis">Thesis &amp; Plate Resource</option>
+                        </select>
+                    </div>
+                    <div class="doc-form-field"><label for="resCategory">Tag / Category *</label><input type="text" id="resCategory" class="doc-input" required></div>
+                    <div class="doc-form-field">
+                        <label for="resProgram">Program / Audience</label>
+                        <select id="resProgram" class="doc-select">
+                            <option value="All CAFA">All CAFA</option>
+                            <option value="BS Architecture">BS Architecture</option>
+                            <option value="Bachelor of Fine Arts">Bachelor of Fine Arts</option>
+                            <option value="BS Landscape Architecture">BS Landscape Architecture</option>
+                        </select>
+                    </div>
+                    <div class="doc-form-field doc-form-full"><label for="resLink">Google Drive / File Link</label><input type="url" id="resLink" class="doc-input"></div>
+                    <div class="doc-form-field doc-form-full"><label for="resDesc">Short Description *</label><textarea id="resDesc" class="doc-textarea" rows="2" required></textarea></div>
+                    <div class="doc-form-field doc-form-full" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <label for="resFile" style="margin:0; cursor:pointer; color:var(--gold); font-size:0.78rem; text-transform:none;">Or upload PDF/Image file (Optional):</label>
+                            <input type="file" id="resFile" accept=".pdf,image/*" style="color:var(--text-muted); font-size:0.78rem;">
+                        </div>
+                        <button type="submit" id="resSubmitBtn" class="doc-submit-btn">Save Resource</button>
+                    </div>
+                </form>
+            </div>
+            <div class="filter-bar">
+                <div class="pill-group" id="resTypeFilters">
+                    <button type="button" class="filter-pill active" data-res-type="all">All</button>
+                    <button type="button" class="filter-pill" data-res-type="enrollment">Enrollment &amp; Guides</button>
+                    <button type="button" class="filter-pill" data-res-type="thesis">Thesis &amp; Plates</button>
+                </div>
+                <div class="search-wrap"><span class="search-icon">⌕</span><input type="text" id="resSearch" class="search-input" placeholder="Search title, category, program..."></div>
+            </div>
+            <div id="resourcesAdminGrid" class="items-grid"><div class="empty-state">Loading guides and resources...</div></div>
+        </section>
+
+        <!-- PANEL 9: CORKBOARD -->
         <section id="corkboardPanel" class="panel">
-            <div class="admin-card" id="corkboard-admin-section" style="padding: 20px;">
+            <div class="admin-card" style="padding: 20px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
                     <div>
                         <h2 style="margin: 0;">Corkboard Moderation</h2>
-                        <p style="margin: 0.25rem 0 0; opacity: 0.75; font-size: 0.9rem;">
-                            View or remove sticky notes, polaroids, and receipt notes pinned by students.
-                        </p>
+                        <p style="margin: 0.25rem 0 0; opacity: 0.75; font-size: 0.9rem;">View or remove sticky notes, polaroids, and receipt notes pinned by students.</p>
                     </div>
                     <button type="button" class="btn-header" id="refreshCorkboardBtn">↻ Refresh</button>
                 </div>
-
                 <div id="adminCorkboardList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem;"></div>
+            </div>
+        </section>
+
+        <!-- PANEL 10: ROOMS -->
+        <section id="roomsPanel" class="panel">
+            <div class="filter-bar" style="border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px;">
+                <div class="pill-group" id="roomAdminSubTabs">
+                    <button type="button" class="filter-pill active" data-room-view="logs">Room Logs</button>
+                    <button type="button" class="filter-pill" data-room-view="inquiries">Reservation Inquiries</button>
+                </div>
+            </div>
+            <div id="roomLogsAdminView">
+                <div class="doc-form-card">
+                    <div class="doc-form-title"><span>+ Add New Room / Facility Log</span></div>
+                    <form id="roomLogForm" class="doc-form-grid">
+                        <div class="doc-form-field"><label for="rlName">Room / Studio Name *</label><input type="text" id="rlName" class="doc-input" required></div>
+                        <div class="doc-form-field"><label for="rlLocation">Building &amp; Floor *</label><input type="text" id="rlLocation" class="doc-input" required></div>
+                        <div class="doc-form-field"><label for="rlCategory">Type / Tag *</label><input type="text" id="rlCategory" class="doc-input" required></div>
+                        <div class="doc-form-field">
+                            <label for="rlStatus">Current Status *</label>
+                            <select id="rlStatus" class="doc-select" required>
+                                <option value="available">Available</option>
+                                <option value="reserved">Reserved</option>
+                                <option value="maintenance">Maintenance</option>
+                            </select>
+                        </div>
+                        <div class="doc-form-field doc-form-full"><label for="rlNote">Schedule / Status Note *</label><input type="text" id="rlNote" class="doc-input" required></div>
+                        <div class="doc-form-field doc-form-full" style="display:flex; justify-content:flex-end;"><button type="submit" id="rlSubmitBtn" class="doc-submit-btn">Save Room</button></div>
+                    </form>
+                </div>
+                <div class="filter-bar">
+                    <div class="pill-group" id="roomLogFilters">
+                        <button type="button" class="filter-pill active" data-rl-status="all">All</button>
+                        <button type="button" class="filter-pill" data-rl-status="available">Available</button>
+                        <button type="button" class="filter-pill" data-rl-status="reserved">Reserved</button>
+                        <button type="button" class="filter-pill" data-rl-status="maintenance">Maintenance</button>
+                    </div>
+                    <div class="search-wrap"><span class="search-icon">⌕</span><input type="text" id="rlSearch" class="search-input" placeholder="Search room, building, tag..."></div>
+                </div>
+                <div id="adminRoomLogsGrid" class="items-grid"><div class="empty-state">Loading room logs...</div></div>
+            </div>
+            <div id="roomInquiriesAdminView" style="display:none;">
+                <div class="filter-bar">
+                    <div class="pill-group" id="roomInqFilters">
+                        <button type="button" class="filter-pill active" data-ri-status="all">All</button>
+                        <button type="button" class="filter-pill" data-ri-status="pending">Pending</button>
+                        <button type="button" class="filter-pill" data-ri-status="approved">Approved</button>
+                        <button type="button" class="filter-pill" data-ri-status="rejected">Rejected</button>
+                    </div>
+                    <div class="search-wrap"><span class="search-icon">⌕</span><input type="text" id="riSearch" class="search-input" placeholder="Search student, org, room..."></div>
+                </div>
+                <div id="adminRoomInquiriesGrid" class="items-grid"><div class="empty-state">Loading reservation inquiries...</div></div>
             </div>
         </section>
     </main>
@@ -1236,7 +1095,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
-            getFirestore, collection, getDocs, getDoc, setDoc, addDoc, doc, updateDoc, deleteDoc, serverTimestamp
+            getFirestore, collection, getDocs, getDoc, setDoc, addDoc, doc, updateDoc, deleteDoc, serverTimestamp, onSnapshot
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -1252,1110 +1111,389 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        let artworks = [];
-        let lostItems = [];
-        let claimRequests = [];
-        let missingReports = [];
-        let concerns = [];
-        let evaluations = [];
-        let evalReceipts = [];
-        let evalConfig = {
-            isOpen: false,
-            termLabel: "AY 2026–2027 • End of Semester",
-            startDate: "",
-            endDate: ""
+        let artworks = [], lostItems = [], claimRequests = [], missingReports = [], concerns = [], evaluations = [], evalReceipts = [];
+        let evalConfig = { isOpen: false, termLabel: "AY 2026–2027 • End of Semester", startDate: "", endDate: "" };
+        let govDocs = [], faqs = [], donations = [], calendarEvents = [], academicResources = [];
+        let roomLogs = [], roomInquiries = [];
+
+        let faqStatusFilter = "all", docCatFilter = "all", docStatusFilter = "all", artFilter = "all", lfFilter = "all";
+        let claimFilter = "all", missingFilter = "all", concernFilter = "all", donationFilter = "all", evScopeFilter = "all", resTypeFilter = "all";
+        let rlStatusFilter = "all", riStatusFilter = "all";
+
+        const CLOUD_NAME = "iniqxct3", UPLOAD_PRESET = "iniqxct3", CORKBOARD_KEY = "cafa_corkboard_items_v1";
+
+        const escapeHtml = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+        const safeUrl = (u, fb = "") => {
+            const r = String(u ?? "").trim();
+            return (!r) ? fb : (/^(https?:\/\/|\/|\.\/|\.\.\/|data:image\/(png|jpe?g|webp|gif);base64,)/i.test(r) ? r : fb);
         };
-        let govDocs = [];
-        let faqs = [];
-        let donations = [];
-        let calendarEvents = [];
-
-        let faqStatusFilter = "all";
-        let docCatFilter = "all";
-        let docStatusFilter = "all";
-        let artFilter = "all";
-        let lfFilter = "all";
-        let claimFilter = "all";
-        let missingFilter = "all";
-        let concernFilter = "all";
-        let donationFilter = "all";
-        let evScopeFilter = "all";
-
-        const CLOUD_NAME = "iniqxct3";
-        const UPLOAD_PRESET = "iniqxct3";
-
-        function escapeHtml(str) {
-            return String(str ?? "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#39;");
-        }
-
-        function safeUrl(url, fallback = "") {
-            const raw = String(url ?? "").trim();
-            if (!raw) return fallback;
-            if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(raw)) return raw;
-            if (/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(raw)) return raw;
-            return fallback;
-        }
 
         const toast = document.getElementById("toast");
         let toastTimer = null;
         function showToast(msg) {
             toast.textContent = msg;
             toast.style.display = "block";
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => { toast.style.display = "none"; }, 2400);
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.style.display = "none"; }, 2600);
         }
 
-        // --- HAMBURGER DRAWER & TAB SWITCHING ---
+        // Navbar clusters + drawer
         const hamburgerBtn = document.getElementById("hamburgerBtn");
         const navDrawer = document.getElementById("navDrawer");
-
-        function setDrawerOpen(isOpen) {
-            if (!hamburgerBtn || !navDrawer) return;
-            navDrawer.classList.toggle("open", isOpen);
-            hamburgerBtn.classList.toggle("open", isOpen);
-            hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
-        }
-
-        hamburgerBtn?.addEventListener("click", () => {
-            const nextState = !navDrawer.classList.contains("open");
-            setDrawerOpen(nextState);
-        });
-
-        function activateTab(tabId) {
+        const setDrawerOpen = (open) => {
+            navDrawer?.classList.toggle("open", open);
+            hamburgerBtn?.classList.toggle("open", open);
+            hamburgerBtn?.setAttribute("aria-expanded", String(open));
+        };
+        const syncActiveCluster = () => {
+            document.querySelectorAll(".nav-cluster").forEach((cluster) => {
+                cluster.querySelector(".cluster-btn")?.classList.toggle("has-active", Boolean(cluster.querySelector(".tab-btn.active")));
+            });
+        };
+        const activateTab = (tabId) => {
             document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
             document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === tabId));
+            document.querySelectorAll(".nav-cluster").forEach((c) => c.classList.remove("open"));
+            syncActiveCluster();
             setDrawerOpen(false);
-        }
+        };
 
-        document.querySelectorAll(".tab-btn").forEach((btn) => {
-            btn.addEventListener("click", () => activateTab(btn.dataset.tab));
-        });
-
-        document.addEventListener("click", (e) => {
-            if (window.innerWidth <= 960 && navDrawer?.classList.contains("open")) {
-                if (!e.target.closest(".admin-header")) {
-                    setDrawerOpen(false);
-                }
-            }
-        });
-
-        // --- SUB-TAB SWITCHER FOR OWLWAYS FOUND ---
-        document.querySelectorAll("#lfSubTabs .filter-pill").forEach((btn) => {
-            btn.addEventListener("click", () => {
-                document.querySelectorAll("#lfSubTabs .filter-pill").forEach((b) => b.classList.remove("active"));
-                btn.classList.add("active");
-                const view = btn.dataset.lfView;
-                document.getElementById("lfItemsView").style.display = view === "items" ? "block" : "none";
-                document.getElementById("lfClaimsView").style.display = view === "claims" ? "block" : "none";
-                document.getElementById("lfMissingView").style.display = view === "missing" ? "block" : "none";
+        hamburgerBtn?.addEventListener("click", () => setDrawerOpen(!navDrawer.classList.contains("open")));
+        document.querySelectorAll("[data-cluster-toggle]").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const cluster = btn.closest(".nav-cluster");
+                const willOpen = !cluster.classList.contains("open");
+                document.querySelectorAll(".nav-cluster").forEach((c) => c.classList.remove("open"));
+                cluster.classList.toggle("open", willOpen);
             });
         });
+        document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => activateTab(btn.dataset.tab)));
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".nav-cluster")) document.querySelectorAll(".nav-cluster").forEach((c) => c.classList.remove("open"));
+            if (window.innerWidth <= 960 && navDrawer?.classList.contains("open") && !e.target.closest(".admin-header")) setDrawerOpen(false);
+        });
 
-        // --- UPDATE STATS ---
         function updateStats() {
             document.getElementById("statArtPending").textContent = artworks.filter(a => (a.status || "pending") === "pending").length;
             document.getElementById("statLfUnclaimed").textContent = lostItems.filter(i => (i.status || "pending") === "unclaimed").length;
             document.getElementById("statConcernsOpen").textContent = concerns.filter(c => (c.status || "open") !== "resolved").length;
             document.getElementById("statEvalsTotal").textContent = evaluations.length;
             const donStat = document.getElementById("statDonationsPending");
-            if (donStat) {
-                donStat.textContent = donations.filter(d => (d.status || "pending") === "pending").length;
-            }
+            if (donStat) donStat.textContent = donations.filter(d => (d.status || "pending") === "pending").length;
+            const roomStat = document.getElementById("statRoomsPending");
+            if (roomStat) roomStat.textContent = roomInquiries.filter(r => (r.status || "pending") === "pending").length;
         }
 
-        // --- EVALUATION CONFIG & 1-TIME RECEIPTS ---
-        function renderEvalConfigUI() {
+        function syncEvalConfigForm() {
             const termEl = document.getElementById("evalTermInput");
             const startEl = document.getElementById("evalStartDate");
             const endEl = document.getElementById("evalEndDate");
-            const statusEl = document.getElementById("evalIsOpenSelect");
+            const openEl = document.getElementById("evalIsOpenSelect");
             const badgeEl = document.getElementById("evalWindowBadge");
-            const countEl = document.getElementById("evalReceiptCount");
-
             if (termEl) termEl.value = evalConfig.termLabel || "AY 2026–2027 • End of Semester";
             if (startEl) startEl.value = evalConfig.startDate || "";
             if (endEl) endEl.value = evalConfig.endDate || "";
-            if (statusEl) statusEl.value = String(Boolean(evalConfig.isOpen));
-            if (countEl) countEl.textContent = `Recorded 1-time receipts: ${evalReceipts.length}`;
+            if (openEl) openEl.value = String(Boolean(evalConfig.isOpen));
             if (badgeEl) {
                 badgeEl.textContent = evalConfig.isOpen ? "Open" : "Closed";
                 badgeEl.className = `status-badge-inline ${evalConfig.isOpen ? "status-approved" : "status-pending"}`;
             }
         }
 
-        async function loadEvalConfigAndReceipts() {
-            const [cfgSnap, recSnap] = await Promise.all([
-                getDoc(doc(db, "site_settings", "evaluation_config")),
-                getDocs(collection(db, "evaluation_receipts"))
-            ]);
-            if (cfgSnap.exists()) {
-                evalConfig = { ...evalConfig, ...cfgSnap.data() };
-            }
-            evalReceipts = recSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-            renderEvalConfigUI();
-        }
-
-        document.getElementById("evalConfigForm")?.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById("saveEvalConfigBtn");
-            try {
-                if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
-                evalConfig = {
-                    termLabel: document.getElementById("evalTermInput").value.trim() || "End of Semester",
-                    startDate: document.getElementById("evalStartDate").value || "",
-                    endDate: document.getElementById("evalEndDate").value || "",
-                    isOpen: document.getElementById("evalIsOpenSelect").value === "true",
-                    updatedAt: serverTimestamp()
-                };
-                await setDoc(doc(db, "site_settings", "evaluation_config"), evalConfig, { merge: true });
-                renderEvalConfigUI();
-                showToast("Evaluation window saved!");
-            } catch (err) {
-                console.error(err);
-                showToast("Save failed: " + err.message);
-            } finally {
-                if (btn) { btn.disabled = false; btn.textContent = "Save Window Settings"; }
-            }
-        });
-
-        document.getElementById("clearEvalReceiptsBtn")?.addEventListener("click", async () => {
-            if (!confirm("I-reset lahat ng 1-time evaluation receipts para makaboto ulit sa bagong term?")) return;
-            try {
-                const snap = await getDocs(collection(db, "evaluation_receipts"));
-                await Promise.all(snap.docs.map((d) => deleteDoc(doc(db, "evaluation_receipts", d.id))));
-                evalReceipts = [];
-                renderEvalConfigUI();
-                showToast("Evaluation receipts reset!");
-            } catch (err) {
-                console.error(err);
-                showToast("Reset failed: " + err.message);
-            }
-        });
-
-        // --- RENDER ARTWORKS ---
         function renderArtworks() {
             const grid = document.getElementById("artworksGrid");
             const q = document.getElementById("artSearch").value.trim().toLowerCase();
-
-            const filtered = artworks.filter((a) => {
-                const status = (a.status || "pending").toLowerCase();
-                const matchStatus = artFilter === "all" || status === artFilter;
-                const matchSearch = !q || `${a.title} ${a.artist} ${a.program} ${a.category}`.toLowerCase().includes(q);
-                return matchStatus && matchSearch;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="empty-state">No artworks match your current filter.</div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map((art) => {
-                const status = (art.status || "pending").toLowerCase();
-                const img = safeUrl(art.imageUrl, "CAFA_LSC.png");
-                return `
-                    <article class="admin-card">
-                        <div class="card-img-wrap">
-                            <a href="${escapeHtml(img)}" target="_blank" rel="noopener"><img src="${escapeHtml(img)}" alt="${escapeHtml(art.title || 'Artwork')}"></a>
-                            <span class="status-badge status-${escapeHtml(status)}">${escapeHtml(status)}</span>
-                        </div>
-                        <div class="card-body">
-                            <span class="card-tag">${escapeHtml(art.category || 'ARTWORK')}</span>
-                            <h3 class="card-title">${escapeHtml(art.title || 'Untitled')}</h3>
-                            <div class="card-details">
-                                <p class="card-meta"><strong>Artist:</strong> ${escapeHtml(art.artist || 'Unknown')} (${escapeHtml(art.program || 'N/A')})</p>
-                            </div>
-                            <div class="card-actions">
-                                ${status !== "approved"
-                                    ? `<button class="action-btn btn-approve" data-col="artworks" data-id="${escapeHtml(art.id)}" data-status="approved">Approve</button>`
-                                    : `<button class="action-btn btn-pending" data-col="artworks" data-id="${escapeHtml(art.id)}" data-status="pending">Set Pending</button>`
-                                }
-                                <button class="action-btn btn-delete" data-delete-col="artworks" data-id="${escapeHtml(art.id)}">Delete</button>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join("");
+            const filtered = artworks.filter(a => (artFilter === "all" || (a.status || "pending").toLowerCase() === artFilter) && (!q || `${a.title} ${a.artist} ${a.program} ${a.category}`.toLowerCase().includes(q)));
+            grid.innerHTML = filtered.length ? filtered.map(art => {
+                const st = (art.status || "pending").toLowerCase(), img = safeUrl(art.imageUrl, "CAFA_LSC.png");
+                return `<article class="admin-card"><div class="card-img-wrap"><a href="${escapeHtml(img)}" target="_blank" rel="noopener"><img src="${escapeHtml(img)}" alt=""></a><span class="status-badge status-${escapeHtml(st)}">${escapeHtml(st)}</span></div><div class="card-body"><span class="card-tag">${escapeHtml(art.category || "ARTWORK")}</span><h3 class="card-title">${escapeHtml(art.title || "Untitled")}</h3><p class="card-meta"><strong>Artist:</strong> ${escapeHtml(art.artist || "Unknown")} (${escapeHtml(art.program || "N/A")})</p><div class="card-actions">${st !== "approved" ? `<button class="action-btn btn-approve" data-col="artworks" data-id="${escapeHtml(art.id)}" data-status="approved">Approve</button>` : `<button class="action-btn btn-pending" data-col="artworks" data-id="${escapeHtml(art.id)}" data-status="pending">Set Pending</button>`}<button class="action-btn btn-delete" data-delete-col="artworks" data-id="${escapeHtml(art.id)}">Delete</button></div></div></article>`;
+            }).join("") : `<div class="empty-state">No artworks match your current filter.</div>`;
         }
 
-        // --- RENDER OWLWAYS FOUND ITEMS ---
         function renderLostItems() {
             const grid = document.getElementById("owlwaysGrid");
             const q = document.getElementById("lfSearch").value.trim().toLowerCase();
-
-            const filtered = lostItems.filter((item) => {
-                const status = (item.status || "pending").toLowerCase();
-                const matchStatus = lfFilter === "all" || status === lfFilter;
-                const matchSearch = !q || `${item.itemName} ${item.lastSeenLocation} ${item.reporterName} ${item.category} ${item.description}`.toLowerCase().includes(q);
-                return matchStatus && matchSearch;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="empty-state">No OWLways Found items match your current filter.</div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map((item) => {
-                const status = (item.status || "pending").toLowerCase();
-                const img = safeUrl(item.imageUrl, "CAFA_LSC.png");
-                return `
-                    <article class="admin-card">
-                        <div class="card-img-wrap">
-                            <a href="${escapeHtml(img)}" target="_blank" rel="noopener"><img src="${escapeHtml(img)}" alt="${escapeHtml(item.itemName || 'Lost Item')}"></a>
-                            <span class="status-badge status-${escapeHtml(status)}">${escapeHtml(status)}</span>
-                        </div>
-                        <div class="card-body">
-                            <span class="card-tag">${escapeHtml(item.category || 'ITEM')}</span>
-                            <h3 class="card-title">${escapeHtml(item.itemName || 'Unnamed Item')}</h3>
-                            <div class="card-details">
-                                <p class="card-meta"><strong>Location:</strong> ${escapeHtml(item.lastSeenLocation || 'N/A')}</p>
-                                <p class="card-meta"><strong>Reporter:</strong> ${escapeHtml(item.reporterName || 'N/A')} (${escapeHtml(item.programSection || 'N/A')})</p>
-                                <p class="card-meta"><strong>Contact:</strong> ${escapeHtml(item.contactInfo || 'N/A')}</p>
-                            </div>
-                            ${item.description ? `<p class="card-desc">${escapeHtml(item.description)}</p>` : ""}
-                            <div class="card-actions">
-                                ${status !== "unclaimed" ? `<button class="action-btn btn-unclaimed" data-col="lost_items" data-id="${escapeHtml(item.id)}" data-status="unclaimed">Unclaimed</button>` : ""}
-                                ${status !== "claimed" ? `<button class="action-btn btn-approve" data-col="lost_items" data-id="${escapeHtml(item.id)}" data-status="claimed">Claimed</button>` : ""}
-                                ${status !== "pending" ? `<button class="action-btn btn-pending" data-col="lost_items" data-id="${escapeHtml(item.id)}" data-status="pending">Pending</button>` : ""}
-                                <button class="action-btn btn-delete" data-delete-col="lost_items" data-id="${escapeHtml(item.id)}">Delete</button>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join("");
+            const filtered = lostItems.filter(i => (lfFilter === "all" || (i.status || "pending").toLowerCase() === lfFilter) && (!q || `${i.itemName} ${i.lastSeenLocation} ${i.reporterName} ${i.category} ${i.description}`.toLowerCase().includes(q)));
+            grid.innerHTML = filtered.length ? filtered.map(i => {
+                const st = (i.status || "pending").toLowerCase(), img = safeUrl(i.imageUrl, "CAFA_LSC.png");
+                return `<article class="admin-card"><div class="card-img-wrap"><a href="${escapeHtml(img)}" target="_blank" rel="noopener"><img src="${escapeHtml(img)}" alt=""></a><span class="status-badge status-${escapeHtml(st)}">${escapeHtml(st)}</span></div><div class="card-body"><span class="card-tag">${escapeHtml(i.category || "ITEM")}</span><h3 class="card-title">${escapeHtml(i.itemName || "Unnamed")}</h3><p class="card-meta"><strong>Location:</strong> ${escapeHtml(i.lastSeenLocation || "N/A")}</p><div class="card-actions">${st !== "unclaimed" ? `<button class="action-btn btn-unclaimed" data-col="lost_items" data-id="${escapeHtml(i.id)}" data-status="unclaimed">Unclaimed</button>` : ""}${st !== "claimed" ? `<button class="action-btn btn-approve" data-col="lost_items" data-id="${escapeHtml(i.id)}" data-status="claimed">Claimed</button>` : ""}<button class="action-btn btn-delete" data-delete-col="lost_items" data-id="${escapeHtml(i.id)}">Delete</button></div></div></article>`;
+            }).join("") : `<div class="empty-state">No OWLways Found items match your current filter.</div>`;
         }
 
-        // --- RENDER CLAIM REQUESTS ---
         function renderClaimRequests() {
             const grid = document.getElementById("claimsGrid");
-            if (!grid) return;
             const q = (document.getElementById("claimSearch")?.value || "").trim().toLowerCase();
-
-            const filtered = claimRequests.filter((c) => {
+            const filtered = claimRequests.filter(c => (claimFilter === "all" || (c.status || "pending").toLowerCase() === claimFilter) && (!q || `${c.itemName} ${c.claimantName} ${c.proofDescription}`.toLowerCase().includes(q)));
+            grid.innerHTML = filtered.length ? filtered.map(c => {
                 const st = (c.status || "pending").toLowerCase();
-                const matchStatus = claimFilter === "all" || st === claimFilter;
-                const matchSearch = !q || `${c.itemName} ${c.claimantName} ${c.programSection} ${c.proofDescription} ${c.contactInfo}`.toLowerCase().includes(q);
-                return matchStatus && matchSearch;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="empty-state">No claim requests match your current filter.</div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map((c) => {
-                const st = (c.status || "pending").toLowerCase();
-                const proofImg = safeUrl(c.proofUrl || c.imageUrl, "");
-                return `
-                    <article class="admin-card">
-                        ${proofImg ? `
-                        <div class="card-img-wrap">
-                            <a href="${escapeHtml(proofImg)}" target="_blank" rel="noopener"><img src="${escapeHtml(proofImg)}" alt="Proof of Ownership"></a>
-                            <span class="status-badge status-${escapeHtml(st)}">${escapeHtml(st)}</span>
-                        </div>` : ""}
-                        <div class="card-body">
-                            <div class="card-tag-row">
-                                <span class="card-tag">CLAIM REQUEST</span>
-                                ${!proofImg ? `<span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(st)}</span>` : ""}
-                            </div>
-                            <h3 class="card-title">${escapeHtml(c.itemName || "Unnamed Item")}</h3>
-                            <div class="card-details">
-                                <p class="card-meta"><strong>Claimant:</strong> ${escapeHtml(c.claimantName || "N/A")} (${escapeHtml(c.programSection || "N/A")})</p>
-                                <p class="card-meta"><strong>Contact:</strong> ${escapeHtml(c.contactInfo || "N/A")}</p>
-                            </div>
-                            ${c.proofDescription ? `<p class="card-desc">${escapeHtml(c.proofDescription)}</p>` : ""}
-                            <div class="card-actions">
-                                ${st !== "approved" ? `<button class="action-btn btn-approve" data-col="claim_requests" data-id="${escapeHtml(c.id)}" data-status="approved">Approve</button>` : ""}
-                                ${st !== "rejected" ? `<button class="action-btn btn-unclaimed" data-col="claim_requests" data-id="${escapeHtml(c.id)}" data-status="rejected">Reject</button>` : ""}
-                                ${st !== "pending" ? `<button class="action-btn btn-pending" data-col="claim_requests" data-id="${escapeHtml(c.id)}" data-status="pending">Pending</button>` : ""}
-                                <button class="action-btn btn-delete" data-delete-col="claim_requests" data-id="${escapeHtml(c.id)}">Delete</button>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join("");
+                return `<article class="admin-card"><div class="card-body"><div class="card-tag-row"><span class="card-tag">CLAIM REQUEST</span><span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(st)}</span></div><h3 class="card-title">${escapeHtml(c.itemName || "Unnamed")}</h3><p class="card-meta"><strong>Claimant:</strong> ${escapeHtml(c.claimantName || "N/A")}</p>${c.proofDescription ? `<p class="card-desc">${escapeHtml(c.proofDescription)}</p>` : ""}<div class="card-actions"><button class="action-btn btn-approve" data-col="claim_requests" data-id="${escapeHtml(c.id)}" data-status="approved">Approve</button><button class="action-btn btn-unclaimed" data-col="claim_requests" data-id="${escapeHtml(c.id)}" data-status="rejected">Reject</button><button class="action-btn btn-delete" data-delete-col="claim_requests" data-id="${escapeHtml(c.id)}">Delete</button></div></div></article>`;
+            }).join("") : `<div class="empty-state">No claim requests match your current filter.</div>`;
         }
 
-        // --- RENDER MISSING ITEM REPORTS ---
         function renderMissingReports() {
             const grid = document.getElementById("missingGrid");
-            if (!grid) return;
             const q = (document.getElementById("missingSearch")?.value || "").trim().toLowerCase();
-
-            const filtered = missingReports.filter((m) => {
+            const filtered = missingReports.filter(m => (missingFilter === "all" || (m.status || "open").toLowerCase() === missingFilter) && (!q || `${m.itemName} ${m.reporterName} ${m.lastSeenLocation}`.toLowerCase().includes(q)));
+            grid.innerHTML = filtered.length ? filtered.map(m => {
                 const st = (m.status || "open").toLowerCase();
-                const matchStatus = missingFilter === "all" || st === missingFilter;
-                const matchSearch = !q || `${m.itemName} ${m.reporterName} ${m.lastSeenLocation} ${m.description} ${m.contactInfo}`.toLowerCase().includes(q);
-                return matchStatus && matchSearch;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="empty-state">No missing item reports match your current filter.</div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map((m) => {
-                const st = (m.status || "open").toLowerCase();
-                const img = safeUrl(m.imageUrl, "");
-                return `
-                    <article class="admin-card">
-                        ${img ? `
-                        <div class="card-img-wrap">
-                            <a href="${escapeHtml(img)}" target="_blank" rel="noopener"><img src="${escapeHtml(img)}" alt="${escapeHtml(m.itemName || 'Missing Item')}"></a>
-                            <span class="status-badge status-${escapeHtml(st === 'found' ? 'approved' : 'open')}">${escapeHtml(st)}</span>
-                        </div>` : ""}
-                        <div class="card-body">
-                            <div class="card-tag-row">
-                                <span class="card-tag">MISSING REPORT</span>
-                                ${!img ? `<span class="status-badge-inline status-${escapeHtml(st === 'found' ? 'approved' : 'open')}">${escapeHtml(st)}</span>` : ""}
-                            </div>
-                            <h3 class="card-title">${escapeHtml(m.itemName || "Unnamed Item")}</h3>
-                            <div class="card-details">
-                                <p class="card-meta"><strong>Last Seen:</strong> ${escapeHtml(m.lastSeenLocation || "N/A")}</p>
-                                <p class="card-meta"><strong>Reporter:</strong> ${escapeHtml(m.reporterName || "N/A")} (${escapeHtml(m.programSection || "N/A")})</p>
-                                <p class="card-meta"><strong>Contact:</strong> ${escapeHtml(m.contactInfo || "N/A")}</p>
-                            </div>
-                            ${m.description ? `<p class="card-desc">${escapeHtml(m.description)}</p>` : ""}
-                            <div class="card-actions">
-                                ${st !== "found" ? `<button class="action-btn btn-approve" data-col="missing_reports" data-id="${escapeHtml(m.id)}" data-status="found">Mark Found</button>` : ""}
-                                ${st !== "open" ? `<button class="action-btn btn-pending" data-col="missing_reports" data-id="${escapeHtml(m.id)}" data-status="open">Reopen</button>` : ""}
-                                <button class="action-btn btn-delete" data-delete-col="missing_reports" data-id="${escapeHtml(m.id)}">Delete</button>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join("");
+                return `<article class="admin-card"><div class="card-body"><div class="card-tag-row"><span class="card-tag">MISSING REPORT</span><span class="status-badge-inline status-${st === "found" ? "approved" : "open"}">${escapeHtml(st)}</span></div><h3 class="card-title">${escapeHtml(m.itemName || "Unnamed")}</h3><p class="card-meta"><strong>Last Seen:</strong> ${escapeHtml(m.lastSeenLocation || "N/A")}</p><div class="card-actions">${st !== "found" ? `<button class="action-btn btn-approve" data-col="missing_reports" data-id="${escapeHtml(m.id)}" data-status="found">Mark Found</button>` : ""}<button class="action-btn btn-delete" data-delete-col="missing_reports" data-id="${escapeHtml(m.id)}">Delete</button></div></div></article>`;
+            }).join("") : `<div class="empty-state">No missing item reports match your current filter.</div>`;
         }
 
-        // --- RENDER STUDENT CONCERNS ---
         function renderConcerns() {
             const grid = document.getElementById("concernsGrid");
             const q = document.getElementById("concernSearch").value.trim().toLowerCase();
-
-            const filtered = concerns.filter((c) => {
-                const status = (c.status || "open").toLowerCase();
-                const matchStatus = concernFilter === "all" || status === concernFilter;
-                const matchSearch = !q || `${c.category} ${c.fullName} ${c.programSection} ${c.locationSubject} ${c.message} ${c.priority}`.toLowerCase().includes(q);
-                return matchStatus && matchSearch;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="empty-state">No student concerns submitted yet.</div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map((c) => {
-                const status = (c.status || "open").toLowerCase();
-                const statusLabel = status === "in-progress" ? "In Progress" : status;
-                const attUrl = safeUrl(c.attachmentUrl, "");
-                return `
-                    <article class="admin-card">
-                        <div class="card-body">
-                            <div class="card-tag-row">
-                                <span class="card-tag">${escapeHtml(c.category || 'GENERAL CONCERN')}</span>
-                                <span class="status-badge-inline status-${escapeHtml(status)}">${escapeHtml(statusLabel)}</span>
-                            </div>
-                            <h3 class="card-title">${escapeHtml(c.fullName || 'Anonymous Student')}</h3>
-                            <div class="card-details">
-                                <p class="card-meta"><strong>Program:</strong> ${escapeHtml(c.programSection || 'N/A')}</p>
-                                <p class="card-meta"><strong>Contact:</strong> ${escapeHtml(c.contactInfo || 'N/A')}</p>
-                                <p class="card-meta"><strong>Priority:</strong> ${escapeHtml(c.priority || 'Normal')}</p>
-                                ${c.locationSubject ? `<p class="card-meta"><strong>Location / Subject:</strong> ${escapeHtml(c.locationSubject)}</p>` : ""}
-                            </div>
-                            <p class="card-desc">${escapeHtml(c.message || 'No details provided.')}</p>
-                            ${attUrl ? `<p class="card-meta"><a href="${escapeHtml(attUrl)}" target="_blank" rel="noopener" style="color:var(--gold); text-decoration:underline;">View Attachment ↗</a></p>` : ""}
-                            <div class="card-actions">
-                                ${status !== "in-progress" ? `<button class="action-btn btn-blue" data-col="concerns" data-id="${escapeHtml(c.id)}" data-status="in-progress">In Progress</button>` : ""}
-                                ${status !== "resolved" ? `<button class="action-btn btn-approve" data-col="concerns" data-id="${escapeHtml(c.id)}" data-status="resolved">Resolved</button>` : ""}
-                                ${status !== "open" ? `<button class="action-btn btn-pending" data-col="concerns" data-id="${escapeHtml(c.id)}" data-status="open">Reopen</button>` : ""}
-                                <button class="action-btn btn-delete" data-delete-col="concerns" data-id="${escapeHtml(c.id)}">Delete</button>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join("");
+            const filtered = concerns.filter(c => (concernFilter === "all" || (c.status || "open").toLowerCase() === concernFilter) && (!q || `${c.category} ${c.fullName} ${c.message}`.toLowerCase().includes(q)));
+            grid.innerHTML = filtered.length ? filtered.map(c => {
+                const st = (c.status || "open").toLowerCase();
+                return `<article class="admin-card"><div class="card-body"><div class="card-tag-row"><span class="card-tag">${escapeHtml(c.category || "CONCERN")}</span><span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(st)}</span></div><h3 class="card-title">${escapeHtml(c.fullName || "Anonymous")}</h3><p class="card-desc">${escapeHtml(c.message || "")}</p><div class="card-actions"><button class="action-btn btn-blue" data-col="concerns" data-id="${escapeHtml(c.id)}" data-status="in-progress">In Progress</button><button class="action-btn btn-approve" data-col="concerns" data-id="${escapeHtml(c.id)}" data-status="resolved">Resolved</button><button class="action-btn btn-delete" data-delete-col="concerns" data-id="${escapeHtml(c.id)}">Delete</button></div></div></article>`;
+            }).join("") : `<div class="empty-state">No student concerns submitted yet.</div>`;
         }
 
-        // --- RENDER OFFICER EVALUATIONS (GROUPED BY OFFICER) ---
         function renderEvaluations() {
             const container = document.getElementById("evalsContainer");
             const q = document.getElementById("evalSearch").value.trim().toLowerCase();
-
-            const filtered = evaluations.filter((ev) => {
-                if (!q) return true;
-                return `${ev.officerName} ${ev.evaluatorProgram} ${ev.comments}`.toLowerCase().includes(q);
-            });
-
-            if (filtered.length === 0) {
-                container.innerHTML = `<div class="empty-state">No officer evaluations submitted yet.</div>`;
-                return;
-            }
-
+            const filtered = evaluations.filter(ev => !q || `${ev.officerName} ${ev.comments}`.toLowerCase().includes(q));
+            if (!filtered.length) { container.innerHTML = `<div class="empty-state">No officer evaluations submitted yet.</div>`; return; }
             const groups = {};
-            filtered.forEach((ev) => {
-                const name = ev.officerName || "Unspecified Officer";
-                if (!groups[name]) groups[name] = [];
-                groups[name].push(ev);
-            });
-
-            container.innerHTML = Object.entries(groups).map(([officerName, list]) => {
-                const avg = (list.reduce((sum, item) => sum + (Number(item.overallAverage) || 0), 0) / list.length).toFixed(2);
-                const entriesHTML = list.map((ev) => `
-                    <div class="eval-entry">
-                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                            <span class="card-tag">${escapeHtml(ev.evaluatorProgram || 'Anonymous Student')}</span>
-                            <span style="font-size:0.78rem; color:var(--gold); font-weight:700;">★ ${Number(ev.overallAverage || 0).toFixed(2)} / 5</span>
-                        </div>
-                        <div class="eval-metrics">
-                            <span class="metric-chip">Leadership: ${escapeHtml(ev.leadership ?? '-')}</span>
-                            <span class="metric-chip">Comm: ${escapeHtml(ev.communication ?? '-')}</span>
-                            <span class="metric-chip">Transparency: ${escapeHtml(ev.transparency ?? '-')}</span>
-                            <span class="metric-chip">Service: ${escapeHtml(ev.service ?? '-')}</span>
-                        </div>
-                        ${ev.comments ? `<p class="card-desc" style="margin-top:2px;">${escapeHtml(ev.comments)}</p>` : `<p class="card-meta" style="font-style:italic;">No written comment.</p>`}
-                        <div style="display:flex; justify-content:flex-end; margin-top:auto;">
-                            <button class="action-btn btn-delete" style="padding:5px 10px; font-size:0.72rem;" data-delete-col="evaluations" data-id="${escapeHtml(ev.id)}">Delete</button>
-                        </div>
-                    </div>
-                `).join("");
-
-                return `
-                    <div class="eval-group">
-                        <div class="eval-group-header">
-                            <div class="eval-officer-info">
-                                <h3>${escapeHtml(officerName)}</h3>
-                                <span>${list.length} evaluation${list.length > 1 ? 's' : ''} received</span>
-                            </div>
-                            <div class="eval-scores-summary">
-                                <span class="avg-pill">Average: ${avg} / 5.00</span>
-                            </div>
-                        </div>
-                        <div class="eval-body">
-                            ${entriesHTML}
-                        </div>
-                    </div>
-                `;
+            filtered.forEach(ev => { const n = ev.officerName || "Unspecified Officer"; (groups[n] ??= []).push(ev); });
+            container.innerHTML = Object.entries(groups).map(([name, list]) => {
+                const avg = (list.reduce((s, x) => s + (Number(x.overallAverage) || 0), 0) / list.length).toFixed(2);
+                return `<div class="eval-group"><div class="eval-group-header"><div><h3>${escapeHtml(name)}</h3><span>${list.length} evaluation(s)</span></div><span class="avg-pill">Average: ${avg} / 5.00</span></div><div class="eval-body">${list.map(ev => `<div class="eval-entry"><div class="eval-metrics"><span class="metric-chip">L: ${escapeHtml(ev.leadership ?? "-")}</span><span class="metric-chip">C: ${escapeHtml(ev.communication ?? "-")}</span><span class="metric-chip">T: ${escapeHtml(ev.transparency ?? "-")}</span><span class="metric-chip">S: ${escapeHtml(ev.service ?? "-")}</span></div>${ev.comments ? `<p class="card-desc">${escapeHtml(ev.comments)}</p>` : ""}<button class="action-btn btn-delete" data-delete-col="evaluations" data-id="${escapeHtml(ev.id)}">Delete</button></div>`).join("")}</div></div>`;
             }).join("");
         }
 
-        // --- RENDER LSC GOVERNANCE FILES ---
         function renderGovDocs() {
             const grid = document.getElementById("docsGrid");
-            if (!grid) return;
             const q = (document.getElementById("docSearch")?.value || "").trim().toLowerCase();
-
-            const filtered = govDocs.filter((d) => {
-                const cat = (d.category || "").toLowerCase();
-                const st = (d.status || "ongoing").toLowerCase();
-                const matchCat = docCatFilter === "all" || cat === docCatFilter;
-                const matchStatus = docStatusFilter === "all" || st === docStatusFilter;
-                const matchSearch = !q || `${d.code} ${d.title} ${d.category} ${d.branch} ${d.description}`.toLowerCase().includes(q);
-                return matchCat && matchStatus && matchSearch;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="empty-state">No LSC files found. Use the form above to add a Memorandum, Resolution, IGP, or Ordinance.</div>`;
-                return;
-            }
-
-            const statusLabels = {
-                "active": "Active / In Effect",
-                "draft": "Draft",
-                "superseded": "Superseded",
-                "ongoing": "On Going",
-                "completed": "Completed",
-                "not-started": "Not Started",
-                "archived": "Archived"
-            };
-
-            grid.innerHTML = filtered.map((d) => {
-                const isMemo = (d.category || "").toLowerCase() === "memorandum";
-                const defaultSt = isMemo ? "active" : "ongoing";
-                const st = (d.status || defaultSt).toLowerCase();
-                const label = statusLabels[st] || st;
-                const fileUrl = safeUrl(d.fileUrl || d.link, "");
-
-                const actionButtons = isMemo
-                    ? `
-                        ${st !== "active" ? `<button class="action-btn btn-approve" data-col="governance_docs" data-id="${escapeHtml(d.id)}" data-status="active">Active</button>` : ""}
-                        ${st !== "draft" ? `<button class="action-btn btn-blue" data-col="governance_docs" data-id="${escapeHtml(d.id)}" data-status="draft">Draft</button>` : ""}
-                        ${st !== "superseded" ? `<button class="action-btn btn-pending" data-col="governance_docs" data-id="${escapeHtml(d.id)}" data-status="superseded">Superseded</button>` : ""}
-                    `
-                    : `
-                        ${st !== "ongoing" ? `<button class="action-btn btn-blue" data-col="governance_docs" data-id="${escapeHtml(d.id)}" data-status="ongoing">On Going</button>` : ""}
-                        ${st !== "completed" ? `<button class="action-btn btn-approve" data-col="governance_docs" data-id="${escapeHtml(d.id)}" data-status="completed">Completed</button>` : ""}
-                        ${st !== "not-started" ? `<button class="action-btn btn-pending" data-col="governance_docs" data-id="${escapeHtml(d.id)}" data-status="not-started">Not Started</button>` : ""}
-                    `;
-
-                return `
-                    <article class="admin-card">
-                        <div class="card-body">
-                            <div class="card-tag-row">
-                                <span class="card-tag">${escapeHtml(d.category || 'FILE')} • ${escapeHtml(d.code || 'NO CODE')}</span>
-                                <span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(label)}</span>
-                            </div>
-                            <h3 class="card-title">${escapeHtml(d.title || 'Untitled File')}</h3>
-                            <div class="card-details">
-                                <p class="card-meta"><strong>Branch / Office:</strong> ${escapeHtml(d.branch || 'CAFA LSC')}</p>
-                            </div>
-                            <p class="card-desc">${escapeHtml(d.description || 'No description provided.')}</p>
-                            ${fileUrl ? `<p class="card-meta"><a href="${escapeHtml(fileUrl)}" target="_blank" rel="noopener" style="color:var(--gold); text-decoration:underline;">Open File / Link ↗</a></p>` : ""}
-                            <div class="card-actions">
-                                ${actionButtons}
-                                <button class="action-btn btn-delete" data-delete-col="governance_docs" data-id="${escapeHtml(d.id)}">Delete</button>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join("");
+            const filtered = govDocs.filter(d => (docCatFilter === "all" || (d.category || "").toLowerCase() === docCatFilter) && (docStatusFilter === "all" || (d.status || "ongoing").toLowerCase() === docStatusFilter) && (!q || `${d.code} ${d.title} ${d.branch}`.toLowerCase().includes(q)));
+            grid.innerHTML = filtered.length ? filtered.map(d => {
+                const st = (d.status || "ongoing").toLowerCase(), fileUrl = safeUrl(d.fileUrl || d.link, "");
+                return `<article class="admin-card"><div class="card-body"><div class="card-tag-row"><span class="card-tag">${escapeHtml(d.category || "FILE")} • ${escapeHtml(d.code || "")}</span><span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(st)}</span></div><h3 class="card-title">${escapeHtml(d.title || "Untitled")}</h3><p class="card-desc">${escapeHtml(d.description || "")}</p>${fileUrl ? `<a href="${escapeHtml(fileUrl)}" target="_blank" rel="noopener" style="color:var(--gold);font-size:0.82rem;">Open File ↗</a>` : ""}<div class="card-actions"><button class="action-btn btn-delete" data-delete-col="governance_docs" data-id="${escapeHtml(d.id)}">Delete</button></div></div></article>`;
+            }).join("") : `<div class="empty-state">No LSC files found.</div>`;
         }
 
-        // --- RENDER FAQs ---
         function renderFaqs() {
             const grid = document.getElementById("faqsGrid");
-            if (!grid) return;
             const q = (document.getElementById("faqSearch")?.value || "").trim().toLowerCase();
-
-            const filtered = faqs.filter((f) => {
+            const filtered = faqs.filter(f => (faqStatusFilter === "all" || (f.status || "pending").toLowerCase() === faqStatusFilter) && (!q || `${f.question} ${f.answer}`.toLowerCase().includes(q)));
+            grid.innerHTML = filtered.length ? filtered.map(f => {
                 const st = (f.status || "pending").toLowerCase();
-                const matchStatus = faqStatusFilter === "all" || st === faqStatusFilter;
-                const matchSearch = !q || `${f.question} ${f.answer} ${f.askedBy}`.toLowerCase().includes(q);
-                return matchStatus && matchSearch;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="empty-state">No FAQs or student questions found.</div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map((f) => {
-                const st = (f.status || "pending").toLowerCase();
-                return `
-                    <article class="admin-card">
-                        <div class="card-body">
-                            <div class="card-tag-row">
-                                <span class="card-tag">ASKED BY: ${escapeHtml(f.askedBy || "Anonymous Student")}</span>
-                                <span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(st)}</span>
-                            </div>
-                            <h3 class="card-title">${escapeHtml(f.question || "")}</h3>
-                            ${f.contactInfo ? `<p class="card-meta"><strong>Contact:</strong> ${escapeHtml(f.contactInfo)}</p>` : ""}
-                            <div class="doc-form-field" style="margin-top:8px;">
-                                <label>Answer</label>
-                                <textarea class="doc-textarea faq-answer-input" data-faq-id="${escapeHtml(f.id)}" rows="3" placeholder="Type your answer here...">${escapeHtml(f.answer || "")}</textarea>
-                            </div>
-                            <div class="card-actions">
-                                <button class="action-btn btn-approve" data-save-faq="${escapeHtml(f.id)}" data-faq-target-status="published">Save &amp; Publish</button>
-                                ${st === "published" ? `<button class="action-btn btn-pending" data-col="faqs" data-id="${escapeHtml(f.id)}" data-status="pending">Unpublish</button>` : ""}
-                                <button class="action-btn btn-delete" data-delete-col="faqs" data-id="${escapeHtml(f.id)}">Delete</button>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join("");
+                return `<article class="admin-card"><div class="card-body"><div class="card-tag-row"><span class="card-tag">FAQ</span><span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(st)}</span></div><h3 class="card-title">${escapeHtml(f.question || "")}</h3><textarea class="doc-textarea faq-answer-input" data-faq-id="${escapeHtml(f.id)}" rows="3">${escapeHtml(f.answer || "")}</textarea><div class="card-actions"><button class="action-btn btn-approve" data-save-faq="${escapeHtml(f.id)}" data-faq-target-status="published">Save &amp; Publish</button><button class="action-btn btn-delete" data-delete-col="faqs" data-id="${escapeHtml(f.id)}">Delete</button></div></div></article>`;
+            }).join("") : `<div class="empty-state">No FAQs found.</div>`;
         }
 
-        // --- RENDER DONATIONS ---
         function renderDonations() {
             const grid = document.getElementById("donationsGrid");
-            if (!grid) return;
             const q = (document.getElementById("donationSearch")?.value || "").trim().toLowerCase();
-
-            const filtered = donations.filter((d) => {
+            const filtered = donations.filter(d => (donationFilter === "all" || (d.status || "pending").toLowerCase() === donationFilter) && (!q || `${d.donorName} ${d.channel} ${d.referenceNo}`.toLowerCase().includes(q)));
+            grid.innerHTML = filtered.length ? filtered.map(d => {
                 const st = (d.status || "pending").toLowerCase();
-                const matchStatus = donationFilter === "all" || st === donationFilter;
-                const matchSearch = !q || `${d.donorName} ${d.channel} ${d.referenceNo} ${d.notes} ${d.email} ${d.programSection}`.toLowerCase().includes(q);
-                return matchStatus && matchSearch;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="empty-state">No donation submissions match your current filter.</div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map((d) => {
-                const st = (d.status || "pending").toLowerCase();
-                const receipt = safeUrl(d.receiptUrl || d.proofUrl || d.imageUrl, "");
-                const amountDisplay = d.amount ? `₱${Number(d.amount).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : "Not specified";
-
-                return `
-                    <article class="admin-card">
-                        ${receipt ? `
-                        <div class="card-img-wrap">
-                            <a href="${escapeHtml(receipt)}" target="_blank" rel="noopener"><img src="${escapeHtml(receipt)}" alt="Proof of Donation"></a>
-                            <span class="status-badge status-${escapeHtml(st)}">${escapeHtml(st)}</span>
-                        </div>
-                        ` : ""}
-                        <div class="card-body">
-                            <div class="card-tag-row">
-                                <span class="card-tag">${escapeHtml(d.channel || "DONATION")}</span>
-                                ${!receipt ? `<span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(st)}</span>` : ""}
-                            </div>
-                            <h3 class="card-title">${escapeHtml(d.donorName || "Anonymous Donor")}</h3>
-                            <div class="card-details">
-                                <p class="card-meta"><strong>Amount:</strong> ${escapeHtml(amountDisplay)}</p>
-                                <p class="card-meta"><strong>Ref. No.:</strong> ${escapeHtml(d.referenceNo || "N/A")}</p>
-                                ${d.programSection ? `<p class="card-meta"><strong>Program:</strong> ${escapeHtml(d.programSection)}</p>` : ""}
-                                ${d.contactInfo ? `<p class="card-meta"><strong>Contact:</strong> ${escapeHtml(d.contactInfo)}</p>` : ""}
-                            </div>
-                            ${d.notes ? `<p class="card-desc">${escapeHtml(d.notes)}</p>` : ""}
-                            ${receipt ? `<p class="card-meta"><a href="${escapeHtml(receipt)}" target="_blank" rel="noopener" style="color:var(--gold); text-decoration:underline;">View Proof / Receipt ↗</a></p>` : ""}
-                            <div class="card-actions">
-                                ${st !== "verified" ? `<button class="action-btn btn-approve" data-col="donations" data-id="${escapeHtml(d.id)}" data-status="verified">Verify</button>` : ""}
-                                ${st !== "rejected" ? `<button class="action-btn btn-unclaimed" data-col="donations" data-id="${escapeHtml(d.id)}" data-status="rejected">Reject</button>` : ""}
-                                ${st !== "pending" ? `<button class="action-btn btn-pending" data-col="donations" data-id="${escapeHtml(d.id)}" data-status="pending">Set Pending</button>` : ""}
-                                <button class="action-btn btn-delete" data-delete-col="donations" data-id="${escapeHtml(d.id)}">Delete</button>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join("");
-        }
-
-        // --- LOAD ALL DATA ---
-        async function loadAllData() {
-            try {
-                const [artSnap, lfSnap, claimSnap, missingSnap, concernSnap, evalSnap, docsSnap, faqsSnap, donationsSnap, evSnap] = await Promise.all([
-                    getDocs(collection(db, "artworks")),
-                    getDocs(collection(db, "lost_items")),
-                    getDocs(collection(db, "claim_requests")),
-                    getDocs(collection(db, "missing_reports")),
-                    getDocs(collection(db, "concerns")),
-                    getDocs(collection(db, "evaluations")),
-                    getDocs(collection(db, "governance_docs")),
-                    getDocs(collection(db, "faqs")),
-                    getDocs(collection(db, "donations")),
-                    getDocs(collection(db, "calendar_events"))
-                ]);
-
-                artworks = artSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-                lostItems = lfSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-                claimRequests = claimSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-                missingReports = missingSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-                concerns = concernSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-                evaluations = evalSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-                govDocs = docsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-                faqs = faqsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-                donations = donationsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-                calendarEvents = evSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-
-                updateStats();
-                renderArtworks();
-                renderLostItems();
-                renderClaimRequests();
-                renderMissingReports();
-                renderConcerns();
-                renderEvaluations();
-                renderGovDocs();
-                renderFaqs();
-                renderDonations();
-                renderCalendarEvents();
-                await loadEvalConfigAndReceipts();
-            } catch (err) {
-                console.error(err);
-                showToast("Error loading data: " + err.message);
-            }
+                return `<article class="admin-card"><div class="card-body"><div class="card-tag-row"><span class="card-tag">${escapeHtml(d.channel || "DONATION")}</span><span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(st)}</span></div><h3 class="card-title">${escapeHtml(d.donorName || "Anonymous")}</h3><p class="card-meta"><strong>Ref:</strong> ${escapeHtml(d.referenceNo || "N/A")}</p><div class="card-actions"><button class="action-btn btn-approve" data-col="donations" data-id="${escapeHtml(d.id)}" data-status="verified">Verify</button><button class="action-btn btn-unclaimed" data-col="donations" data-id="${escapeHtml(d.id)}" data-status="rejected">Reject</button><button class="action-btn btn-delete" data-delete-col="donations" data-id="${escapeHtml(d.id)}">Delete</button></div></div></article>`;
+            }).join("") : `<div class="empty-state">No donations found.</div>`;
         }
 
         function renderCalendarEvents() {
             const grid = document.getElementById("calendarGrid");
-            if (!grid) return;
             const q = (document.getElementById("evSearch")?.value || "").trim().toLowerCase();
-
-            const filtered = calendarEvents
-                .filter((ev) => {
-                    const scope = (ev.scope || "college").toLowerCase();
-                    const matchScope = evScopeFilter === "all" || scope === evScopeFilter;
-                    const matchSearch = !q || `${ev.title} ${ev.venue} ${ev.description} ${ev.scope}`.toLowerCase().includes(q);
-                    return matchScope && matchSearch;
-                })
-                .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="empty-state">No calendar events found.</div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map((ev) => {
-                const st = (ev.status || "upcoming").toLowerCase();
-                return `
-                    <article class="admin-card">
-                        <div class="card-body">
-                            <div class="card-tag-row">
-                                <span class="card-tag">${escapeHtml(ev.scope || "COLLEGE")} • ${escapeHtml(ev.date || "TBD")}</span>
-                                <span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(st)}</span>
-                            </div>
-                            <h3 class="card-title">${escapeHtml(ev.title || "Untitled Event")}</h3>
-                            <div class="card-details">
-                                ${ev.time ? `<p class="card-meta"><strong>Time:</strong> ${escapeHtml(ev.time)}</p>` : ""}
-                                ${ev.venue ? `<p class="card-meta"><strong>Venue:</strong> ${escapeHtml(ev.venue)}</p>` : ""}
-                            </div>
-                            ${ev.description ? `<p class="card-desc">${escapeHtml(ev.description)}</p>` : ""}
-                            <div class="card-actions">
-                                <button class="action-btn btn-delete" data-delete-col="calendar_events" data-id="${escapeHtml(ev.id)}">Delete</button>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join("");
+            const filtered = calendarEvents.filter(ev => (evScopeFilter === "all" || (ev.scope || "college").toLowerCase() === evScopeFilter) && (!q || `${ev.title} ${ev.venue}`.toLowerCase().includes(q)));
+            grid.innerHTML = filtered.length ? filtered.map(ev => `<article class="admin-card"><div class="card-body"><span class="card-tag">${escapeHtml(ev.scope || "COLLEGE")} • ${escapeHtml(ev.date || "")}</span><h3 class="card-title">${escapeHtml(ev.title || "")}</h3>${ev.venue ? `<p class="card-meta"><strong>Venue:</strong> ${escapeHtml(ev.venue)}</p>` : ""}<div class="card-actions"><button class="action-btn btn-delete" data-delete-col="calendar_events" data-id="${escapeHtml(ev.id)}">Delete</button></div></div></article>`).join("") : `<div class="empty-state">No calendar events found.</div>`;
         }
 
-        document.querySelectorAll("#evFilters .filter-pill").forEach((pill) => {
-            pill.addEventListener("click", () => {
-                document.querySelectorAll("#evFilters .filter-pill").forEach((p) => p.classList.remove("active"));
-                pill.classList.add("active");
-                evScopeFilter = pill.dataset.evScope;
-                renderCalendarEvents();
-            });
-        });
-        document.getElementById("evSearch")?.addEventListener("input", renderCalendarEvents);
-
-        document.getElementById("calendarEventForm")?.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById("evSubmitBtn");
-            try {
-                if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
-                await addDoc(collection(db, "calendar_events"), {
-                    title: document.getElementById("evTitle").value.trim(),
-                    date: document.getElementById("evDate").value,
-                    time: document.getElementById("evTime").value.trim(),
-                    scope: document.getElementById("evScope").value,
-                    venue: document.getElementById("evVenue").value.trim(),
-                    status: document.getElementById("evStatus").value,
-                    description: document.getElementById("evDesc").value.trim(),
-                    createdAt: serverTimestamp()
-                });
-                showToast("Event added to calendar!");
-                e.target.reset();
-                await loadAllData();
-            } catch (err) {
-                console.error(err);
-                showToast("Save failed: " + err.message);
-            } finally {
-                if (btn) { btn.disabled = false; btn.textContent = "Save Event"; }
-            }
-        });
-
-        // --- CLICK HANDLERS ---
-        document.body.addEventListener("click", async (e) => {
-            const updateBtn = e.target.closest("[data-col][data-status]");
-            if (updateBtn) {
-                const { col, id, status } = updateBtn.dataset;
-                updateBtn.disabled = true;
-                try {
-                    await updateDoc(doc(db, col, id), { status });
-                    showToast(`Status updated to "${status}"`);
-                    await loadAllData();
-                } catch (err) {
-                    console.error(err);
-                    showToast("Update failed: " + err.message);
-                } finally {
-                    updateBtn.disabled = false;
-                }
-                return;
-            }
-
-            const deleteBtn = e.target.closest("[data-delete-col]");
-            if (deleteBtn) {
-                const col = deleteBtn.dataset.deleteCol;
-                const id = deleteBtn.dataset.id;
-                if (!confirm("Sigurado ka bang gusto mong i-delete ang record na ito?")) return;
-                deleteBtn.disabled = true;
-                try {
-                    await deleteDoc(doc(db, col, id));
-                    showToast("Record deleted");
-                    await loadAllData();
-                } catch (err) {
-                    console.error(err);
-                    showToast("Delete failed: " + err.message);
-                } finally {
-                    deleteBtn.disabled = false;
-                }
-            }
-        });
-
-        // --- FILTERS & SEARCH ---
-        document.querySelectorAll("#artFilters .filter-pill").forEach((pill) => {
-            pill.addEventListener("click", () => {
-                document.querySelectorAll("#artFilters .filter-pill").forEach((p) => p.classList.remove("active"));
-                pill.classList.add("active");
-                artFilter = pill.dataset.filter;
-                renderArtworks();
-            });
-        });
-
-        document.querySelectorAll("#lfFilters .filter-pill").forEach((pill) => {
-            pill.addEventListener("click", () => {
-                document.querySelectorAll("#lfFilters .filter-pill").forEach((p) => p.classList.remove("active"));
-                pill.classList.add("active");
-                lfFilter = pill.dataset.filter;
-                renderLostItems();
-            });
-        });
-
-        document.querySelectorAll("#claimFilters .filter-pill").forEach((pill) => {
-            pill.addEventListener("click", () => {
-                document.querySelectorAll("#claimFilters .filter-pill").forEach((p) => p.classList.remove("active"));
-                pill.classList.add("active");
-                claimFilter = pill.dataset.claimStatus;
-                renderClaimRequests();
-            });
-        });
-
-        document.querySelectorAll("#missingFilters .filter-pill").forEach((pill) => {
-            pill.addEventListener("click", () => {
-                document.querySelectorAll("#missingFilters .filter-pill").forEach((p) => p.classList.remove("active"));
-                pill.classList.add("active");
-                missingFilter = pill.dataset.missingStatus;
-                renderMissingReports();
-            });
-        });
-
-        document.querySelectorAll("#concernFilters .filter-pill").forEach((pill) => {
-            pill.addEventListener("click", () => {
-                document.querySelectorAll("#concernFilters .filter-pill").forEach((p) => p.classList.remove("active"));
-                pill.classList.add("active");
-                concernFilter = pill.dataset.filter;
-                renderConcerns();
-            });
-        });
-
-        document.querySelectorAll("#donationFilters .filter-pill").forEach((pill) => {
-            pill.addEventListener("click", () => {
-                document.querySelectorAll("#donationFilters .filter-pill").forEach((p) => p.classList.remove("active"));
-                pill.classList.add("active");
-                donationFilter = pill.dataset.filter;
-                renderDonations();
-            });
-        });
-
-        document.getElementById("artSearch").addEventListener("input", renderArtworks);
-        document.getElementById("lfSearch").addEventListener("input", renderLostItems);
-        document.getElementById("claimSearch")?.addEventListener("input", renderClaimRequests);
-        document.getElementById("missingSearch")?.addEventListener("input", renderMissingReports);
-        document.getElementById("concernSearch").addEventListener("input", renderConcerns);
-        document.getElementById("evalSearch").addEventListener("input", renderEvaluations);
-        document.getElementById("donationSearch")?.addEventListener("input", renderDonations);
-        document.getElementById("refreshBtn").addEventListener("click", () => {
-            setDrawerOpen(false);
-            showToast("Refreshing data...");
-            loadAllData();
-        });
-
-        // --- LSC FILES FILTERS, SEARCH & FORM SUBMIT ---
-        document.querySelectorAll("#docCatFilters .filter-pill").forEach((pill) => {
-            pill.addEventListener("click", () => {
-                document.querySelectorAll("#docCatFilters .filter-pill").forEach((p) => p.classList.remove("active"));
-                pill.classList.add("active");
-                docCatFilter = pill.dataset.docCat;
-                renderGovDocs();
-            });
-        });
-
-        document.querySelectorAll("#docStatusFilters .filter-pill").forEach((pill) => {
-            pill.addEventListener("click", () => {
-                document.querySelectorAll("#docStatusFilters .filter-pill").forEach((p) => p.classList.remove("active"));
-                pill.classList.add("active");
-                docStatusFilter = pill.dataset.docStatus;
-                renderGovDocs();
-            });
-        });
-
-        document.getElementById("docSearch")?.addEventListener("input", renderGovDocs);
-
-        // --- DYNAMIC STATUS OPTIONS BASED ON CATEGORY ---
-        const docCategoryEl = document.getElementById("docCategory");
-        const docStatusEl = document.getElementById("docStatus");
-        function syncDocStatusOptions() {
-            if (!docCategoryEl || !docStatusEl) return;
-            const isMemo = docCategoryEl.value.toLowerCase() === "memorandum";
-            if (isMemo) {
-                docStatusEl.innerHTML = `
-                    <option value="active">Active / In Effect</option>
-                    <option value="draft">Draft</option>
-                    <option value="superseded">Superseded</option>
-                    <option value="archived">Archived</option>
-                `;
-            } else {
-                docStatusEl.innerHTML = `
-                    <option value="ongoing">On Going</option>
-                    <option value="completed">Completed</option>
-                    <option value="not-started">Not Started</option>
-                    <option value="archived">Archived</option>
-                `;
-            }
+        function renderAcademicResources() {
+            const grid = document.getElementById("resourcesAdminGrid");
+            if (!grid) return;
+            const q = (document.getElementById("resSearch")?.value || "").trim().toLowerCase();
+            const filtered = academicResources.filter(r => (resTypeFilter === "all" || (r.type || "enrollment").toLowerCase() === resTypeFilter) && (!q || `${r.title} ${r.category} ${r.program}`.toLowerCase().includes(q)));
+            grid.innerHTML = filtered.length ? filtered.map(r => {
+                const fileUrl = safeUrl(r.fileUrl || r.link, "");
+                return `<article class="admin-card"><div class="card-body"><div class="card-tag-row"><span class="card-tag">${(r.type || "enrollment") === "thesis" ? "THESIS & PLATES" : "ENROLLMENT"}</span><span class="status-badge-inline status-active">${escapeHtml(r.category || "Resource")}</span></div><h3 class="card-title">${escapeHtml(r.title || "")}</h3><p class="card-desc">${escapeHtml(r.description || "")}</p>${fileUrl ? `<a href="${escapeHtml(fileUrl)}" target="_blank" rel="noopener" style="color:var(--gold);font-size:0.82rem;">Open File ↗</a>` : ""}<div class="card-actions"><button class="action-btn btn-delete" data-delete-col="academic_resources" data-id="${escapeHtml(r.id)}">Delete</button></div></div></article>`;
+            }).join("") : `<div class="empty-state">No guides or resources added yet.</div>`;
         }
-        if (docCategoryEl) {
-            docCategoryEl.addEventListener("change", syncDocStatusOptions);
-            syncDocStatusOptions();
-        }
-
-        const govDocForm = document.getElementById("govDocForm");
-        if (govDocForm) {
-            govDocForm.addEventListener("submit", async (e) => {
-                e.preventDefault();
-                const btn = document.getElementById("docSubmitBtn");
-                const fileInput = document.getElementById("docFile");
-                const file = fileInput?.files?.[0];
-
-                try {
-                    if (btn) {
-                        btn.disabled = true;
-                        btn.textContent = "Saving...";
-                    }
-
-                    let fileUrl = "";
-                    if (file) {
-                        const formData = new FormData();
-                        formData.append("file", file);
-                        formData.append("upload_preset", UPLOAD_PRESET);
-
-                        const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`, {
-                            method: "POST",
-                            body: formData
-                        });
-                        const data = await res.json();
-                        if (!res.ok) throw new Error(data.error?.message || "File upload failed");
-                        fileUrl = data.secure_url;
-                    }
-
-                    await addDoc(collection(db, "governance_docs"), {
-                        code: document.getElementById("docCode").value.trim(),
-                        title: document.getElementById("docTitle").value.trim(),
-                        category: document.getElementById("docCategory").value,
-                        branch: document.getElementById("docBranch").value,
-                        status: document.getElementById("docStatus").value,
-                        link: (document.getElementById("docLink").value || "").trim(),
-                        fileUrl: fileUrl,
-                        description: document.getElementById("docDesc").value.trim(),
-                        createdAt: serverTimestamp()
-                    });
-
-                    showToast("LSC file saved!");
-                    govDocForm.reset();
-                    syncDocStatusOptions();
-                    await loadAllData();
-                } catch (err) {
-                    console.error(err);
-                    showToast("Save failed: " + err.message);
-                } finally {
-                    if (btn) {
-                        btn.disabled = false;
-                        btn.textContent = "Save LSC File";
-                    }
-                }
-            });
-        }
-
-        // --- FAQ FILTERS, SEARCH, SAVE & ADD ---
-        document.querySelectorAll("#faqFilters .filter-pill").forEach((pill) => {
-            pill.addEventListener("click", () => {
-                document.querySelectorAll("#faqFilters .filter-pill").forEach((p) => p.classList.remove("active"));
-                pill.classList.add("active");
-                faqStatusFilter = pill.dataset.faqStatus;
-                renderFaqs();
-            });
-        });
-        document.getElementById("faqSearch")?.addEventListener("input", renderFaqs);
-
-        document.body.addEventListener("click", async (e) => {
-            const saveFaqBtn = e.target.closest("[data-save-faq]");
-            if (!saveFaqBtn) return;
-            const id = saveFaqBtn.dataset.saveFaq;
-            const targetStatus = saveFaqBtn.dataset.faqTargetStatus || "published";
-            const textarea = document.querySelector(`.faq-answer-input[data-faq-id="${id}"]`);
-            const answer = (textarea?.value || "").trim();
-            if (!answer) {
-                showToast("Maglagay muna ng sagot bago i-publish.");
-                return;
-            }
-            saveFaqBtn.disabled = true;
-            try {
-                await updateDoc(doc(db, "faqs", id), { answer, status: targetStatus });
-                showToast("FAQ saved & published!");
-                await loadAllData();
-            } catch (err) {
-                console.error(err);
-                showToast("Save failed: " + err.message);
-            } finally {
-                saveFaqBtn.disabled = false;
-            }
-        });
-
-        const faqAdminForm = document.getElementById("faqAdminForm");
-        if (faqAdminForm) {
-            faqAdminForm.addEventListener("submit", async (e) => {
-                e.preventDefault();
-                const btn = document.getElementById("adminFaqSubmitBtn");
-                try {
-                    if (btn) { btn.disabled = true; btn.textContent = "Publishing..."; }
-                    await addDoc(collection(db, "faqs"), {
-                        question: document.getElementById("adminFaqQuestion").value.trim(),
-                        answer: document.getElementById("adminFaqAnswer").value.trim(),
-                        askedBy: "CAFA LSC",
-                        contactInfo: "",
-                        status: "published",
-                        createdAt: serverTimestamp()
-                    });
-                    showToast("FAQ published!");
-                    faqAdminForm.reset();
-                    await loadAllData();
-                } catch (err) {
-                    console.error(err);
-                    showToast("Failed: " + err.message);
-                } finally {
-                    if (btn) { btn.disabled = false; btn.textContent = "Publish FAQ"; }
-                }
-            });
-        }
-
-        const CORKBOARD_KEY = "cafa_corkboard_items_v1";
 
         function renderAdminCorkboard() {
             const container = document.getElementById("adminCorkboardList");
             if (!container) return;
-
             const items = JSON.parse(localStorage.getItem(CORKBOARD_KEY)) || [];
-            if (!items.length) {
-                container.innerHTML = `<div class="empty-state">No corkboard items yet in this browser.</div>`;
-                return;
-            }
-
-            container.innerHTML = items.map((item) => `
-                <article class="admin-card" style="padding: 1rem;">
-                    <div class="card-tag-row" style="margin-bottom: 0.5rem;">
-                        <span class="card-tag">${escapeHtml(item.type || "item")}</span>
-                        <button type="button" class="action-btn btn-delete" data-delete-corkboard="${escapeHtml(item.id)}">Delete</button>
-                    </div>
-                    ${item.type === "polaroid"
-                        ? `<img src="${escapeHtml(safeUrl(item.img, "CAFA_LSC.png"))}" alt="Submitted photo" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem;">
-                           <p class="card-meta">${escapeHtml(item.caption || "")}</p>`
-                        : `<p class="card-desc">${escapeHtml(item.text || "")}</p>`
-                    }
-                    <span class="card-meta" style="margin-top: 0.5rem;">By: ${escapeHtml(item.author || "Anonymous")}</span>
-                </article>
-            `).join("");
+            container.innerHTML = items.length ? items.map(i => `<article class="admin-card" style="padding:1rem;"><div class="card-tag-row"><span class="card-tag">${escapeHtml(i.type || "item")}</span><button type="button" class="action-btn btn-delete" data-delete-corkboard="${escapeHtml(i.id)}">Delete</button></div><p class="card-desc">${escapeHtml(i.text || i.caption || "")}</p></article>`).join("") : `<div class="empty-state">No corkboard items yet.</div>`;
         }
 
-        document.getElementById("refreshCorkboardBtn")?.addEventListener("click", () => {
-            renderAdminCorkboard();
-            showToast("Corkboard refreshed");
+        function renderRoomLogsAdmin() {
+            const grid = document.getElementById("adminRoomLogsGrid");
+            const q = (document.getElementById("rlSearch")?.value || "").trim().toLowerCase();
+            const filtered = roomLogs.filter(r => (rlStatusFilter === "all" || (r.status || "available").toLowerCase() === rlStatusFilter) && (!q || `${r.name} ${r.location} ${r.category}`.toLowerCase().includes(q)));
+            grid.innerHTML = filtered.length ? filtered.map(r => {
+                const st = (r.status || "available").toLowerCase();
+                return `<article class="admin-card"><div class="card-body"><div class="card-tag-row"><span class="card-tag">${escapeHtml(r.category || "ROOM")}</span><span class="status-badge-inline ${st === "available" ? "status-approved" : (st === "reserved" ? "status-pending" : "status-unclaimed")}">${escapeHtml(st)}</span></div><h3 class="card-title">${escapeHtml(r.name || "")}</h3><p class="card-meta">${escapeHtml(r.location || "")}</p><p class="card-desc">${escapeHtml(r.note || "")}</p><div class="card-actions"><button class="action-btn btn-approve" data-col="room_logs" data-id="${escapeHtml(r.id)}" data-status="available">Available</button><button class="action-btn btn-pending" data-col="room_logs" data-id="${escapeHtml(r.id)}" data-status="reserved">Reserved</button><button class="action-btn btn-unclaimed" data-col="room_logs" data-id="${escapeHtml(r.id)}" data-status="maintenance">Maintenance</button><button class="action-btn btn-delete" data-delete-col="room_logs" data-id="${escapeHtml(r.id)}">Delete</button></div></div></article>`;
+            }).join("") : `<div class="empty-state">No rooms found.</div>`;
+        }
+
+        function renderRoomInquiriesAdmin() {
+            const grid = document.getElementById("adminRoomInquiriesGrid");
+            const q = (document.getElementById("riSearch")?.value || "").trim().toLowerCase();
+            const filtered = roomInquiries.filter(inq => (riStatusFilter === "all" || (inq.status || "pending").toLowerCase() === riStatusFilter) && (!q || `${inq.fullName} ${inq.room} ${inq.orgProgram}`.toLowerCase().includes(q)));
+            grid.innerHTML = filtered.length ? filtered.map(inq => {
+                const st = (inq.status || "pending").toLowerCase();
+                return `<article class="admin-card"><div class="card-body"><div class="card-tag-row"><span class="card-tag">${escapeHtml(inq.room || "INQUIRY")}</span><span class="status-badge-inline status-${escapeHtml(st)}">${escapeHtml(st)}</span></div><h3 class="card-title">${escapeHtml(inq.fullName || "Unknown")}</h3><p class="card-meta">${escapeHtml(inq.date || "")} • ${escapeHtml(inq.time || "")}</p><div class="card-actions"><button class="action-btn btn-approve" data-col="room_reservations" data-id="${escapeHtml(inq.id)}" data-status="approved">Approve</button><button class="action-btn btn-unclaimed" data-col="room_reservations" data-id="${escapeHtml(inq.id)}" data-status="rejected">Reject</button><button class="action-btn btn-delete" data-delete-col="room_reservations" data-id="${escapeHtml(inq.id)}">Delete</button></div></div></article>`;
+            }).join("") : `<div class="empty-state">No reservation inquiries match your filter.</div>`;
+        }
+
+        onSnapshot(collection(db, "donations"), (s) => { donations = s.docs.map(d => ({ id: d.id, ...d.data() })); updateStats(); renderDonations(); });
+        onSnapshot(collection(db, "academic_resources"), (s) => { academicResources = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAcademicResources(); });
+        onSnapshot(collection(db, "room_logs"), (s) => { roomLogs = s.docs.map(d => ({ id: d.id, ...d.data() })); renderRoomLogsAdmin(); });
+        onSnapshot(collection(db, "room_reservations"), (s) => { roomInquiries = s.docs.map(d => ({ id: d.id, ...d.data() })); updateStats(); renderRoomInquiriesAdmin(); });
+
+        async function loadAllData() {
+            try {
+                const cols = ["artworks","lost_items","claim_requests","missing_reports","concerns","evaluations","governance_docs","faqs","donations","calendar_events","academic_resources","room_reservations"];
+                const snaps = await Promise.all(cols.map(c => getDocs(collection(db, c))));
+                [artworks, lostItems, claimRequests, missingReports, concerns, evaluations, govDocs, faqs, donations, calendarEvents, academicResources, roomInquiries] = snaps.map(s => s.docs.map(d => ({ id: d.id, ...d.data() })));
+                updateStats();
+                renderArtworks(); renderLostItems(); renderClaimRequests(); renderMissingReports();
+                renderConcerns(); renderEvaluations(); renderGovDocs(); renderFaqs(); renderDonations();
+                renderCalendarEvents(); renderAcademicResources(); renderRoomInquiriesAdmin();
+                const [cfgSnap, recSnap] = await Promise.all([getDoc(doc(db, "site_settings", "evaluation_config")), getDocs(collection(db, "evaluation_receipts"))]);
+                if (cfgSnap.exists()) evalConfig = { ...evalConfig, ...cfgSnap.data() };
+                evalReceipts = recSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+                document.getElementById("evalReceiptCount").textContent = `Recorded 1-time receipts: ${evalReceipts.length}`;
+                syncEvalConfigForm();
+            } catch (err) {
+                console.error("Failed to load admin data:", err);
+                showToast("Failed to load some data. Check connection.");
+            }
+        }
+
+        document.body.addEventListener("click", async (e) => {
+            try {
+                const up = e.target.closest("[data-col][data-status]");
+                if (up) { await updateDoc(doc(db, up.dataset.col, up.dataset.id), { status: up.dataset.status }); showToast("Status updated"); return loadAllData(); }
+                const del = e.target.closest("[data-delete-col]");
+                if (del && confirm("Delete record?")) { await deleteDoc(doc(db, del.dataset.deleteCol, del.dataset.id)); showToast("Deleted"); return loadAllData(); }
+                const faqBtn = e.target.closest("[data-save-faq]");
+                if (faqBtn) {
+                    const ans = (document.querySelector(`.faq-answer-input[data-faq-id="${faqBtn.dataset.saveFaq}"]`)?.value || "").trim();
+                    if (!ans) return showToast("Enter an answer first.");
+                    await updateDoc(doc(db, "faqs", faqBtn.dataset.saveFaq), { answer: ans, status: "published" });
+                    showToast("FAQ published!"); return loadAllData();
+                }
+                const cbDel = e.target.closest("[data-delete-corkboard]");
+                if (cbDel && confirm("Remove corkboard item?")) {
+                    const items = (JSON.parse(localStorage.getItem(CORKBOARD_KEY)) || []).filter(i => i.id !== cbDel.dataset.deleteCorkboard);
+                    localStorage.setItem(CORKBOARD_KEY, JSON.stringify(items)); renderAdminCorkboard();
+                    showToast("Corkboard item removed");
+                }
+            } catch (err) {
+                console.error("Action failed:", err);
+                showToast("Action failed. Please try again.");
+            }
         });
 
-        document.body.addEventListener("click", (e) => {
-            const delBtn = e.target.closest("[data-delete-corkboard]");
-            if (!delBtn) return;
-            const id = delBtn.dataset.deleteCorkboard;
-            if (!confirm("Remove this item from the corkboard?")) return;
-            const items = JSON.parse(localStorage.getItem(CORKBOARD_KEY)) || [];
-            const updated = items.filter((i) => i.id !== id);
-            localStorage.setItem(CORKBOARD_KEY, JSON.stringify(updated));
-            renderAdminCorkboard();
-            showToast("Corkboard item removed");
+        const bindPills = (sel, setter, render) => document.querySelectorAll(sel).forEach(p => p.addEventListener("click", () => {
+            document.querySelectorAll(sel).forEach(x => x.classList.remove("active")); p.classList.add("active"); setter(p); render();
+        }));
+        bindPills("#artFilters .filter-pill", p => artFilter = p.dataset.filter, renderArtworks);
+        bindPills("#lfFilters .filter-pill", p => lfFilter = p.dataset.filter, renderLostItems);
+        bindPills("#claimFilters .filter-pill", p => claimFilter = p.dataset.claimStatus, renderClaimRequests);
+        bindPills("#missingFilters .filter-pill", p => missingFilter = p.dataset.missingStatus, renderMissingReports);
+        bindPills("#concernFilters .filter-pill", p => concernFilter = p.dataset.filter, renderConcerns);
+        bindPills("#donationFilters .filter-pill", p => donationFilter = p.dataset.filter, renderDonations);
+        bindPills("#docCatFilters .filter-pill", p => docCatFilter = p.dataset.docCat, renderGovDocs);
+        bindPills("#docStatusFilters .filter-pill", p => docStatusFilter = p.dataset.docStatus, renderGovDocs);
+        bindPills("#faqFilters .filter-pill", p => faqStatusFilter = p.dataset.faqStatus, renderFaqs);
+        bindPills("#evFilters .filter-pill", p => evScopeFilter = p.dataset.evScope, renderCalendarEvents);
+        bindPills("#resTypeFilters .filter-pill", p => resTypeFilter = p.dataset.resType, renderAcademicResources);
+        bindPills("#roomLogFilters .filter-pill", p => rlStatusFilter = p.dataset.rlStatus, renderRoomLogsAdmin);
+        bindPills("#roomInqFilters .filter-pill", p => riStatusFilter = p.dataset.riStatus, renderRoomInquiriesAdmin);
+
+        document.querySelectorAll("#lfSubTabs .filter-pill").forEach(b => b.addEventListener("click", () => {
+            document.querySelectorAll("#lfSubTabs .filter-pill").forEach(x => x.classList.remove("active")); b.classList.add("active");
+            const v = b.dataset.lfView;
+            document.getElementById("lfItemsView").style.display = v === "items" ? "block" : "none";
+            document.getElementById("lfClaimsView").style.display = v === "claims" ? "block" : "none";
+            document.getElementById("lfMissingView").style.display = v === "missing" ? "block" : "none";
+        }));
+        document.querySelectorAll("#roomAdminSubTabs .filter-pill").forEach(b => b.addEventListener("click", () => {
+            document.querySelectorAll("#roomAdminSubTabs .filter-pill").forEach(x => x.classList.remove("active")); b.classList.add("active");
+            const v = b.dataset.roomView;
+            document.getElementById("roomLogsAdminView").style.display = v === "logs" ? "block" : "none";
+            document.getElementById("roomInquiriesAdminView").style.display = v === "inquiries" ? "block" : "none";
+        }));
+
+        [["artSearch",renderArtworks],["lfSearch",renderLostItems],["claimSearch",renderClaimRequests],["missingSearch",renderMissingReports],["concernSearch",renderConcerns],["evalSearch",renderEvaluations],["docSearch",renderGovDocs],["faqSearch",renderFaqs],["donationSearch",renderDonations],["evSearch",renderCalendarEvents],["resSearch",renderAcademicResources],["rlSearch",renderRoomLogsAdmin],["riSearch",renderRoomInquiriesAdmin]].forEach(([id, fn]) => document.getElementById(id)?.addEventListener("input", fn));
+
+        const docCategoryEl = document.getElementById("docCategory"), docStatusEl = document.getElementById("docStatus");
+        const syncDocStatusOptions = () => {
+            docStatusEl.innerHTML = docCategoryEl.value.toLowerCase() === "memorandum"
+                ? `<option value="active">Active / In Effect</option><option value="draft">Draft</option><option value="superseded">Superseded</option><option value="archived">Archived</option>`
+                : `<option value="ongoing">On Going</option><option value="completed">Completed</option><option value="not-started">Not Started</option><option value="archived">Archived</option>`;
+        };
+        docCategoryEl?.addEventListener("change", syncDocStatusOptions); syncDocStatusOptions();
+
+        async function uploadOptionalFile(input) {
+            const f = input?.files?.[0];
+            if (!f) return "";
+            const fd = new FormData(); fd.append("file", f); fd.append("upload_preset", UPLOAD_PRESET);
+            const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`, { method: "POST", body: fd });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error?.message || "Upload failed");
+            return data.secure_url;
+        }
+
+        document.getElementById("govDocForm")?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            try {
+                const fileUrl = await uploadOptionalFile(document.getElementById("docFile"));
+                await addDoc(collection(db, "governance_docs"), { code: docCode.value.trim(), title: docTitle.value.trim(), category: docCategory.value, branch: docBranch.value, status: docStatus.value, link: docLink.value.trim(), fileUrl, description: docDesc.value.trim(), createdAt: serverTimestamp() });
+                showToast("LSC file saved!"); e.target.reset(); syncDocStatusOptions(); loadAllData();
+            } catch (err) { console.error(err); showToast("Failed to save LSC file."); }
         });
+        document.getElementById("resourceItemForm")?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            try {
+                const fileUrl = await uploadOptionalFile(document.getElementById("resFile"));
+                await addDoc(collection(db, "academic_resources"), { title: resTitle.value.trim(), type: resType.value, category: resCategory.value.trim(), program: resProgram.value, link: resLink.value.trim(), fileUrl, description: resDesc.value.trim(), createdAt: serverTimestamp() });
+                showToast("Resource saved!"); e.target.reset();
+            } catch (err) { console.error(err); showToast("Failed to save resource."); }
+        });
+        document.getElementById("faqAdminForm")?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            try {
+                await addDoc(collection(db, "faqs"), { question: adminFaqQuestion.value.trim(), answer: adminFaqAnswer.value.trim(), askedBy: "CAFA LSC", status: "published", createdAt: serverTimestamp() });
+                showToast("FAQ published!"); e.target.reset(); loadAllData();
+            } catch (err) { console.error(err); showToast("Failed to publish FAQ."); }
+        });
+        document.getElementById("calendarEventForm")?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            try {
+                await addDoc(collection(db, "calendar_events"), { title: evTitle.value.trim(), date: evDate.value, time: evTime.value.trim(), scope: evScope.value, venue: evVenue.value.trim(), status: evStatus.value, description: evDesc.value.trim(), createdAt: serverTimestamp() });
+                showToast("Event added!"); e.target.reset(); loadAllData();
+            } catch (err) { console.error(err); showToast("Failed to add event."); }
+        });
+        document.getElementById("roomLogForm")?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            try {
+                await addDoc(collection(db, "room_logs"), { name: rlName.value.trim(), location: rlLocation.value.trim(), category: rlCategory.value.trim(), status: rlStatus.value, note: rlNote.value.trim(), updatedAt: serverTimestamp() });
+                showToast("Room added!"); e.target.reset();
+            } catch (err) { console.error(err); showToast("Failed to add room."); }
+        });
+        document.getElementById("evalConfigForm")?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            try {
+                await setDoc(doc(db, "site_settings", "evaluation_config"), { termLabel: evalTermInput.value.trim(), startDate: evalStartDate.value, endDate: evalEndDate.value, isOpen: evalIsOpenSelect.value === "true", updatedAt: serverTimestamp() }, { merge: true });
+                showToast("Evaluation window saved!"); loadAllData();
+            } catch (err) { console.error(err); showToast("Failed to save evaluation settings."); }
+        });
+        document.getElementById("clearEvalReceiptsBtn")?.addEventListener("click", async () => {
+            if (!confirm("Reset receipts?")) return;
+            try {
+                const snap = await getDocs(collection(db, "evaluation_receipts"));
+                await Promise.all(snap.docs.map(d => deleteDoc(doc(db, "evaluation_receipts", d.id))));
+                showToast("Receipts reset!"); loadAllData();
+            } catch (err) { console.error(err); showToast("Failed to reset receipts."); }
+        });
+        document.getElementById("refreshCorkboardBtn")?.addEventListener("click", () => { renderAdminCorkboard(); showToast("Corkboard refreshed"); });
+        document.getElementById("refreshBtn")?.addEventListener("click", () => { setDrawerOpen(false); showToast("Refreshing..."); loadAllData(); });
 
         renderAdminCorkboard();
         loadAllData();

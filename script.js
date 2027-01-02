@@ -1,6 +1,47 @@
 /* ==========================================
    BULSU CAFA LSC WEBSITE - MAIN SCRIPT
 =========================================== */
+const THEME_STORAGE_KEY = "cafa_theme_mode";
+
+function getPreferredTheme() {
+    try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved === "light" || saved === "dark") return saved;
+    } catch (_) {}
+    return window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark";
+}
+
+function applyTheme(theme, { persist = true } = {}) {
+    const normalized = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", normalized);
+
+    if (persist) {
+        try {
+            localStorage.setItem(THEME_STORAGE_KEY, normalized);
+        } catch (_) {}
+    }
+
+    const btn = document.getElementById("themeToggle");
+    if (btn) {
+        const isLight = normalized === "light";
+        btn.setAttribute("aria-pressed", String(isLight));
+        btn.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+        const icon = btn.querySelector(".theme-icon");
+        const label = btn.querySelector(".theme-label");
+        if (icon) icon.textContent = isLight ? "🌙" : "☀";
+        if (label) label.textContent = isLight ? "Dark" : "Light";
+    }
+}
+
+applyTheme(getPreferredTheme(), { persist: false });
+
+document.addEventListener("DOMContentLoaded", () => {
+    applyTheme(getPreferredTheme(), { persist: false });
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "dark";
+        applyTheme(current === "light" ? "dark" : "light", { persist: true });
+    });
+});
 document.addEventListener("DOMContentLoaded", () => {
     // 1. Mobile Hamburger Menu
     const hamburger = document.getElementById("hamburger");
@@ -8,85 +49,146 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (hamburger && navMenu) {
         hamburger.addEventListener("click", () => {
-            navMenu.classList.toggle("open");
-            hamburger.classList.toggle("active");
+            const isOpen = navMenu.classList.toggle("open");
+            hamburger.classList.toggle("active", isOpen);
+            hamburger.setAttribute("aria-expanded", String(isOpen));
         });
     }
 
     document.querySelectorAll(".nav-link").forEach((link) => {
         link.addEventListener("click", () => {
-            if (navMenu) navMenu.classList.remove("open", "active", "show");
-            if (hamburger) hamburger.classList.remove("active");
+            navMenu?.classList.remove("open", "active", "show");
+            hamburger?.classList.remove("active");
+            hamburger?.setAttribute("aria-expanded", "false");
         });
     });
 
-    // 2. Multi-Page Tab Switching (Single Clean Handler)
+    // 2. Multi-Page Tab Switching (Persist Current Section on Refresh)
+    const STORAGE_KEY = "cafa_active_section";
     const allSections = document.querySelectorAll("section[id]");
     const pageLinks = document.querySelectorAll('a[href^="#"]');
     let updateCoverflowFn = null;
 
-    function showPage(pageId) {
-        const target = document.getElementById(pageId);
+    if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+    }
+
+    function getValidSectionId(rawId) {
+        if (!rawId) return null;
+        const cleanId = rawId.replace(/^#/, "").trim();
+        const el = document.getElementById(cleanId);
+        return el && el.tagName === "SECTION" ? cleanId : null;
+    }
+
+    function showPage(pageId, { updateHash = true, scroll = true } = {}) {
+        const validId = getValidSectionId(pageId) || "home";
+        const target = document.getElementById(validId);
         if (!target) return;
 
         allSections.forEach((sec) => sec.classList.remove("active-page"));
         target.classList.add("active-page");
 
         document.querySelectorAll(".nav-link").forEach((link) => {
-            link.classList.toggle("active", link.getAttribute("href") === `#${pageId}`);
+            link.classList.toggle("active", link.getAttribute("href") === `#${validId}`);
         });
 
-        if (pageId === "events" && typeof updateCoverflowFn === "function") {
+        try {
+            sessionStorage.setItem(STORAGE_KEY, validId);
+        } catch (_) {}
+
+        if (updateHash && window.location.hash !== `#${validId}`) {
+            history.replaceState(null, "", `#${validId}`);
+        }
+
+        if (validId === "events" && typeof updateCoverflowFn === "function") {
             setTimeout(updateCoverflowFn, 50);
         }
 
-        window.scrollTo({ top: 0, behavior: "instant" });
+        if (scroll) {
+            window.scrollTo({ top: 0, behavior: "instant" });
+        }
     }
 
     pageLinks.forEach((link) => {
         link.addEventListener("click", (e) => {
             const href = link.getAttribute("href");
-            if (href && href.length > 1) {
-                const pageId = href.substring(1);
-                const targetEl = document.getElementById(pageId);
-                if (targetEl && targetEl.tagName === "SECTION") {
-                    e.preventDefault();
-                    showPage(pageId);
-                    if (navMenu) navMenu.classList.remove("open", "active");
-                }
+            if (!href || href.length <= 1) return;
+
+            const sectionId = getValidSectionId(href.slice(1));
+            if (sectionId) {
+                e.preventDefault();
+                showPage(sectionId, { updateHash: true, scroll: true });
+                navMenu?.classList.remove("open", "active", "show");
+                hamburger?.classList.remove("active");
+                hamburger?.setAttribute("aria-expanded", "false");
             }
         });
     });
 
-    // Default: Home lang ang nakikita pag-load
-    showPage("home");
+    function restoreCurrentSection() {
+        let savedId = null;
+        try {
+            savedId = sessionStorage.getItem(STORAGE_KEY);
+        } catch (_) {}
 
-    // 3. FAQ Accordion
-    const faqItems = document.querySelectorAll(".faq-item");
-    faqItems.forEach((item) => {
-        const question = item.querySelector(".faq-question");
-        question?.addEventListener("click", () => {
+        const hashId = getValidSectionId(window.location.hash);
+        const initialId = hashId || getValidSectionId(savedId) || "home";
+        showPage(initialId, { updateHash: false, scroll: true });
+    }
+
+    restoreCurrentSection();
+
+    window.addEventListener("hashchange", () => {
+        const hashId = getValidSectionId(window.location.hash);
+        if (hashId) {
+            showPage(hashId, { updateHash: false, scroll: true });
+        }
+    });
+
+    window.addEventListener("pageshow", (e) => {
+        if (e.persisted) {
+            restoreCurrentSection();
+        }
+    });
+
+    // 3. FAQ Accordion (delegated for dynamic/Firestore FAQs)
+    const faqList = document.getElementById("faqList");
+    if (faqList && faqList.dataset.accordionBound !== "true") {
+        faqList.dataset.accordionBound = "true";
+        faqList.addEventListener("click", (e) => {
+            const question = e.target.closest(".faq-question");
+            if (!question) return;
+            const item = question.closest(".faq-item");
+            if (!item) return;
+
             const isOpen = item.classList.contains("open") || item.classList.contains("active");
-            faqItems.forEach((other) => other.classList.remove("open", "active"));
+            faqList.querySelectorAll(".faq-item").forEach((other) => {
+                other.classList.remove("open", "active");
+                const otherIcon = other.querySelector(".faq-icon");
+                if (otherIcon) otherIcon.textContent = "+";
+            });
+
             if (!isOpen) {
                 item.classList.add("open", "active");
+                const icon = question.querySelector(".faq-icon");
+                if (icon) icon.textContent = "−";
             }
         });
-    });
+    }
 
     // 4. Coverflow Carousel (Student Art Gallery inside #events)
     const track = document.getElementById("coverflowTrack");
-    const cards = Array.from(document.querySelectorAll(".cf-card"));
     const cfPrevBtn = document.getElementById("cfPrev");
     const cfNextBtn = document.getElementById("cfNext");
-    let current = Math.floor(cards.length / 2);
+    let current = 0;
 
     function updateCoverflow() {
+        const cards = Array.from(document.querySelectorAll("#coverflowTrack .cf-card"));
         const total = cards.length;
-        if (total === 0) return;
+        if (!total) return;
 
-        const isMobile = window.innerWidth <= 600;
-        const spread = isMobile ? 135 : 215;
+        current = ((current % total) + total) % total;
+        const spread = window.innerWidth <= 600 ? 135 : 215;
 
         cards.forEach((card, i) => {
             let offset = i - current;
@@ -100,86 +202,70 @@ document.addEventListener("DOMContentLoaded", () => {
                 card.style.opacity = "0";
                 card.style.pointerEvents = "none";
                 card.style.transform = `translateX(${offset * spread}px) scale(0.6)`;
-                card.style.zIndex = 0;
+                card.style.zIndex = "0";
             } else {
                 const translateX = offset * spread;
                 const scale = offset === 0 ? 1.05 : abs === 1 ? 0.86 : 0.72;
                 const rotateY = offset * -14;
                 const opacity = offset === 0 ? 1 : abs === 1 ? 0.82 : 0.45;
 
-                card.style.opacity = opacity;
+                card.style.opacity = String(opacity);
                 card.style.pointerEvents = "auto";
-                card.style.zIndex = 10 - abs;
+                card.style.zIndex = String(10 - abs);
                 card.style.transform = `translateX(${translateX}px) scale(${scale}) rotateY(${rotateY}deg)`;
             }
         });
     }
 
-    if (cards.length > 0) {
+    if (track) {
+        const initialCards = track.querySelectorAll(".cf-card");
+        current = Math.floor(initialCards.length / 2);
         updateCoverflowFn = updateCoverflow;
         updateCoverflow();
         window.addEventListener("resize", updateCoverflow);
 
         cfPrevBtn?.addEventListener("click", () => {
-            current = (current - 1 + cards.length) % cards.length;
+            const total = track.querySelectorAll(".cf-card").length;
+            if (!total) return;
+            current = (current - 1 + total) % total;
             updateCoverflow();
         });
 
         cfNextBtn?.addEventListener("click", () => {
-            current = (current + 1) % cards.length;
+            const total = track.querySelectorAll(".cf-card").length;
+            if (!total) return;
+            current = (current + 1) % total;
             updateCoverflow();
         });
 
-        cards.forEach((card, i) => {
-            card.addEventListener("click", () => {
-                if (i !== current) {
-                    current = i;
-                    updateCoverflow();
-                }
-            });
+        track.addEventListener("click", (e) => {
+            const card = e.target.closest(".cf-card");
+            if (!card) return;
+            const cards = Array.from(track.querySelectorAll(".cf-card"));
+            const idx = cards.indexOf(card);
+            if (idx !== -1 && idx !== current) {
+                current = idx;
+                updateCoverflow();
+            }
         });
 
         let startX = 0;
-        track?.addEventListener("touchstart", (e) => {
+        track.addEventListener("touchstart", (e) => {
             startX = e.touches[0].clientX;
         }, { passive: true });
 
-        track?.addEventListener("touchend", (e) => {
+        track.addEventListener("touchend", (e) => {
+            const total = track.querySelectorAll(".cf-card").length;
+            if (!total) return;
             const diff = e.changedTouches[0].clientX - startX;
             if (Math.abs(diff) > 45) {
-                current = diff < 0
-                    ? (current + 1) % cards.length
-                    : (current - 1 + cards.length) % cards.length;
+                current = diff < 0 ? (current + 1) % total : (current - 1 + total) % total;
                 updateCoverflow();
             }
         });
     }
 
-    // 5. Category Filters (#student-gallery-all)
-    const galleryFilterBtns = document.querySelectorAll("#galleryFilters .filter-pill");
-    const gridCards = document.querySelectorAll(".art-grid-card");
-
-    galleryFilterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            galleryFilterBtns.forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-
-            const filter = (btn.dataset.filter || "all").toLowerCase();
-            gridCards.forEach((card) => {
-                const match = filter === "all" || (card.dataset.category || "").toLowerCase() === filter;
-                card.classList.toggle("hidden", !match);
-            });
-
-            if (typeof window.renderSalonWall === "function" && Array.isArray(window.artworksData)) {
-                const filtered = filter === "all"
-                    ? window.artworksData
-                    : window.artworksData.filter((a) => (a.category || "").toLowerCase() === filter);
-                window.renderSalonWall(filtered);
-            }
-        });
-    });
-
-    // 6. Artwork Lightbox Modal (Compatible with .open-art-modal, #salonGalleryGrid & #salonWall)
+    // 5. Artwork Lightbox Modal
     const modal = document.getElementById("artModal");
     const modalImg = document.getElementById("modalImg");
     const modalTitle = document.getElementById("modalTitle");
@@ -197,7 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (modalFrame) modalFrame.className = `modal-frame ${frameStyle}`;
         if (modalImg) {
             modalImg.src = art.image || "";
-            modalImg.alt = art.title || "";
+            modalImg.alt = art.title || "Artwork";
         }
         if (modalCategory) modalCategory.textContent = art.category || "Artwork";
         if (modalTitle) modalTitle.textContent = art.title || "Untitled";
@@ -234,6 +320,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const card = btn.closest("[data-title]");
         if (!card) return;
 
+        const href = btn.getAttribute("href");
+        if (href && /^https?:\/\//i.test(href)) return;
+
+        e.preventDefault();
         e.stopPropagation();
         const img = card.querySelector("img");
         const frameStyle = card.classList.contains("frame-dark") ? "frame-dark" : "frame-gold";
@@ -253,11 +343,8 @@ document.addEventListener("DOMContentLoaded", () => {
     modal?.addEventListener("click", (e) => {
         if (e.target === modal) closeModal();
     });
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeModal();
-    });
 
-    // 6B. Salon Wall Gallery Renderer (Static #salonGalleryGrid + Dynamic #salonWall)
+    // 5B. Salon Wall Gallery Renderer
     const SALON_PATTERN = [
         { size: "size-md", style: "frame-dark" },
         { size: "size-lg", style: "frame-gold" },
@@ -274,8 +361,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelectorAll("#salonGalleryGrid .salon-frame").forEach((frame) => {
             const btn = frame.querySelector(".salon-hit");
             if (!btn) return;
-            const frameStyle = frame.classList.contains("frame-dark") ? "frame-dark" : "frame-gold";
-            btn.dataset.frameStyle = frameStyle;
+            btn.dataset.frameStyle = frame.classList.contains("frame-dark") ? "frame-dark" : "frame-gold";
         });
     }
 
@@ -317,60 +403,7 @@ document.addEventListener("DOMContentLoaded", () => {
         window.renderSalonWall(window.artworksData);
     }
 
-    // 7. Lost Item Report Form Handler (OWLways Found)
-    const lostForm = document.getElementById("lostItemForm");
-    const reportSuccess = document.getElementById("reportSuccessMsg");
-
-    if (lostForm) {
-        lostForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            if (reportSuccess) reportSuccess.style.display = "block";
-            lostForm.reset();
-        });
-    }
-
-    // 8. Found Items Search & Status Filter (OWLways Found)
-    const searchInput = document.getElementById("foundSearchInput");
-    const foundFilterBtns = document.querySelectorAll("#foundFilters .filter-pill");
-    const foundCards = document.querySelectorAll(".found-card");
-    const emptyMsg = document.getElementById("foundEmptyMsg");
-    let activeStatus = "all";
-
-    function filterFoundItems() {
-        const query = (searchInput?.value || "").trim().toLowerCase();
-        let visibleCount = 0;
-
-        foundCards.forEach((card) => {
-            const status = card.dataset.status;
-            const searchText = `${card.dataset.search || ""} ${card.textContent}`.toLowerCase();
-            const matchesStatus = activeStatus === "all" || status === activeStatus;
-            const matchesQuery = !query || searchText.includes(query);
-
-            if (matchesStatus && matchesQuery) {
-                card.classList.remove("hidden");
-                visibleCount++;
-            } else {
-                card.classList.add("hidden");
-            }
-        });
-
-        if (emptyMsg) {
-            emptyMsg.style.display = visibleCount === 0 ? "block" : "none";
-        }
-    }
-
-    foundFilterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            foundFilterBtns.forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            activeStatus = btn.dataset.status;
-            filterFoundItems();
-        });
-    });
-
-    searchInput?.addEventListener("input", filterFoundItems);
-
-    // 9. Interactive Events Calendar (#events-calendar)
+    // 6. Interactive Events Calendar (#events-calendar)
     const monthYearEl = document.getElementById("calMonthYear");
     const daysGrid = document.getElementById("calendarDays");
     const calPrevBtn = document.getElementById("calPrevBtn");
@@ -382,7 +415,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const detailMeta = document.getElementById("calDetailMeta");
     const detailDesc = document.getElementById("calDetailDesc");
 
-    if (daysGrid) {
+    if (daysGrid && monthYearEl) {
         const eventsData = {
             "2026-10-11": {
                 badge: "Workshop",
@@ -422,17 +455,17 @@ document.addEventListener("DOMContentLoaded", () => {
         function showDetails(dateKey, day, month, year) {
             const event = eventsData[dateKey];
             if (event) {
-                detailBadge.textContent = event.badge;
-                detailTitle.textContent = event.title;
-                detailDate.textContent = event.date;
-                detailMeta.textContent = event.meta;
-                detailDesc.textContent = event.desc;
+                if (detailBadge) detailBadge.textContent = event.badge;
+                if (detailTitle) detailTitle.textContent = event.title;
+                if (detailDate) detailDate.textContent = event.date;
+                if (detailMeta) detailMeta.textContent = event.meta;
+                if (detailDesc) detailDesc.textContent = event.desc;
             } else {
-                detailBadge.textContent = "No Event";
-                detailTitle.textContent = "No Scheduled Event";
-                detailDate.textContent = `${monthNames[month]} ${day}, ${year}`;
-                detailMeta.textContent = "Check back for updates";
-                detailDesc.textContent = "There are no announcements or council events scheduled on this date yet.";
+                if (detailBadge) detailBadge.textContent = "No Event";
+                if (detailTitle) detailTitle.textContent = "No Scheduled Event";
+                if (detailDate) detailDate.textContent = `${monthNames[month]} ${day}, ${year}`;
+                if (detailMeta) detailMeta.textContent = "Check back for updates";
+                if (detailDesc) detailDesc.textContent = "There are no announcements or council events scheduled on this date yet.";
             }
         }
 
@@ -458,7 +491,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const dayEl = document.createElement("button");
                 dayEl.type = "button";
                 dayEl.className = "cal-day";
-                dayEl.textContent = day;
+                dayEl.textContent = String(day);
 
                 if (event) {
                     dayEl.classList.add("has-event");
@@ -473,7 +506,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 dayEl.addEventListener("click", () => {
                     selectedDateKey = dateKey;
-                    document.querySelectorAll(".cal-day").forEach((el) => el.classList.remove("active"));
+                    daysGrid.querySelectorAll(".cal-day").forEach((el) => el.classList.remove("active"));
                     dayEl.classList.add("active");
                     showDetails(dateKey, day, currentMonth, currentYear);
                 });
@@ -503,90 +536,65 @@ document.addEventListener("DOMContentLoaded", () => {
         renderCalendar();
     }
 
-    // 10. Student Concern Form Handler
-    const concernForm = document.getElementById("concernForm");
-    const concernSuccess = document.getElementById("concernSuccess");
-
-    if (concernForm && concernSuccess) {
-        concernForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            concernSuccess.style.display = "block";
-            concernForm.reset();
-            setTimeout(() => {
-                concernSuccess.style.display = "none";
-            }, 6000);
-        });
-    }
-
-    // 11. Governance Repository & Document Modal
+       // 7. Governance Repository Tabs & Document Modal
     const repoTabs = document.querySelectorAll(".repo-tab");
-    const repoCards = document.querySelectorAll(".repo-card");
-    const repoSearch = document.getElementById("repoSearch");
-    const repoEmpty = document.getElementById("repoEmpty");
-    let activeRepoCat = "memorandums";
+    const docModal = document.getElementById("docViewerModal");
+    const docFrame = document.getElementById("docViewerFrame");
+    const docCloseBtn = document.getElementById("docViewerClose");
 
-    function filterRepo() {
-        const query = (repoSearch?.value || "").trim().toLowerCase();
-        const memoGroup = document.querySelector('[data-group="memorandums"]');
-        let visibleCount = 0;
-
-        if (memoGroup) {
-            memoGroup.classList.toggle("hidden", activeRepoCat !== "memorandums");
-        }
-
-        repoCards.forEach((card) => {
-            const matchesCat = card.dataset.cat === activeRepoCat;
-            const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
-            const show = matchesCat && matchesQuery;
-            card.classList.toggle("hidden", !show);
-            if (show) visibleCount++;
-        });
-
-        if (repoEmpty) {
-            repoEmpty.style.display = visibleCount === 0 ? "block" : "none";
-        }
+    function normalizeRepoKey(val) {
+        return (val || "")
+            .toLowerCase()
+            .trim()
+            .replace(/s$/, ""); // e.g. "memorandums" -> "memorandum"
     }
 
     function setRepoCategory(cat) {
-        activeRepoCat = cat;
+        const key = normalizeRepoKey(cat || "all");
+
         repoTabs.forEach((tab) => {
-            tab.classList.toggle("active", tab.dataset.repoCat === cat);
+            const tabKey = normalizeRepoKey(tab.dataset.repoCat || tab.dataset.tab || tab.textContent);
+            const isMatch = key === "all" ? tabKey === "all" : tabKey === key || tabKey.includes(key);
+            tab.classList.toggle("active", isMatch);
         });
-        filterRepo();
+
+        const groups = document.querySelectorAll(".repo-group, .repo-subgroup");
+        if (groups.length) {
+            groups.forEach((group) => {
+                const groupKey = normalizeRepoKey(
+                    group.dataset.repoCat || group.dataset.group || group.dataset.category || group.id
+                );
+                const show = key === "all" || !groupKey || groupKey === key || groupKey.includes(key);
+                group.classList.toggle("hidden", !show);
+            });
+        }
+
+        document.querySelectorAll(".glass-folder, .repo-card").forEach((card) => {
+            const cardKey = normalizeRepoKey(
+                card.dataset.repoCat || card.dataset.category || card.dataset.group || card.dataset.type
+            );
+            const show = key === "all" || !cardKey || cardKey === key || cardKey.includes(key);
+            card.classList.toggle("hidden", !show);
+        });
     }
 
     repoTabs.forEach((tab) => {
-        tab.addEventListener("click", () => setRepoCategory(tab.dataset.repoCat));
+        tab.addEventListener("click", () => {
+            const cat = tab.dataset.repoCat || tab.dataset.tab || tab.textContent;
+            setRepoCategory(cat);
+        });
     });
-
-    if (repoSearch) {
-        repoSearch.addEventListener("input", filterRepo);
-    }
 
     document.querySelectorAll("[data-open-repo]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            setRepoCategory(btn.dataset.openRepo);
-        });
+        btn.addEventListener("click", () => setRepoCategory(btn.dataset.openRepo));
     });
 
-    if (repoCards.length) {
-        setRepoCategory("memorandums");
+    const activeRepoTab = document.querySelector(".repo-tab.active");
+    if (activeRepoTab || document.querySelector(".repo-group, .glass-folder")) {
+        setRepoCategory(
+            activeRepoTab?.dataset.repoCat || activeRepoTab?.dataset.tab || activeRepoTab?.textContent || "all"
+        );
     }
-
-    const docModal = document.getElementById("docViewerModal");
-    const docTitle = document.getElementById("docViewerTitle");
-    const docFrame = document.getElementById("docViewerFrame");
-    const docClose = document.getElementById("docViewerClose");
-
-    document.querySelectorAll(".btn-repo-view").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            if (!docModal || !docFrame || !docTitle) return;
-            docTitle.textContent = btn.dataset.title || "Document Preview";
-            docFrame.src = btn.dataset.url || "";
-            docModal.classList.add("open");
-            docModal.setAttribute("aria-hidden", "false");
-        });
-    });
 
     function closeDocModal() {
         if (!docModal || !docFrame) return;
@@ -595,14 +603,12 @@ document.addEventListener("DOMContentLoaded", () => {
         docFrame.src = "";
     }
 
-    if (docClose) docClose.addEventListener("click", closeDocModal);
-    if (docModal) {
-        docModal.addEventListener("click", (e) => {
-            if (e.target === docModal) closeDocModal();
-        });
-    }
+    docCloseBtn?.addEventListener("click", closeDocModal);
+    docModal?.addEventListener("click", (e) => {
+        if (e.target === docModal) closeDocModal();
+    });
 
-    // 12. Navbar Expanding Search Bar (Single Clean Handler)
+    // 8. Navbar Expanding Search Bar
     const navSearch = document.getElementById("navSearch");
     const navSearchBtn = document.getElementById("navSearchBtn");
     const navSearchInput = document.getElementById("navSearchInput");
@@ -676,27 +682,15 @@ document.addEventListener("DOMContentLoaded", () => {
             navSearchInput.value = "";
             closeNavSearch();
         });
-
-        document.addEventListener("click", (e) => {
-            if (!navSearch.contains(e.target)) {
-                closeNavSearch();
-            }
-        });
-
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") closeNavSearch();
-        });
     }
 
-    // 13. CAFA LSC Officer Evaluation Handler
-    const evalSliders = [
+    // 9. Officer Evaluation Slider Labels
+    [
         { input: "rateLeadership", output: "scoreLeadership" },
         { input: "rateComm", output: "scoreComm" },
         { input: "rateTransparency", output: "scoreTransparency" },
         { input: "rateService", output: "scoreService" }
-    ];
-
-    evalSliders.forEach(({ input, output }) => {
+    ].forEach(({ input, output }) => {
         const slider = document.getElementById(input);
         const label = document.getElementById(output);
         if (slider && label) {
@@ -706,27 +700,25 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    const officerEvalForm = document.getElementById("officerEvalForm");
-    const evalSuccess = document.getElementById("evalSuccess");
+    // 10. Universal Custom Select Helper + Clipping Guard
+    function setDropdownClipState(wrapper, isOpen) {
+        [
+            wrapper.closest(".report-form-wrapper"),
+            wrapper.closest(".lost-form"),
+            wrapper.closest(".form-row"),
+            wrapper.closest(".form-group")
+        ].forEach((el) => el?.classList.toggle("has-dropdown-open", isOpen));
+    }
 
-    if (officerEvalForm && evalSuccess) {
-        officerEvalForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            evalSuccess.style.display = "block";
-            officerEvalForm.reset();
-
-            evalSliders.forEach(({ output }) => {
-                const label = document.getElementById(output);
-                if (label) label.textContent = "4 / 5";
-            });
-
-            setTimeout(() => {
-                evalSuccess.style.display = "none";
-            }, 6000);
+    function closeAllDropdowns(except = null) {
+        document.querySelectorAll(".custom-select.open, .cafa-custom-select.open").forEach((el) => {
+            if (el === except) return;
+            el.classList.remove("open");
+            el.querySelector(".custom-select-trigger")?.setAttribute("aria-expanded", "false");
+            setDropdownClipState(el, false);
         });
     }
 
-    // 14. Universal Custom Aesthetic Dropdown Handler
     document.querySelectorAll(".custom-select").forEach((customSelect) => {
         const trigger = customSelect.querySelector(".custom-select-trigger");
         const valueLabel = customSelect.querySelector(".custom-select-value");
@@ -738,21 +730,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         trigger.addEventListener("click", (e) => {
             e.stopPropagation();
-            document.querySelectorAll(".custom-select.open").forEach((other) => {
-                if (other !== customSelect) {
-                    other.classList.remove("open");
-                    other.querySelector(".custom-select-trigger")?.setAttribute("aria-expanded", "false");
-                }
-            });
-
-            const isOpen = customSelect.classList.toggle("open");
-            trigger.setAttribute("aria-expanded", isOpen);
+            const isOpen = !customSelect.classList.contains("open");
+            closeAllDropdowns(customSelect);
+            customSelect.classList.toggle("open", isOpen);
+            trigger.setAttribute("aria-expanded", String(isOpen));
+            setDropdownClipState(customSelect, isOpen);
         });
 
         options.forEach((opt) => {
             opt.addEventListener("click", () => {
-                realSelect.value = opt.dataset.value;
-                valueLabel.textContent = opt.textContent;
+                realSelect.value = opt.dataset.value || "";
+                valueLabel.textContent = opt.textContent || defaultText;
                 valueLabel.classList.remove("placeholder");
 
                 options.forEach((o) => o.classList.remove("selected"));
@@ -760,137 +748,121 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 customSelect.classList.remove("open");
                 trigger.setAttribute("aria-expanded", "false");
+                setDropdownClipState(customSelect, false);
                 realSelect.dispatchEvent(new Event("change", { bubbles: true }));
             });
         });
 
-        const parentForm = customSelect.closest("form");
-        parentForm?.addEventListener("reset", () => {
+        customSelect.closest("form")?.addEventListener("reset", () => {
             valueLabel.textContent = defaultText;
             valueLabel.classList.add("placeholder");
             options.forEach((o) => o.classList.remove("selected"));
         });
     });
 
-    document.addEventListener("click", () => {
-        document.querySelectorAll(".custom-select.open").forEach((cs) => {
-            cs.classList.remove("open");
-            cs.querySelector(".custom-select-trigger")?.setAttribute("aria-expanded", "false");
-        });
-    });
-
-    // 15. OWLways Found — Flyby Animation on Click
-    const owlFlyby = document.getElementById("cafaOwlFlyby");
-
-    function triggerOwlFlyby() {
-        if (!owlFlyby) return;
-        owlFlyby.classList.remove("fly-active");
-        void owlFlyby.offsetWidth;
-        owlFlyby.classList.add("fly-active");
-    }
-
-    document.querySelectorAll('a[href="#lost-and-found"]').forEach((link) => {
-        link.addEventListener("click", () => {
-            triggerOwlFlyby();
-        });
-    });
-
-    const lostFoundSection = document.getElementById("lost-and-found");
-    if (lostFoundSection) {
-        lostFoundSection.addEventListener("click", (e) => {
-            if (e.target.closest("input, textarea, select")) return;
-            triggerOwlFlyby();
-        });
-    }
-});
-
-/* ============================================
-   GLOBAL CUSTOM SELECT AUTO-ENHANCER
-   ============================================ */
-(() => {
     function buildCustomSelect(select) {
-        if (select.closest('.custom-select') || select.dataset.enhanced === 'true') return;
-        select.dataset.enhanced = 'true';
+        if (select.closest(".custom-select, .cafa-custom-select") || select.dataset.enhanced === "true") return;
+        select.dataset.enhanced = "true";
 
-        const wrapper = document.createElement('div');
-        wrapper.className = 'cafa-custom-select';
+        const wrapper = document.createElement("div");
+        wrapper.className = "cafa-custom-select";
         select.parentNode.insertBefore(wrapper, select);
         wrapper.appendChild(select);
-        select.classList.add('sr-only-select');
+        select.classList.add("sr-only-select");
 
-        const trigger = document.createElement('button');
-        trigger.type = 'button';
-        trigger.className = 'custom-select-trigger';
-        trigger.setAttribute('aria-haspopup', 'listbox');
-        trigger.setAttribute('aria-expanded', 'false');
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "custom-select-trigger";
+        trigger.setAttribute("aria-haspopup", "listbox");
+        trigger.setAttribute("aria-expanded", "false");
 
-        const valueSpan = document.createElement('span');
-        valueSpan.className = 'custom-select-value';
+        const valueSpan = document.createElement("span");
+        valueSpan.className = "custom-select-value";
 
         const arrowSvg = `<svg class="custom-select-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
         trigger.appendChild(valueSpan);
-        trigger.insertAdjacentHTML('beforeend', arrowSvg);
+        trigger.insertAdjacentHTML("beforeend", arrowSvg);
 
-        const optionsList = document.createElement('ul');
-        optionsList.className = 'custom-select-options';
-        optionsList.setAttribute('role', 'listbox');
+        const optionsList = document.createElement("ul");
+        optionsList.className = "custom-select-options";
+        optionsList.setAttribute("role", "listbox");
 
         function syncOptions() {
-            optionsList.innerHTML = '';
+            optionsList.innerHTML = "";
             const selectedOpt = select.options[select.selectedIndex];
-            valueSpan.textContent = selectedOpt ? selectedOpt.textContent : 'Select option';
-            valueSpan.classList.toggle('placeholder', !selectedOpt || selectedOpt.value === '' || selectedOpt.disabled);
+            valueSpan.textContent = selectedOpt ? selectedOpt.textContent : "Select option";
+            valueSpan.classList.toggle("placeholder", !selectedOpt || selectedOpt.value === "" || selectedOpt.disabled);
 
             Array.from(select.options).forEach((opt) => {
-                if (opt.disabled && opt.value === '') return;
-                const li = document.createElement('li');
+                if (opt.disabled && opt.value === "") return;
+                const li = document.createElement("li");
                 li.textContent = opt.textContent;
                 li.dataset.value = opt.value;
-                li.setAttribute('role', 'option');
-                if (opt.selected) li.classList.add('selected');
+                li.setAttribute("role", "option");
+                if (opt.selected) li.classList.add("selected");
 
-                li.addEventListener('click', (e) => {
+                li.addEventListener("click", (e) => {
                     e.stopPropagation();
                     select.value = opt.value;
-                    select.dispatchEvent(new Event('change', { bubbles: true }));
+                    select.dispatchEvent(new Event("change", { bubbles: true }));
                     syncOptions();
-                    wrapper.classList.remove('open');
-                    trigger.setAttribute('aria-expanded', 'false');
+                    wrapper.classList.remove("open");
+                    trigger.setAttribute("aria-expanded", "false");
+                    setDropdownClipState(wrapper, false);
                 });
                 optionsList.appendChild(li);
             });
         }
 
-        trigger.addEventListener('click', (e) => {
+        trigger.addEventListener("click", (e) => {
             e.preventDefault();
             e.stopPropagation();
-            const isOpen = wrapper.classList.contains('open');
-            document.querySelectorAll('.cafa-custom-select.open, .custom-select.open').forEach((el) => {
-                el.classList.remove('open');
-                el.querySelector('.custom-select-trigger')?.setAttribute('aria-expanded', 'false');
-            });
-            if (!isOpen) {
-                wrapper.classList.add('open');
-                trigger.setAttribute('aria-expanded', 'true');
-            }
+            const isOpen = !wrapper.classList.contains("open");
+            closeAllDropdowns(wrapper);
+            wrapper.classList.toggle("open", isOpen);
+            trigger.setAttribute("aria-expanded", String(isOpen));
+            setDropdownClipState(wrapper, isOpen);
         });
 
         wrapper.appendChild(trigger);
         wrapper.appendChild(optionsList);
         syncOptions();
 
-        select.form?.addEventListener('reset', () => setTimeout(syncOptions, 0));
+        select.form?.addEventListener("reset", () => setTimeout(syncOptions, 0));
 
-        const observer = new MutationObserver(syncOptions);
-        observer.observe(select, { childList: true });
+        if (select.parentNode) {
+            const observer = new MutationObserver(syncOptions);
+            observer.observe(select, { childList: true });
+        }
     }
 
-    document.querySelectorAll('select').forEach(buildCustomSelect);
+    document.querySelectorAll("select").forEach(buildCustomSelect);
 
-    document.addEventListener('click', () => {
-        document.querySelectorAll('.cafa-custom-select.open').forEach((el) => {
-            el.classList.remove('open');
-            el.querySelector('.custom-select-trigger')?.setAttribute('aria-expanded', 'false');
-        });
+    // Unified Outside Click & Escape
+    document.addEventListener("click", (e) => {
+        if (navSearch && !navSearch.contains(e.target)) {
+            closeNavSearch();
+        }
+        if (!e.target.closest(".custom-select, .cafa-custom-select")) {
+            closeAllDropdowns();
+        }
     });
-})();
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            closeModal();
+            closeDocModal();
+            closeNavSearch();
+            closeAllDropdowns();
+        }
+    });
+
+    // 11. OWLways Found — Safe Hook
+    const owlFlyby = document.getElementById("cafaOwlFlyby");
+    window.triggerOwlFlyby = function triggerOwlFlyby() {
+        if (!owlFlyby) return;
+        owlFlyby.classList.remove("fly-active");
+        void owlFlyby.offsetWidth;
+        owlFlyby.classList.add("fly-active");
+    };
+});

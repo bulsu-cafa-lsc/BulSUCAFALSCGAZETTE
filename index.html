@@ -26,10 +26,11 @@
             <a href="#governance" class="nav-link">Governance</a>
             <a href="#officers" class="nav-link">Officers</a>
             <a href="#committees" class="nav-link">Committees</a>
-            <a href="#organizations" class="nav-link">Organizations</a>
+            <a href="#organizations" class="nav-link">Orgs</a>
             <a href="#events" class="nav-link">Events</a>
             <a href="#resources" class="nav-link">Resources</a>
             <a href="#lost-and-found" class="nav-link">Lost &amp; Found</a>
+            <a href="#room-reservation" class="nav-link">Rooms</a>
             <!-- Expanding Navbar Search -->
             <div class="nav-search" id="navSearch">
                 <input
@@ -55,6 +56,16 @@
             </div>
             <a href="https://alabsms.bulsu.edu.ph/home" target="_blank" rel="noopener noreferrer" class="btn-outline nav-cta">Student Portal</a>
         </nav>
+<button
+    type="button"
+    id="themeToggle"
+    class="theme-toggle-btn"
+    aria-label="Switch to light mode"
+    aria-pressed="false"
+>
+    <span class="theme-icon" aria-hidden="true">☀</span>
+    <span class="theme-label">Light</span>
+</button>
 
         <div class="mobile-nav-actions">
             <button type="button" class="mobile-search-toggle" id="mobileSearchToggle" aria-label="Search">
@@ -168,7 +179,7 @@
                 </div>
 
                 <div class="grid-2 docs-grid" style="margin-bottom: 5rem;">
-                    <div class="glass-card doc-card">
+                    <div class="glass-card doc-card glow-card glow-rose">
                         <span class="tag">Issuances</span>
                         <h3>Memorandums</h3>
                         <p>Official memos, announcements, and directives released by the CAFA Local Student Council.</p>
@@ -177,7 +188,7 @@
                         </div>
                     </div>
 
-                    <div class="glass-card doc-card">
+                    <div class="glass-card doc-card glow-card glow-emerald">
                         <span class="tag">Legislative</span>
                         <h3>Resolutions</h3>
                         <p>Formal council resolutions passed by the legislative body addressing student affairs and initiatives.</p>
@@ -186,7 +197,7 @@
                         </div>
                     </div>
 
-                    <div class="glass-card doc-card">
+                    <div class="glass-card doc-card glow-card glow-blue">
                         <span class="tag">Policy</span>
                         <h3>Ordinances</h3>
                         <p>Enacted college-wide guidelines, policies, and regulatory frameworks governing student activities.</p>
@@ -195,7 +206,7 @@
                         </div>
                     </div>
 
-                    <div class="glass-card doc-card">
+                    <div class="glass-card doc-card glow-card glow-amber">
                         <span class="tag gold">Fundraising</span>
                         <h3>Income-Generating Projects</h3>
                         <p>Official council merchandise, art kits, and fundraising initiatives supporting CAFA student programs.</p>
@@ -553,8 +564,8 @@
                     <!-- Row 0: Student Identifier (for 1x per semester enforcement) -->
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="evalStudentKey">Student Number or BulSU Email (1x per officer/term) *</label>
-                            <input type="text" id="evalStudentKey" placeholder="e.g., 2023123456 or name.bulsu@bulsu.edu.ph" required>
+                            <label for="evalStudentKey">Student Number *</label>
+                            <input type="text" id="evalStudentKey" placeholder="e.g., 2023123456" required>
                         </div>
                         <div class="form-group">
                             <label for="evalTermDisplay">Evaluation Period</label>
@@ -580,7 +591,6 @@
                                     <li data-value="Board Member - Architecture" role="option">Board Member – Architecture</li>
                                     <li data-value="Board Member - Fine Arts" role="option">Board Member – Fine Arts</li>
                                     <li data-value="Board Member - Landscape Architecture" role="option">Board Member – Landscape Architecture</li>
-                                    <li data-value="Committee Chairperson" role="option">Committee Chairperson</li>
                                     <li data-value="Whole Council" role="option">Overall CAFA LSC Performance</li>
                                 </ul>
 
@@ -591,7 +601,6 @@
                                     <option value="Board Member - Architecture">Board Member – Architecture</option>
                                     <option value="Board Member - Fine Arts">Board Member – Fine Arts</option>
                                     <option value="Board Member - Landscape Architecture">Board Member – Landscape Architecture</option>
-                                    <option value="Committee Chairperson">Committee Chairperson</option>
                                     <option value="Whole Council">Overall CAFA LSC Performance</option>
                                 </select>
                             </div>
@@ -1743,13 +1752,13 @@
                     <span class="tag">Academics</span>
                     <h3>Enrollment &amp; Curriculum Guides</h3>
                     <p>Downloadable checklists, academic calendar dates, and shifting/adding-dropping procedures.</p>
-                    <a href="#" class="card-link">Download Guides →</a>
+                    <a href="#enrollment-guides" class="card-link">Download Guides →</a>
                 </div>
                 <div class="glass-card">
                     <span class="tag gold">References</span>
                     <h3>Thesis &amp; Plate Resources</h3>
                     <p>Formatting templates, printing guidelines, and curated references for Architecture and Fine Arts plates.</p>
-                    <a href="#" class="card-link">Browse Resources →</a>
+                    <a href="#thesis-plate-resources" class="card-link">Browse Resources →</a>
                 </div>
                 <div class="glass-card">
                     <span class="tag gold">Donations</span>
@@ -1758,6 +1767,272 @@
                     <a href="#donation-channels" class="card-link">View Donation Channels &rarr;</a>
                 </div>
             </div>
+        </section>
+
+        <!-- SUPPORT & DONATIONS SECTION (CONNECTED TO ADMIN) -->
+        <section id="donation-channels" class="section">
+            <div class="section-header">
+                <span class="tag gold">Support &amp; Solidarity</span>
+                <h2 class="section-title">Donation Channels</h2>
+                <p class="section-desc">
+                    Your contributions help sustain student welfare drives, relief operations, art supply banks, and CAFA LSC initiatives.
+                    After sending your donation, please submit the form below so our Finance Committee can verify it.
+                </p>
+                <div class="gallery-actions">
+                    <a href="#resources" class="btn-outline">← Back to Resources</a>
+                </div>
+            </div>
+
+            <!-- Official Transfer Channels -->
+            <div class="grid-3" style="margin-bottom: 2.5rem;">
+                <div class="glass-card">
+                    <span class="tag gold">E-Wallet</span>
+                    <h3>GCash</h3>
+                    <p style="margin-top: 0.5rem;"><strong>Account Name:</strong> BulSU CAFA LSC</p>
+                    <p><strong>Account Number:</strong> 09XX XXX XXXX</p>
+                </div>
+
+                <div class="glass-card">
+                    <span class="tag">E-Wallet</span>
+                    <h3>Maya</h3>
+                    <p style="margin-top: 0.5rem;"><strong>Account Name:</strong> BulSU CAFA LSC</p>
+                    <p><strong>Account Number:</strong> 09XX XXX XXXX</p>
+                </div>
+
+                <div class="glass-card">
+                    <span class="tag gold">Bank Transfer</span>
+                    <h3>GoTyme Bank</h3>
+                    <p style="margin-top: 0.5rem;"><strong>Account Name:</strong> BulSU CAFA LSC</p>
+                    <p><strong>Account Number:</strong> 01XX XXXX XXXX</p>
+                </div>
+            </div>
+
+            <!-- Donation Proof Submission Form -->
+            <div class="report-form-wrapper glass-card">
+                <h3 style="margin-bottom: 0.4rem; color: #fff;">Submit Proof of Donation</h3>
+                <p style="margin-bottom: 1.5rem; color: rgba(255,255,255,0.75); font-size: 0.92rem;">
+                    Sent directly to the CAFA LSC Admin Console for verification.
+                </p>
+
+                <form id="donationForm" class="lost-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="donorName">Donor Name (Optional / Anonymous)</label>
+                            <input type="text" id="donorName" placeholder="e.g., Juan Dela Cruz or leave blank">
+                        </div>
+                        <div class="form-group">
+                            <label for="donorProgram">Program &amp; Year (Optional)</label>
+                            <input type="text" id="donorProgram" placeholder="e.g., BFA 4A / BS Arch 2B / Alumni">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="donationChannel">Payment Channel *</label>
+                            <select id="donationChannel" required>
+                                <option value="" disabled selected>Select channel</option>
+                                <option value="GCash">GCash</option>
+                                <option value="Maya">Maya</option>
+                                <option value="GoTyme Bank">GoTyme Bank</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="donationAmount">Amount (PHP) *</label>
+                            <input type="number" id="donationAmount" min="1" step="0.01" placeholder="e.g., 100.00" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="donationRef">Reference Number *</label>
+                            <input type="text" id="donationRef" placeholder="e.g., 1234 567 890123" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="donorContact">Email / Contact (Optional)</label>
+                            <input type="text" id="donorContact" placeholder="For acknowledgment / receipt">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="donationReceipt">Upload Screenshot / Proof of Transfer (JPG / PNG) *</label>
+                        <input type="file" id="donationReceipt" accept="image/*" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="donationNotes">Purpose / Message (Optional)</label>
+                        <textarea id="donationNotes" rows="3" placeholder="e.g., For Student Welfare Drive / Art Supply Bank / General Fund"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="donationSubmitBtn" class="btn-submit-report">Submit Donation Proof</button>
+                        <a href="#resources" class="btn-outline">← Back to Resources</a>
+                    </div>
+
+                    <div id="donationSuccess" class="report-success" style="display: none;">
+                        ✓ Maraming salamat! Naipadala na ang proof of donation mo sa CAFA LSC Admin Console para ma-verify.
+                    </div>
+                </form>
+            </div>
+        </section>
+
+
+        <!-- ENROLLMENT & CURRICULUM GUIDES SECTION -->
+        <section id="enrollment-guides" class="section">
+            <div class="section-header">
+                <span class="tag gold">Academics</span>
+                <h2 class="section-title">Enrollment &amp; Curriculum Guides</h2>
+                <p class="section-desc">
+                    Checklists, advising steps, and shifting/adding-dropping references for BS Architecture,
+                    BS Landscape Architecture, and BFA students at BulSU CAFA.
+                </p>
+                <div class="gallery-actions">
+                    <a href="#resources" class="btn-outline">← Back to Resources</a>
+                </div>
+            </div>
+
+            <div class="repo-controls">
+                <div class="repo-tabs" id="guideProgramTabs">
+                    <button type="button" class="repo-tab active" data-guide-prog="all">All Programs</button>
+                    <button type="button" class="repo-tab" data-guide-prog="architecture">BS Architecture</button>
+                    <button type="button" class="repo-tab" data-guide-prog="landscape">Landscape Arch</button>
+                    <button type="button" class="repo-tab" data-guide-prog="fine-arts">BFA Fine Arts</button>
+                </div>
+                <input type="text" id="guideSearchInput" class="found-search" placeholder="Search checklist, enlistment, shifting, or subject...">
+            </div>
+
+            <div class="folder-grid" id="guidesGrid">
+                <article class="glass-folder folder-exec guide-card" data-program="all">
+                    <div class="folder-back">
+                        <span class="folder-tab">GUIDE • 2026–2027</span>
+                    </div>
+                    <div class="folder-paper">
+                        <span class="paper-line short"></span>
+                        <span class="paper-line"></span>
+                    </div>
+                    <div class="folder-front">
+                        <span class="repo-badge issuance">ENROLLMENT</span>
+                        <h4>Student Portal &amp; Enlistment Checklist</h4>
+                        <p class="repo-meta">All CAFA Programs • AY 2026–2027</p>
+                        <p class="repo-desc">Step-by-step schedule verification, assessment checks, and registrar clearance reminders.</p>
+                        <div class="repo-actions">
+                            <button type="button" class="btn-repo-view"
+                                data-title="Student Portal & Enlistment Checklist"
+                                data-url="https://alabsms.bulsu.edu.ph/home">
+                                Open Portal
+                            </button>
+                            <a href="#student-concern-form" class="btn-outline">Report Issue</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass-folder folder-leg guide-card" data-program="architecture">
+                    <div class="folder-back">
+                        <span class="folder-tab">ARCH • CURRICULUM</span>
+                    </div>
+                    <div class="folder-paper">
+                        <span class="paper-line short"></span>
+                        <span class="paper-line"></span>
+                    </div>
+                    <div class="folder-front">
+                        <span class="repo-badge legislative">CURRICULUM</span>
+                        <h4>BS Architecture Prerequisite &amp; Studio Flow</h4>
+                        <p class="repo-meta">BS Architecture • Advising Reference</p>
+                        <p class="repo-desc">Verify architectural design prerequisites, CAD/plate subjects, and retention requirements.</p>
+                        <div class="repo-actions">
+                            <a href="#student-concern-form" class="btn-outline">Request Copy</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass-folder folder-policy guide-card" data-program="landscape">
+                    <div class="folder-back">
+                        <span class="folder-tab">LARCH • GUIDE</span>
+                    </div>
+                    <div class="folder-paper">
+                        <span class="paper-line short"></span>
+                        <span class="paper-line"></span>
+                    </div>
+                    <div class="folder-front">
+                        <span class="repo-badge policy">ADVISING</span>
+                        <h4>Landscape Architecture Course Map</h4>
+                        <p class="repo-meta">BS Landscape Architecture • AY 2026–2027</p>
+                        <p class="repo-desc">Site planning sequences, ecology electives, and studio submission reminders.</p>
+                        <div class="repo-actions">
+                            <a href="#student-concern-form" class="btn-outline">Request Copy</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass-folder folder-igp guide-card" data-program="fine-arts">
+                    <div class="folder-back">
+                        <span class="folder-tab">BFA • GUIDE</span>
+                    </div>
+                    <div class="folder-paper">
+                        <span class="paper-line short"></span>
+                        <span class="paper-line"></span>
+                    </div>
+                    <div class="folder-front">
+                        <span class="repo-badge fundraising">FINE ARTS</span>
+                        <h4>BFA Studio, Life Painting &amp; SEM Guide</h4>
+                        <p class="repo-meta">Bachelor of Fine Arts • AY 2026–2027</p>
+                        <p class="repo-desc">Checklist for studio electives, seminar units, and shifting/adding-dropping procedures.</p>
+                        <div class="repo-actions">
+                            <a href="#student-concern-form" class="btn-outline">Request Copy</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <p id="guidesEmptyMsg" class="found-empty" style="display:none;">No matching enrollment guides found.</p>
+        </section>
+
+        <!-- THESIS & PLATE RESOURCES SECTION -->
+        <section id="thesis-plate-resources" class="section">
+            <div class="section-header">
+                <span class="tag gold">References</span>
+                <h2 class="section-title">Thesis &amp; Plate Resources</h2>
+                <p class="section-desc">
+                    Layout templates, sheet standards, printing notes, and curated references for
+                    Architecture plates, thesis manuscripts, and Fine Arts exhibition works.
+                </p>
+                <div class="gallery-actions">
+                    <a href="#resources" class="btn-outline">← Back to Resources</a>
+                </div>
+            </div>
+
+            <div class="repo-controls">
+                <div class="repo-tabs" id="plateCategoryTabs">
+                    <button type="button" class="repo-tab active" data-plate-cat="all">All Resources</button>
+                    <button type="button" class="repo-tab" data-plate-cat="plates">Plates &amp; Sheets</button>
+                    <button type="button" class="repo-tab" data-plate-cat="thesis">Thesis &amp; Docs</button>
+                    <button type="button" class="repo-tab" data-plate-cat="gallery">Exhibition Prep</button>
+                </div>
+                <input type="text" id="plateSearchInput" class="found-search" placeholder="Search A3, title block, watercolor, render, or thesis...">
+            </div>
+
+            <div class="grid-3" id="platesGrid">
+                <article class="glass-card plate-card" data-plate-cat="plates">
+                    <span class="tag gold">Drafting &amp; Plates</span>
+                    <h3>Title Block &amp; Sheet Standards</h3>
+                    <p>Standard border margins, lettering hierarchy, scale labels, and plotting notes for studio plates.</p>
+                    <a href="#student-concern-form" class="card-link">Request Template →</a>
+                </article>
+
+                <article class="glass-card plate-card" data-plate-cat="thesis">
+                    <span class="tag">Research &amp; Thesis</span>
+                    <h3>Thesis Manuscript &amp; Defense Deck Guide</h3>
+                    <p>Chapter structure, citation reminders, board presentation flow, and archival documentation tips.</p>
+                    <a href="#governance-repository" class="card-link">Check Governance Docs →</a>
+                </article>
+
+                <article class="glass-card plate-card" data-plate-cat="gallery">
+                    <span class="tag gold">Fine Arts &amp; Exhibit</span>
+                    <h3>Artwork Framing &amp; Gallery Specs</h3>
+                    <p>Recommended dimensions, caption format, lighting prep, and submission guidelines for CAFA showcases.</p>
+                    <a href="#submit-artwork" class="card-link">Submit to Gallery →</a>
+                </article>
+            </div>
+            <p id="platesEmptyMsg" class="found-empty" style="display:none;">No matching thesis or plate resources found.</p>
         </section>
 
         <!-- STUDENT CONCERN FORM SECTION -->
@@ -2116,6 +2391,181 @@
             </p>
         </section>
 
+
+              <!-- 13. ROOM RESERVATION & ROOM LOGS SECTION -->
+        <section id="room-reservation" class="section">
+            <div class="section-header">
+                <span class="tag gold">Facilities &amp; Room Logs</span>
+                <h2 class="section-title">Room Logs &amp; Reservation Inquiry</h2>
+                <p class="section-desc">
+                    View the current availability, schedules, and reservation information of rooms
+                    managed by the College Clerk and BulSU CAFA Local Student Council.
+                </p>
+            </div>
+
+            <!-- Filter & Search Controls -->
+            <div class="repo-controls" style="margin-bottom: 1.75rem;">
+                <div class="repo-tabs" id="roomFilterTabs">
+                    <button type="button" class="repo-tab active" data-room-filter="all">All Rooms</button>
+                    <button type="button" class="repo-tab" data-room-filter="available">Available</button>
+                    <button type="button" class="repo-tab" data-room-filter="reserved">Reserved</button>
+                    <button type="button" class="repo-tab" data-room-filter="maintenance">Maintenance</button>
+                </div>
+                <input type="text" id="roomSearchInput" class="found-search" placeholder="Search room, hall, floor, or studio...">
+            </div>
+
+            <!-- Room Logs Cards Grid -->
+            <div class="grid-3" id="roomLogsGrid" style="margin-bottom: 2.5rem;">
+                <article class="glass-card room-log-card" data-room-status="available" data-room-name="Federizo Hall – Theater B">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+                        <div>
+                            <h3 style="margin:0; color:#fff;">Federizo Hall – Theater B</h3>
+                            <p class="repo-meta" style="margin:0.35rem 0 0;">Federizo Hall • Ground Floor</p>
+                        </div>
+                        <span class="tag gold">Auditorium</span>
+                    </div>
+                    <div style="margin:1rem 0 0.5rem;">
+                        <span class="status-badge unclaimed" style="position:static; display:inline-block;">Available</span>
+                    </div>
+                    <p class="repo-desc" style="margin-bottom:1rem;">Available for the rest of the day • Talks, assemblies &amp; screenings</p>
+                    <button type="button" class="btn-outline room-select-btn" data-room="Federizo Hall – Theater B">Inquire / Reserve →</button>
+                </article>
+
+                <article class="glass-card room-log-card" data-room-status="available" data-room-name="CAFA Multimedia Studio">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+                        <div>
+                            <h3 style="margin:0; color:#fff;">CAFA Multimedia Studio</h3>
+                            <p class="repo-meta" style="margin:0.35rem 0 0;">CAFA Building • 2nd Floor</p>
+                        </div>
+                        <span class="tag">Studio</span>
+                    </div>
+                    <div style="margin:1rem 0 0.5rem;">
+                        <span class="status-badge unclaimed" style="position:static; display:inline-block;">Available</span>
+                    </div>
+                    <p class="repo-desc" style="margin-bottom:1rem;">Available for the rest of the day • Critiques, workshops &amp; AV demos</p>
+                    <button type="button" class="btn-outline room-select-btn" data-room="CAFA Multimedia Studio">Inquire / Reserve →</button>
+                </article>
+
+                <article class="glass-card room-log-card" data-room-status="available" data-room-name="Drafting Room 302">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+                        <div>
+                            <h3 style="margin:0; color:#fff;">Drafting Room 302</h3>
+                            <p class="repo-meta" style="margin:0.35rem 0 0;">CAFA Building • 3rd Floor</p>
+                        </div>
+                        <span class="tag gold">Drafting</span>
+                    </div>
+                    <div style="margin:1rem 0 0.5rem;">
+                        <span class="status-badge unclaimed" style="position:static; display:inline-block;">Available</span>
+                    </div>
+                    <p class="repo-desc" style="margin-bottom:1rem;">Available for the rest of the day • Architecture &amp; BFA plate work</p>
+                    <button type="button" class="btn-outline room-select-btn" data-room="Drafting Room 302">Inquire / Reserve →</button>
+                </article>
+
+                <article class="glass-card room-log-card" data-room-status="reserved" data-room-name="Fine Arts Studio 1">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+                        <div>
+                            <h3 style="margin:0; color:#fff;">Fine Arts Studio 1</h3>
+                            <p class="repo-meta" style="margin:0.35rem 0 0;">CAFA Building • 2nd Floor</p>
+                        </div>
+                        <span class="tag">Painting</span>
+                    </div>
+                    <div style="margin:1rem 0 0.5rem;">
+                        <span class="status-badge pending" style="position:static; display:inline-block;">Reserved (1:00 PM – 4:00 PM)</span>
+                    </div>
+                    <p class="repo-desc" style="margin-bottom:1rem;">Scheduled class session • Open for afternoon/evening inquiry</p>
+                    <button type="button" class="btn-outline room-select-btn" data-room="Fine Arts Studio 1">Inquire / Reserve →</button>
+                </article>
+
+                <article class="glass-card room-log-card" data-room-status="available" data-room-name="CAFA Exhibition Lobby">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+                        <div>
+                            <h3 style="margin:0; color:#fff;">CAFA Exhibition Lobby</h3>
+                            <p class="repo-meta" style="margin:0.35rem 0 0;">CAFA Building • Ground Floor</p>
+                        </div>
+                        <span class="tag gold">Gallery</span>
+                    </div>
+                    <div style="margin:1rem 0 0.5rem;">
+                        <span class="status-badge unclaimed" style="position:static; display:inline-block;">Available</span>
+                    </div>
+                    <p class="repo-desc" style="margin-bottom:1rem;">Available for the rest of the day • Exhibits, booths &amp; showcases</p>
+                    <button type="button" class="btn-outline room-select-btn" data-room="CAFA Exhibition Lobby">Inquire / Reserve →</button>
+                </article>
+
+                <article class="glass-card room-log-card" data-room-status="maintenance" data-room-name="CAD & Plotter Lab">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+                        <div>
+                            <h3 style="margin:0; color:#fff;">CAD &amp; Plotter Lab</h3>
+                            <p class="repo-meta" style="margin:0.35rem 0 0;">CAFA Building • 3rd Floor</p>
+                        </div>
+                        <span class="tag">Lab</span>
+                    </div>
+                    <div style="margin:1rem 0 0.5rem;">
+                        <span class="status-badge claimed" style="position:static; display:inline-block;">Maintenance</span>
+                    </div>
+                    <p class="repo-desc" style="margin-bottom:1rem;">Calibration in progress • Check with Clerk for emergency plots</p>
+                    <button type="button" class="btn-outline room-select-btn" data-room="CAD & Plotter Lab">Inquire / Reserve →</button>
+                </article>
+            </div>
+            <p id="roomLogsEmpty" class="found-empty" style="display:none; margin-bottom:2rem;">No rooms match your filter or search.</p>
+
+            <!-- Reservation Inquiry Form -->
+            <div class="report-form-wrapper glass-card" id="roomInquiryCard">
+                <h3 style="margin:0 0 0.35rem; color:#fff;">Submit Room Reservation Inquiry</h3>
+                <p style="margin:0 0 1.5rem; color:rgba(255,255,255,0.75); font-size:0.92rem;">
+                    Click <strong>Inquire / Reserve</strong> on any room card above to pre-fill your preferred room, or fill out the form manually.
+                </p>
+
+                <form id="roomReservationForm" class="lost-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="resFullName">Full Name *</label>
+                            <input type="text" id="resFullName" placeholder="e.g. Juan Dela Cruz" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="resOrgProgram">Organization / Program &amp; Section *</label>
+                            <input type="text" id="resOrgProgram" placeholder="e.g. ASAPhil BulSU / BFA 4A" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="resContact">BulSU Email / Contact Number *</label>
+                            <input type="text" id="resContact" placeholder="name@bulsu.edu.ph or 09XX XXX XXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="resRoom">Preferred Room / Studio *</label>
+                            <input type="text" id="resRoom" placeholder="e.g. Federizo Hall – Theater B, Drafting Room 302" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="resDate">Preferred Date *</label>
+                            <input type="date" id="resDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="resTime">Time Slot *</label>
+                            <input type="text" id="resTime" placeholder="e.g. 1:00 PM – 4:00 PM" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="resPurpose">Purpose / Activity Details *</label>
+                        <textarea id="resPurpose" rows="4" placeholder="Describe the meeting, workshop, exhibit, or academic activity..." required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="resSubmitBtn" class="btn-submit-report">Submit Reservation Inquiry</button>
+                        <a href="#home" class="btn-outline">← Back to Home</a>
+                    </div>
+
+                    <div id="roomReservationSuccess" class="report-success" style="display: none;">
+                        ✓ Naipadala na ang iyong Room Reservation Inquiry! Ire-review ito ng BulSU CAFA LSC at makikipag-ugnayan sa iyo para sa confirmation.
+                    </div>
+                </form>
+            </div>
+        </section>
+
     </main>
 
     <!-- 14. FOOTER -->
@@ -2124,9 +2574,8 @@
             <div class="footer-brand">
                 <img src="CAFA_LSC.png" alt="BulSU CAFA LSC Logo">
                 <div>
-                    <h4>BULSU CAFA LOCAL STUDENT COUNCIL</h4>
                     <p>
-                        Bulacan State University<br>
+                        Bulacan State University - <br>
                         College of Architecture and Fine Arts<br>
                         Local Student Council
                     </p>
@@ -2166,7 +2615,7 @@
         </div>
 
         <div class="footer-bottom">
-            <p>© 2026 BulSU CAFA Local Student Council. All rights reserved.</p>
+            <p>© 2027 BulSU CAFA Local Student Council. All rights reserved.</p>
         </div>
     </footer>
 
@@ -2194,6 +2643,96 @@
     </div>
 
     <script src="script.js"></script>
+
+    <script>
+    (() => {
+        document.addEventListener("error", (e) => {
+            const img = e.target;
+            if (img && img.tagName === "IMG" && !img.dataset.fallbackApplied) {
+                img.dataset.fallbackApplied = "true";
+                img.src = "CAFA_LSC.png";
+            }
+        }, true);
+
+        const docModal = document.getElementById("docViewerModal");
+        const docClose = document.getElementById("docViewerClose");
+        const docFrame = document.getElementById("docViewerFrame");
+        function closeDocModal() {
+            if (!docModal) return;
+            docModal.classList.remove("open");
+            docModal.setAttribute("aria-hidden", "true");
+            if (docFrame) docFrame.src = "";
+        }
+        docClose?.addEventListener("click", closeDocModal);
+        docModal?.addEventListener("click", (e) => {
+            if (e.target === docModal) closeDocModal();
+        });
+
+        const artModal = document.getElementById("artModal");
+        const artBackdrop = document.getElementById("artModalBackdrop");
+        const artClose = document.getElementById("artModalClose");
+        function closeArtModal() {
+            if (!artModal) return;
+            artModal.classList.remove("open");
+            artModal.setAttribute("aria-hidden", "true");
+        }
+        artClose?.addEventListener("click", closeArtModal);
+        artBackdrop?.addEventListener("click", closeArtModal);
+
+        document.addEventListener("click", (e) => {
+            const btn = e.target.closest(".open-art-modal");
+            if (!btn || btn.tagName === "A") return;
+            const card = btn.closest("[data-title]");
+            if (!card || !artModal) return;
+            const img = card.querySelector("img");
+            const modalImg = document.getElementById("modalImg");
+            if (modalImg) {
+                modalImg.src = card.dataset.image || img?.src || "CAFA_LSC.png";
+                modalImg.alt = card.dataset.title || "Artwork";
+            }
+            const modalMedium = document.getElementById("modalMedium");
+            const modalTitle = document.getElementById("modalTitle");
+            const modalArtist = document.getElementById("modalArtist");
+            const modalDesc = document.getElementById("modalDesc");
+            if (modalMedium) modalMedium.textContent = card.dataset.medium || "Artwork";
+            if (modalTitle) modalTitle.textContent = card.dataset.title || "Untitled";
+            if (modalArtist) modalArtist.textContent = `${card.dataset.artist || "CAFA Student"} • ${card.dataset.program || ""}`;
+            if (modalDesc) modalDesc.textContent = card.dataset.desc || "";
+            artModal.classList.add("open");
+            artModal.setAttribute("aria-hidden", "false");
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeDocModal();
+                closeArtModal();
+            }
+        });
+
+        const trigger = document.getElementById("officerSelectTrigger");
+        const optionsList = document.getElementById("officerSelectOptions");
+        const nativeSelect = document.getElementById("evalOfficer");
+        const valueLabel = trigger?.querySelector(".custom-select-value");
+        trigger?.addEventListener("click", () => {
+            const expanded = trigger.getAttribute("aria-expanded") === "true";
+            trigger.setAttribute("aria-expanded", String(!expanded));
+            optionsList?.classList.toggle("open", !expanded);
+        });
+        optionsList?.querySelectorAll("li[data-value]").forEach((li) => {
+            li.addEventListener("click", () => {
+                const val = li.dataset.value;
+                if (nativeSelect) nativeSelect.value = val;
+                if (valueLabel) {
+                    valueLabel.textContent = li.textContent.trim();
+                    valueLabel.classList.remove("placeholder");
+                }
+                optionsList.classList.remove("open");
+                trigger?.setAttribute("aria-expanded", "false");
+            });
+        });
+    })();
+    </script>
+
     <script>
     (() => {
         const toggleBtn = document.getElementById('mobileSearchToggle');
@@ -2214,7 +2753,11 @@
             { label: 'Organizations', id: 'organizations' },
             { label: 'Events Calendar', id: 'events' },
             { label: 'Resources', id: 'resources' },
+            { label: 'Enrollment & Curriculum Guides', id: 'enrollment-guides' },
+            { label: 'Thesis & Plate Resources', id: 'thesis-plate-resources' },
+            { label: 'Support & Donations', id: 'donation-channels' },
             { label: 'OWLways Found (Lost & Found)', id: 'lost-and-found' },
+            { label: 'Room Reservation Inquiry', id: 'room-reservation' },
             { label: 'Student Concern Form', id: 'student-concern-form' }
         ];
 
@@ -2308,10 +2851,12 @@
             return `
                 <article class="cf-card ${index === 0 ? "active" : ""}"
                     data-index="${index}"
-                    data-title="${art.title}"
-                    data-artist="${art.artist}"
-                    data-program="${art.program}"
-                    data-medium="${art.category}">
+                    data-title="${art.title || ""}"
+                    data-artist="${art.artist || ""}"
+                    data-program="${art.program || ""}"
+                    data-medium="${art.category || ""}"
+                    data-desc="${art.statement || ""}"
+                    data-image="${art.imageUrl || ""}">
                     <div class="cf-img-wrap">
                         <img src="${art.imageUrl}" alt="${art.title}">
                     </div>
@@ -2319,7 +2864,7 @@
                         <span class="tag">${art.category}</span>
                         <h4>${art.title}</h4>
                         <p class="cf-artist">${art.artist} • ${art.program}</p>
-                        <a href="${art.imageUrl}" target="_blank" class="cf-btn open-art-modal" style="text-decoration:none; display:inline-block;">View Artwork</a>
+                        <button type="button" class="cf-btn open-art-modal">View Artwork</button>
                     </div>
                 </article>
             `;
@@ -3003,6 +3548,90 @@
         loadEvaluationConfig();
     </script>
 
+    <!-- DONATIONS: FIREBASE + CLOUDINARY INTEGRATION -->
+    <script type="module">
+        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getFirestore, collection, addDoc, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
+            authDomain: "cafaartworks-39562.firebaseapp.com",
+            projectId: "cafaartworks-39562",
+            storageBucket: "cafaartworks-39562.firebasestorage.app",
+            messagingSenderId: "211937538709",
+            appId: "1:211937538709:web:89475fe6775237b3a5e19c",
+            measurementId: "G-GSHCKE7RR3"
+        };
+
+        const CLOUD_NAME = "iniqxct3";
+        const UPLOAD_PRESET = "iniqxct3";
+
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const donationForm = document.getElementById("donationForm");
+        const donationSuccess = document.getElementById("donationSuccess");
+        const donationSubmitBtn = document.getElementById("donationSubmitBtn");
+
+        if (donationForm) {
+            donationForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const fileInput = document.getElementById("donationReceipt");
+                const file = fileInput?.files?.[0];
+
+                try {
+                    if (donationSubmitBtn) {
+                        donationSubmitBtn.disabled = true;
+                        donationSubmitBtn.textContent = "Uploading & Submitting...";
+                    }
+
+                    let receiptUrl = "";
+                    if (file) {
+                        const formData = new FormData();
+                        formData.append("file", file);
+                        formData.append("upload_preset", UPLOAD_PRESET);
+
+                        const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
+                            method: "POST",
+                            body: formData
+                        });
+                        const data = await res.json();
+                        if (!res.ok || !data.secure_url) {
+                            throw new Error(data.error?.message || "Receipt upload failed");
+                        }
+                        receiptUrl = data.secure_url;
+                    }
+
+                    await addDoc(collection(db, "donations"), {
+                        donorName: (document.getElementById("donorName")?.value || "").trim() || "Anonymous Donor",
+                        programSection: (document.getElementById("donorProgram")?.value || "").trim(),
+                        channel: document.getElementById("donationChannel")?.value || "Other",
+                        amount: Number(document.getElementById("donationAmount")?.value || 0),
+                        referenceNo: (document.getElementById("donationRef")?.value || "").trim(),
+                        contactInfo: (document.getElementById("donorContact")?.value || "").trim(),
+                        notes: (document.getElementById("donationNotes")?.value || "").trim(),
+                        receiptUrl: receiptUrl,
+                        status: "pending",
+                        createdAt: serverTimestamp()
+                    });
+
+                    if (donationSuccess) donationSuccess.style.display = "block";
+                    donationForm.reset();
+                } catch (err) {
+                    console.error("Donation submission error:", err);
+                    alert("Hindi na-submit ang donation proof: " + err.message);
+                } finally {
+                    if (donationSubmitBtn) {
+                        donationSubmitBtn.disabled = false;
+                        donationSubmitBtn.textContent = "Submit Donation Proof";
+                    }
+                }
+            });
+        }
+    </script>
+
     <!-- GOVERNANCE REPOSITORY: FIREBASE LIVE SYNC (governance_docs) -->
     <script type="module">
         import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -3129,67 +3758,96 @@
             `;
         }
 
-        function applyRepoFilter() {
-            const activeTab = document.querySelector(".repo-tab.active");
-            const cat = activeTab ? activeTab.dataset.repoCat : "memorandums";
-            const q = (document.getElementById("repoSearch")?.value || "").trim().toLowerCase();
+ function normalizeCat(val) {
+    const v = String(val || "").toLowerCase().trim();
+    if (v === "memorandum" || v === "memorandums") return "memorandums";
+    if (v === "resolution" || v === "resolutions") return "resolutions";
+    if (v === "ordinance" || v === "ordinances") return "ordinances";
+    if (v === "igp" || v.includes("income")) return "igp";
+    return v || "memorandums";
+}
 
-            const memoGroup = document.querySelector('.repo-group[data-group="memorandums"]');
-            const othersGroup = document.querySelector('.folder-grid[data-group="others"]');
-            const emptyEl = document.getElementById("repoEmpty");
+function applyRepoFilter() {
+    const activeTab = document.querySelector(".repo-tab.active");
+    const cat = normalizeCat(activeTab?.dataset.repoCat || activeTab?.textContent || "memorandums");
+    const q = (document.getElementById("repoSearch")?.value || "").trim().toLowerCase();
 
-            if (memoGroup) memoGroup.style.display = cat === "memorandums" ? "" : "none";
-            if (othersGroup) othersGroup.style.display = cat === "memorandums" ? "none" : "";
+    const memoGroup = document.querySelector('.repo-group[data-group="memorandums"]');
+    const othersGroup = document.querySelector('.folder-grid[data-group="others"]');
+    const emptyEl = document.getElementById("repoEmpty");
 
-            let visibleCount = 0;
-            document.querySelectorAll("#repoGrid .repo-card").forEach((card) => {
-                const matchCat = card.dataset.cat === cat;
-                const matchSearch = !q || card.textContent.toLowerCase().includes(q);
-                const show = matchCat && matchSearch;
-                card.style.display = show ? "" : "none";
-                if (show) visibleCount++;
-            });
+    if (memoGroup) {
+        const showMemo = cat === "memorandums";
+        memoGroup.style.display = showMemo ? "" : "none";
+        memoGroup.classList.toggle("hidden", !showMemo);
+    }
+    if (othersGroup) {
+        const showOthers = cat !== "memorandums";
+        othersGroup.style.display = showOthers ? "" : "none";
+        othersGroup.classList.toggle("hidden", !showOthers);
+    }
 
-            if (emptyEl) emptyEl.style.display = visibleCount === 0 ? "block" : "none";
+    let visibleCount = 0;
+    document.querySelectorAll("#repoGrid .repo-card").forEach((card) => {
+        const cardCat = normalizeCat(card.dataset.cat);
+        const matchCat = cardCat === cat;
+        const matchSearch = !q || card.textContent.toLowerCase().includes(q);
+        const show = matchCat && matchSearch;
+        card.style.display = show ? "" : "none";
+        card.classList.toggle("hidden", !show);
+        if (show) visibleCount++;
+    });
+
+    document.querySelectorAll("#repoGrid .repo-subgroup").forEach((sub) => {
+        const hasVisible = [...sub.querySelectorAll(".repo-card")].some((c) => c.style.display !== "none");
+        sub.style.display = (cat === "memorandums" && hasVisible) ? "" : "none";
+    });
+
+    if (emptyEl) emptyEl.style.display = visibleCount === 0 ? "block" : "none";
+}
+window.applyRepoFilter = applyRepoFilter;
+
+async function loadGovernanceDocs() {
+    try {
+        const snapshot = await getDocs(collection(db, "governance_docs"));
+        const docs = snapshot.docs.map((doc) => doc.data());
+        if (docs.length === 0) {
+            applyRepoFilter();
+            return;
         }
 
-        async function loadGovernanceDocs() {
-            try {
-                const snapshot = await getDocs(collection(db, "governance_docs"));
-                const docs = snapshot.docs.map((doc) => doc.data());
-                if (docs.length === 0) return;
+        const memoSubgroups = document.querySelectorAll('.repo-group[data-group="memorandums"] .repo-subgroup .folder-grid');
+        const execGrid = memoSubgroups[0];
+        const legGrid = memoSubgroups[1];
+        const othersGrid = document.querySelector('.folder-grid[data-group="others"]');
 
-                const memoSubgroups = document.querySelectorAll('.repo-group[data-group="memorandums"] .repo-subgroup .folder-grid');
-                const execGrid = memoSubgroups[0];
-                const legGrid = memoSubgroups[1];
-                const othersGrid = document.querySelector('.folder-grid[data-group="others"]');
+        const execCards = [];
+        const legCards = [];
+        const otherCards = [];
 
-                const execCards = [];
-                const legCards = [];
-                const otherCards = [];
-
-                docs.forEach((d) => {
-                    const cat = (d.category || "").toLowerCase();
-                    if (cat === "memorandum") {
-                        if ((d.branch || "").toLowerCase().includes("executive")) {
-                            execCards.push(createFolderCard(d));
-                        } else {
-                            legCards.push(createFolderCard(d));
-                        }
-                    } else {
-                        otherCards.push(createFolderCard(d));
-                    }
-                });
-
-                if (execGrid && execCards.length > 0) execGrid.innerHTML = execCards.join("");
-                if (legGrid && legCards.length > 0) legGrid.innerHTML = legCards.join("");
-                if (othersGrid && otherCards.length > 0) othersGrid.innerHTML = otherCards.join("");
-
-                applyRepoFilter();
-            } catch (err) {
-                console.error("Error loading governance docs:", err);
+        docs.forEach((d) => {
+            const cat = normalizeCat(d.category);
+            if (cat === "memorandums") {
+                if ((d.branch || "").toLowerCase().includes("executive")) {
+                    execCards.push(createFolderCard(d));
+                } else {
+                    legCards.push(createFolderCard(d));
+                }
+            } else {
+                otherCards.push(createFolderCard(d));
             }
-        }
+        });
+
+        if (execGrid && execCards.length > 0) execGrid.innerHTML = execCards.join("");
+        if (legGrid && legCards.length > 0) legGrid.innerHTML = legCards.join("");
+        if (othersGrid && otherCards.length > 0) othersGrid.innerHTML = otherCards.join("");
+
+        applyRepoFilter();
+    } catch (err) {
+        console.error("Error loading governance docs:", err);
+        applyRepoFilter();
+    }
+}
 
         document.getElementById("repoGrid")?.addEventListener("click", (e) => {
             const viewBtn = e.target.closest(".btn-repo-view");
@@ -3315,6 +3973,341 @@
 
         loadFaqs();
     </script>
+
+
+    <script>
+    (() => {
+        // Enrollment & Curriculum Guides filter + search
+        let activeGuideProg = "all";
+        const guideTabs = document.querySelectorAll("#guideProgramTabs .repo-tab");
+        const guideSearch = document.getElementById("guideSearchInput");
+        const guideCards = document.querySelectorAll("#guidesGrid .guide-card");
+        const guidesEmpty = document.getElementById("guidesEmptyMsg");
+
+        function filterGuides() {
+            const q = (guideSearch?.value || "").trim().toLowerCase();
+            let visible = 0;
+            guideCards.forEach((card) => {
+                const prog = (card.dataset.program || "all").toLowerCase();
+                const matchProg = activeGuideProg === "all" || prog === activeGuideProg || prog === "all";
+                const matchQuery = !q || card.textContent.toLowerCase().includes(q);
+                const show = matchProg && matchQuery;
+                card.style.display = show ? "" : "none";
+                if (show) visible++;
+            });
+            if (guidesEmpty) guidesEmpty.style.display = visible === 0 ? "block" : "none";
+        }
+
+        guideTabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                guideTabs.forEach((t) => t.classList.remove("active"));
+                tab.classList.add("active");
+                activeGuideProg = tab.dataset.guideProg || "all";
+                filterGuides();
+            });
+        });
+        guideSearch?.addEventListener("input", filterGuides);
+
+        // Thesis & Plate Resources filter + search
+        let activePlateCat = "all";
+        const plateTabs = document.querySelectorAll("#plateCategoryTabs .repo-tab");
+        const plateSearch = document.getElementById("plateSearchInput");
+        const plateCards = document.querySelectorAll("#platesGrid .plate-card");
+        const platesEmpty = document.getElementById("platesEmptyMsg");
+
+        function filterPlates() {
+            const q = (plateSearch?.value || "").trim().toLowerCase();
+            let visible = 0;
+            plateCards.forEach((card) => {
+                const cat = (card.dataset.plateCat || "all").toLowerCase();
+                const matchCat = activePlateCat === "all" || cat === activePlateCat;
+                const matchQuery = !q || card.textContent.toLowerCase().includes(q);
+                const show = matchCat && matchQuery;
+                card.style.display = show ? "" : "none";
+                if (show) visible++;
+            });
+            if (platesEmpty) platesEmpty.style.display = visible === 0 ? "block" : "none";
+        }
+
+        plateTabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                plateTabs.forEach((t) => t.classList.remove("active"));
+                tab.classList.add("active");
+                activePlateCat = tab.dataset.plateCat || "all";
+                filterPlates();
+            });
+        });
+        plateSearch?.addEventListener("input", filterPlates);
+    })();
+    </script>
+
+
+    <!-- ENROLLMENT GUIDES & THESIS/PLATE RESOURCES: FIREBASE LIVE SYNC -->
+    <script type="module">
+        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
+            authDomain: "cafaartworks-39562.firebaseapp.com",
+            projectId: "cafaartworks-39562",
+            storageBucket: "cafaartworks-39562.firebasestorage.app",
+            messagingSenderId: "211937538709",
+            appId: "1:211937538709:web:89475fe6775237b3a5e19c",
+            measurementId: "G-GSHCKE7RR3"
+        };
+
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function toPreviewUrl(url) {
+            if (!url) return "";
+            if (url.includes("docs.google.com/document/d/")) {
+                return url.replace(/\/(edit|view).*$/, "/preview");
+            }
+            if (url.includes("drive.google.com/file/d/")) {
+                return url.replace(/\/(view|edit).*$/, "/preview");
+            }
+            return url;
+        }
+
+        async function loadEnrollmentGuides() {
+            const grid = document.getElementById("guidesGrid");
+            if (!grid) return;
+            try {
+                const snapshot = await getDocs(collection(db, "enrollment_guides"));
+                const items = snapshot.docs.map((d) => d.data());
+                if (items.length === 0) return; // keep static fallback cards
+
+                const progStyles = {
+                    all: { folder: "folder-exec", badge: "issuance", tab: "GUIDE • 2027" },
+                    architecture: { folder: "folder-leg", badge: "legislative", tab: "ARCH • GUIDE" },
+                    landscape: { folder: "folder-policy", badge: "policy", tab: "LARCH • GUIDE" },
+                    "fine-arts": { folder: "folder-igp", badge: "fundraising", tab: "BFA • GUIDE" }
+                };
+
+                grid.innerHTML = items.map((g) => {
+                    const prog = (g.program || "all").toLowerCase();
+                    const st = progStyles[prog] || progStyles.all;
+                    const rawUrl = g.fileUrl || g.link || "";
+                    const previewUrl = toPreviewUrl(rawUrl);
+
+                    return `
+                        <article class="glass-folder ${st.folder} guide-card" data-program="${escapeHtml(prog)}">
+                            <div class="folder-back">
+                                <span class="folder-tab">${escapeHtml(g.tabLabel || st.tab)}</span>
+                            </div>
+                            <div class="folder-paper">
+                                <span class="paper-line short"></span>
+                                <span class="paper-line"></span>
+                            </div>
+                            <div class="folder-front">
+                                <span class="repo-badge ${st.badge}">${escapeHtml((g.tag || "GUIDE").toUpperCase())}</span>
+                                <h4>${escapeHtml(g.title || "Untitled Guide")}</h4>
+                                <p class="repo-meta">${escapeHtml(g.meta || "BulSU CAFA • AY 2026–2027")}</p>
+                                <p class="repo-desc">${escapeHtml(g.description || "")}</p>
+                                <div class="repo-actions">
+                                    ${rawUrl ? `
+                                        <button type="button" class="btn-repo-view"
+                                            data-title="${escapeHtml(g.title || "Guide Preview")}"
+                                            data-url="${escapeHtml(previewUrl)}">
+                                            Read Here
+                                        </button>
+                                        <a href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer" class="btn-outline">Open File</a>
+                                    ` : `
+                                        <a href="#student-concern-form" class="btn-outline">Request Copy</a>
+                                    `}
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+
+                const activeTab = document.querySelector("#guideProgramTabs .repo-tab.active");
+                activeTab?.click();
+            } catch (err) {
+                console.error("Error loading enrollment guides:", err);
+            }
+        }
+
+        async function loadThesisPlateResources() {
+            const grid = document.getElementById("platesGrid");
+            if (!grid) return;
+            try {
+                const snapshot = await getDocs(collection(db, "thesis_plate_resources"));
+                const items = snapshot.docs.map((d) => d.data());
+                if (items.length === 0) return; // keep static fallback cards
+
+                grid.innerHTML = items.map((r) => {
+                    const cat = (r.category || "all").toLowerCase();
+                    const rawUrl = r.fileUrl || r.link || "";
+                    const actionLink = rawUrl
+                        ? `<a href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer" class="card-link">${escapeHtml(r.ctaLabel || "Open Resource →")}</a>`
+                        : `<a href="#student-concern-form" class="card-link">Request Template →</a>`;
+
+                    return `
+                        <article class="glass-card plate-card" data-plate-cat="${escapeHtml(cat)}">
+                            <span class="tag gold">${escapeHtml(r.tag || "Reference")}</span>
+                            <h3>${escapeHtml(r.title || "Untitled Resource")}</h3>
+                            <p>${escapeHtml(r.description || "")}</p>
+                            ${actionLink}
+                        </article>
+                    `;
+                }).join("");
+
+                const activeTab = document.querySelector("#plateCategoryTabs .repo-tab.active");
+                activeTab?.click();
+            } catch (err) {
+                console.error("Error loading thesis & plate resources:", err);
+            }
+        }
+
+        // Delegate preview button clicks inside guidesGrid to the existing Doc Viewer Modal
+        document.getElementById("guidesGrid")?.addEventListener("click", (e) => {
+            const viewBtn = e.target.closest(".btn-repo-view");
+            if (!viewBtn) return;
+            const modal = document.getElementById("docViewerModal");
+            const titleEl = document.getElementById("docViewerTitle");
+            const frameEl = document.getElementById("docViewerFrame");
+            if (titleEl) titleEl.textContent = viewBtn.dataset.title || "Guide Preview";
+            if (frameEl) frameEl.src = viewBtn.dataset.url || "";
+            if (modal) {
+                modal.classList.add("open");
+                modal.setAttribute("aria-hidden", "false");
+            }
+        });
+
+        loadEnrollmentGuides();
+        loadThesisPlateResources();
+    </script>
+    <!-- ROOM LOGS: FILTER, SEARCH & PRE-FILL -->
+    <script>
+    (() => {
+        let activeFilter = "all";
+        const tabs = document.querySelectorAll("#roomFilterTabs .repo-tab");
+        const search = document.getElementById("roomSearchInput");
+        const cards = document.querySelectorAll("#roomLogsGrid .room-log-card");
+        const emptyEl = document.getElementById("roomLogsEmpty");
+        const roomInput = document.getElementById("resRoom");
+        const inquiryCard = document.getElementById("roomInquiryCard");
+
+        function applyRoomFilter() {
+            const q = (search?.value || "").trim().toLowerCase();
+            let shown = 0;
+            cards.forEach((card) => {
+                const st = (card.dataset.roomStatus || "").toLowerCase();
+                const matchFilter = activeFilter === "all" || st === activeFilter;
+                const matchQuery = !q || card.textContent.toLowerCase().includes(q);
+                const visible = matchFilter && matchQuery;
+                card.style.display = visible ? "" : "none";
+                if (visible) shown++;
+            });
+            if (emptyEl) emptyEl.style.display = shown === 0 ? "block" : "none";
+        }
+
+        tabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                tabs.forEach((t) => t.classList.remove("active"));
+                tab.classList.add("active");
+                activeFilter = tab.dataset.roomFilter || "all";
+                applyRoomFilter();
+            });
+        });
+        search?.addEventListener("input", applyRoomFilter);
+
+        document.getElementById("roomLogsGrid")?.addEventListener("click", (e) => {
+            const btn = e.target.closest(".room-select-btn");
+            if (!btn) return;
+            const roomName = btn.dataset.room || "";
+            if (roomInput) {
+                roomInput.value = roomName;
+                roomInput.focus();
+            }
+            inquiryCard?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+    })();
+    </script>
+
+
+    <!-- ROOM RESERVATION: FIREBASE INTEGRATION -->
+    <script type="module">
+        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBYF1jK2A7MtVgYuzTwOVY-fcBOOw47BuM",
+            authDomain: "cafaartworks-39562.firebaseapp.com",
+            projectId: "cafaartworks-39562",
+            storageBucket: "cafaartworks-39562.firebasestorage.app",
+            messagingSenderId: "211937538709",
+            appId: "1:211937538709:web:89475fe6775237b3a5e19c",
+            measurementId: "G-GSHCKE7RR3"
+        };
+
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const resForm = document.getElementById("roomReservationForm");
+        const resSuccess = document.getElementById("roomReservationSuccess");
+        const resSubmitBtn = document.getElementById("resSubmitBtn");
+
+        if (resForm) {
+            resForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                try {
+                    if (resSubmitBtn) {
+                        resSubmitBtn.disabled = true;
+                        resSubmitBtn.textContent = "Submitting...";
+                    }
+                    await addDoc(collection(db, "room_reservations"), {
+                        fullName: (document.getElementById("resFullName")?.value || "").trim(),
+                        orgProgram: (document.getElementById("resOrgProgram")?.value || "").trim(),
+                        contactInfo: (document.getElementById("resContact")?.value || "").trim(),
+                        room: (document.getElementById("resRoom")?.value || "").trim(),
+                        date: document.getElementById("resDate")?.value || "",
+                        timeSlot: (document.getElementById("resTime")?.value || "").trim(),
+                        purpose: (document.getElementById("resPurpose")?.value || "").trim(),
+                        status: "pending",
+                        createdAt: serverTimestamp()
+                    });
+                    if (resSuccess) resSuccess.style.display = "block";
+                    resForm.reset();
+                } catch (err) {
+                    console.error("Room reservation error:", err);
+                    alert("Hindi na-submit ang inquiry: " + err.message);
+                } finally {
+                    if (resSubmitBtn) {
+                        resSubmitBtn.disabled = false;
+                        resSubmitBtn.textContent = "Submit Reservation Inquiry";
+                    }
+                }
+            });
+        }
+    </script>
+<script>
+(() => {
+    window.addEventListener('pageshow', (e) => {
+        if (!e.persisted) return;
+        const hashId = (window.location.hash || '').replace(/^#/, '');
+        const target = hashId ? document.getElementById(hashId) : null;
+        if (target && target.tagName === 'SECTION') {
+            document.querySelectorAll('section[id]').forEach((s) => s.classList.remove('active-page'));
+            target.classList.add('active-page');
+            document.querySelectorAll('.nav-link').forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${hashId}`);
+            });
+        }
+    });
+})();
+</script>
 
 </body>
 </html>
